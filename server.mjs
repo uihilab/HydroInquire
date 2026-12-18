@@ -2828,8 +2828,7 @@ async function handleRequest(req, res) {
        accuracy. The geometry half is already on the card for free; this is
        the half that costs a model call and a few chunks, so it is behind its
        own button and nothing here runs until the person asks.
-       See docs/logic.md and the design at
-       docs/IRQSci/plan/2026-10-03-model-proposed-fidelity-trades-design.md. */
+       See docs/logic.md. */
     if (url.pathname === '/api/fidelity' && req.method === 'POST') {
       const fidelityBody = await readBody(req);
       const { query, question } = fidelityBody;

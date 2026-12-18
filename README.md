@@ -21,8 +21,8 @@ npm run data        # builds the small synthetic demo store the tests use (~3 s)
 npm run dev         # http://localhost:5178
 ```
 
-The app was called HydroChat, then IRQSci, and is now HydroInquire, so some
-file names, settings and logs still use the older names.
+The app was called HydroChat, then IRQSci. Settings, environment variables and
+request headers saved under those names still work (see Configuration).
 
 ### HydroSlice
 

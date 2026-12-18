@@ -22,9 +22,8 @@ block of `public/index.html`. New SVG, follow-up, and canvas map chart code
 must read those tokens: blue for the primary series, green for a fit or second
 series, pink/red for negative map values, missing or contrasting values, and
 greys for axes and text.
-Use the `scientific-figure-making` skill at
-`~/.claude/vendor/figures4papers/scientific-figure-making/SKILL.md` as the
-style reference.
+The style reference is figures4papers
+(https://github.com/ChenLiu-1996/figures4papers).
 
 ---
 
