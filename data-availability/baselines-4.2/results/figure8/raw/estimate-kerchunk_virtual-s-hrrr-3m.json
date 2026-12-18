@@ -1,0 +1,89 @@
+{
+ "schema": "bench-compare/estimate/1",
+ "tool": "kerchunk_virtual",
+ "id": "s-hrrr-3m",
+ "archive": "hrrr",
+ "window": "3m",
+ "days": 91,
+ "status": "extrapolated",
+ "reason": "time 38.0 min > 15.0 min",
+ "method": {
+  "bytes": "units (2184) x mean client bytes per unit measured in the 1m window (852747 B/unit)",
+  "time": "least-squares line through 1d (25.7 s), 1w (172.0 s), 1m (776.3 s)"
+ },
+ "inputs": {
+  "units": 2184,
+  "units_how": "GRIB messages (one per cycle file), from the resolved selection",
+  "basis": [
+   {
+    "window": "1d",
+    "days": 1,
+    "units": 24,
+    "n": 3,
+    "time_s": 25.747546300000977,
+    "build_time_s": 24.400170699998853,
+    "client_bytes": 9167874,
+    "wire_bytes": 10327350
+   },
+   {
+    "window": "1w",
+    "days": 7,
+    "units": 168,
+    "n": 3,
+    "time_s": 172.02727769999547,
+    "build_time_s": 168.94068799999877,
+    "client_bytes": 120772592,
+    "wire_bytes": 131123602
+   },
+   {
+    "window": "1m",
+    "days": 31,
+    "units": 744,
+    "n": 1,
+    "time_s": 776.2861083999961,
+    "build_time_s": 766.3383322000009,
+    "client_bytes": 634443873,
+    "wire_bytes": 682905718
+   }
+  ],
+  "rate_basis_window": "1m",
+  "rate_client_bytes_per_unit": 852747.1411290322,
+  "wire_over_client": 1.0763847631955932,
+  "time_points": [
+   [
+    1,
+    25.747546300000977
+   ],
+   [
+    7,
+    172.02727769999547
+   ],
+   [
+    31,
+    776.2861083999961
+   ]
+  ],
+  "time_fit": {
+   "a_s": -1.1388250773820232,
+   "b_s_per_day": 25.06352327261894,
+   "n_points": 3
+  },
+  "card": null,
+  "gate": null,
+  "arithmetic_client_bytes": 1862399756.2258065
+ },
+ "expected": {
+  "exp_client_bytes": 1862399756.2258065,
+  "exp_wire_bytes": 2004658720.580645,
+  "exp_seconds": 2279.6417927309417,
+  "exp_build_seconds": 2252.5046046047673,
+  "exp_query_seconds": 27.13718812617438
+ },
+ "cap": {
+  "max_gb": 2.0,
+  "max_min": 15.0
+ },
+ "cap_exceeded": [
+  "time 38.0 min > 15.0 min"
+ ]
+}

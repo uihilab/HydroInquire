@@ -1,0 +1,326 @@
+{
+  "bySize": [
+    {
+      "store": "aorc",
+      "sideKm": 1,
+      "cells": 1,
+      "hours": 24,
+      "amplification": 237895.68,
+      "ampMin": 196608,
+      "ampMax": 393216,
+      "bytesDecoded": 11418992.64
+    },
+    {
+      "store": "aorc",
+      "sideKm": 3,
+      "cells": 3,
+      "hours": 24,
+      "amplification": 25777.493333333336,
+      "ampMin": 21845.333333333332,
+      "ampMax": 43690.666666666664,
+      "bytesDecoded": 11135877.12
+    },
+    {
+      "store": "aorc",
+      "sideKm": 10,
+      "cells": 10,
+      "hours": 24,
+      "amplification": 2496.9216000000015,
+      "ampMin": 1966.08,
+      "ampMax": 7864.32,
+      "bytesDecoded": 11985223.68
+    },
+    {
+      "store": "aorc",
+      "sideKm": 30,
+      "cells": 30,
+      "hours": 24,
+      "amplification": 347.3407999999998,
+      "ampMin": 218.45333333333335,
+      "ampMax": 873.8133333333334,
+      "bytesDecoded": 15005122.56
+    },
+    {
+      "store": "aorc",
+      "sideKm": 100,
+      "cells": 100,
+      "hours": 24,
+      "amplification": 51.31468800000007,
+      "ampMin": 19.6608,
+      "ampMax": 157.2864,
+      "bytesDecoded": 24631050.24
+    },
+    {
+      "store": "aorc",
+      "sideKm": 300,
+      "cells": 300,
+      "hours": 24,
+      "amplification": 18.317311999999955,
+      "ampMin": 13.1072,
+      "ampMax": 52.4288,
+      "bytesDecoded": 79130787.84
+    },
+    {
+      "store": "aorc",
+      "sideKm": 1000,
+      "cells": 1000,
+      "hours": 24,
+      "amplification": 9.598402559999984,
+      "ampMin": 6.291456,
+      "ampMax": 17.69472,
+      "bytesDecoded": 460723322.88
+    },
+    {
+      "store": "aorc",
+      "sideKm": 3000,
+      "cells": 3000,
+      "hours": 24,
+      "amplification": 7.967976106666657,
+      "ampMin": 6.291456,
+      "ampMax": 14.199466666666666,
+      "bytesDecoded": 3442165678.08
+    },
+    {
+      "store": "era5",
+      "sideKm": 1,
+      "cells": 1,
+      "hours": 24,
+      "amplification": 1038240,
+      "ampMin": 1038240,
+      "ampMax": 1038240,
+      "bytesDecoded": 99671040
+    },
+    {
+      "store": "era5",
+      "sideKm": 3,
+      "cells": 1,
+      "hours": 24,
+      "amplification": 1038240,
+      "ampMin": 1038240,
+      "ampMax": 1038240,
+      "bytesDecoded": 99671040
+    },
+    {
+      "store": "era5",
+      "sideKm": 10,
+      "cells": 1,
+      "hours": 24,
+      "amplification": 1038240,
+      "ampMin": 1038240,
+      "ampMax": 1038240,
+      "bytesDecoded": 99671040
+    },
+    {
+      "store": "era5",
+      "sideKm": 30,
+      "cells": 1,
+      "hours": 24,
+      "amplification": 1038240,
+      "ampMin": 1038240,
+      "ampMax": 1038240,
+      "bytesDecoded": 99671040
+    },
+    {
+      "store": "era5",
+      "sideKm": 100,
+      "cells": 4,
+      "hours": 24,
+      "amplification": 64890,
+      "ampMin": 64890,
+      "ampMax": 64890,
+      "bytesDecoded": 99671040
+    },
+    {
+      "store": "era5",
+      "sideKm": 300,
+      "cells": 11,
+      "hours": 24,
+      "amplification": 8580.495867768588,
+      "ampMin": 8580.495867768595,
+      "ampMax": 8580.495867768595,
+      "bytesDecoded": 99671040
+    },
+    {
+      "store": "era5",
+      "sideKm": 1000,
+      "cells": 36,
+      "hours": 24,
+      "amplification": 801.1111111111125,
+      "ampMin": 801.1111111111111,
+      "ampMax": 801.1111111111111,
+      "bytesDecoded": 99671040
+    },
+    {
+      "store": "era5",
+      "sideKm": 3000,
+      "cells": 108,
+      "hours": 24,
+      "amplification": 89.0123456790121,
+      "ampMin": 89.01234567901234,
+      "ampMax": 89.01234567901234,
+      "bytesDecoded": 99671040
+    }
+  ],
+  "byWindow": [
+    {
+      "store": "aorc",
+      "sideKm": 100,
+      "cells": 100,
+      "hours": 1,
+      "amplification": 1229.1932160000024,
+      "ampMin": 471.8592,
+      "ampMax": 1887.4368,
+      "bytesDecoded": 24583864.32
+    },
+    {
+      "store": "aorc",
+      "sideKm": 100,
+      "cells": 100,
+      "hours": 6,
+      "amplification": 203.29267200000027,
+      "ampMin": 78.6432,
+      "ampMax": 629.1456,
+      "bytesDecoded": 24395120.64
+    },
+    {
+      "store": "aorc",
+      "sideKm": 100,
+      "cells": 100,
+      "hours": 24,
+      "amplification": 55.73836800000004,
+      "ampMin": 19.6608,
+      "ampMax": 157.2864,
+      "bytesDecoded": 26754416.64
+    },
+    {
+      "store": "aorc",
+      "sideKm": 100,
+      "cells": 100,
+      "hours": 72,
+      "amplification": 25.657343999999984,
+      "ampMin": 6.5536,
+      "ampMax": 52.4288,
+      "bytesDecoded": 36946575.36
+    },
+    {
+      "store": "aorc",
+      "sideKm": 100,
+      "cells": 100,
+      "hours": 144,
+      "amplification": 16.12185599999997,
+      "ampMin": 6.5536,
+      "ampMax": 26.2144,
+      "bytesDecoded": 46430945.28
+    },
+    {
+      "store": "aorc",
+      "sideKm": 100,
+      "cells": 100,
+      "hours": 336,
+      "amplification": 11.50156800000002,
+      "ampMin": 4.213028571428572,
+      "ampMax": 22.469485714285714,
+      "bytesDecoded": 77290536.96
+    },
+    {
+      "store": "aorc",
+      "sideKm": 100,
+      "cells": 100,
+      "hours": 720,
+      "amplification": 9.574809599999988,
+      "ampMin": 3.93216,
+      "ampMax": 15.72864,
+      "bytesDecoded": 137877258.24
+    },
+    {
+      "store": "aorc",
+      "sideKm": 100,
+      "cells": 100,
+      "hours": 2160,
+      "amplification": 8.143940266666677,
+      "ampMin": 3.4952533333333333,
+      "ampMax": 13.981013333333333,
+      "bytesDecoded": 351818219.52
+    },
+    {
+      "store": "era5",
+      "sideKm": 100,
+      "cells": 4,
+      "hours": 1,
+      "amplification": 64890,
+      "ampMin": 64890,
+      "ampMax": 64890,
+      "bytesDecoded": 4152960
+    },
+    {
+      "store": "era5",
+      "sideKm": 100,
+      "cells": 4,
+      "hours": 6,
+      "amplification": 64890,
+      "ampMin": 64890,
+      "ampMax": 64890,
+      "bytesDecoded": 24917760
+    },
+    {
+      "store": "era5",
+      "sideKm": 100,
+      "cells": 4,
+      "hours": 24,
+      "amplification": 64890,
+      "ampMin": 64890,
+      "ampMax": 64890,
+      "bytesDecoded": 99671040
+    },
+    {
+      "store": "era5",
+      "sideKm": 100,
+      "cells": 4,
+      "hours": 72,
+      "amplification": 64890,
+      "ampMin": 64890,
+      "ampMax": 64890,
+      "bytesDecoded": 299013120
+    },
+    {
+      "store": "era5",
+      "sideKm": 100,
+      "cells": 4,
+      "hours": 144,
+      "amplification": 64890,
+      "ampMin": 64890,
+      "ampMax": 64890,
+      "bytesDecoded": 598026240
+    },
+    {
+      "store": "era5",
+      "sideKm": 100,
+      "cells": 4,
+      "hours": 336,
+      "amplification": 64890,
+      "ampMin": 64890,
+      "ampMax": 64890,
+      "bytesDecoded": 1395394560
+    },
+    {
+      "store": "era5",
+      "sideKm": 100,
+      "cells": 4,
+      "hours": 720,
+      "amplification": 64890,
+      "ampMin": 64890,
+      "ampMax": 64890,
+      "bytesDecoded": 2990131200
+    },
+    {
+      "store": "era5",
+      "sideKm": 100,
+      "cells": 4,
+      "hours": 2160,
+      "amplification": 64890,
+      "ampMin": 64890,
+      "ampMax": 64890,
+      "bytesDecoded": 8970393600
+    }
+  ]
+}

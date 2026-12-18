@@ -1,0 +1,4092 @@
+[
+ {
+  "city": "Phoenix",
+  "draftSeconds": 20.9,
+  "steps": [
+   "place",
+   "event",
+   "reports",
+   "compare"
+  ],
+  "event": {
+   "id": "s2",
+   "kind": "event",
+   "title": "Count May–September thunderstorm days",
+   "area": "s1",
+   "parts": [
+    {
+     "measure": "GUST",
+     "daily": "max",
+     "above": 15
+    },
+    {
+     "measure": "APCP",
+     "daily": "sum",
+     "above": 20
+    }
+   ],
+   "where": {
+    "kind": "any"
+   },
+   "years": [
+    2015,
+    2023
+   ],
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "aroundKm": 25,
+  "bbox": [
+   -112.34329558388485,
+   33.22385890625225,
+   -111.80498641611514,
+   33.67301449374776
+  ],
+  "areas": [
+   {
+    "state": "Arizona",
+    "county": "Maricopa County"
+   }
+  ],
+  "totals": {
+   "episodes": 36,
+   "eventDays": 41,
+   "allParts": 41,
+   "partOnly": {
+    "GUST": 390,
+    "APCP": 25
+   },
+   "events": 41,
+   "onlyFirst": 390,
+   "onlySecond": 25,
+   "notJudged": 45
+  },
+  "parts": [
+   {
+    "measure": "GUST",
+    "source": "hrrr",
+    "format": "grib2",
+    "bytesFetched": 39015959814,
+    "bytesReused": 132150,
+    "fromProfile": false
+   },
+   {
+    "measure": "APCP",
+    "source": "aorc",
+    "format": "zarr-v2",
+    "bytesFetched": 12797984,
+    "bytesReused": 2220368,
+    "fromProfile": false
+   }
+  ],
+  "perSeason": [
+   {
+    "label": "2015",
+    "eventDays": 3,
+    "eventHit": 3,
+    "partOnly": {
+     "GUST": {
+      "days": 24,
+      "hit": 6
+     },
+     "APCP": {
+      "days": 4,
+      "hit": 3
+     }
+    },
+    "reportDays": 23,
+    "reportDaysFlagged": 12,
+    "plusMinusOne": {
+     "eventDays": 3,
+     "eventHit": 3,
+     "partOnly": {
+      "GUST": {
+       "days": 24,
+       "hit": 11
+      },
+      "APCP": {
+       "days": 4,
+       "hit": 4
+      }
+     },
+     "reportDays": 23,
+     "reportDaysFlagged": 18
+    }
+   },
+   {
+    "label": "2016",
+    "eventDays": 2,
+    "eventHit": 2,
+    "partOnly": {
+     "GUST": {
+      "days": 38,
+      "hit": 3
+     },
+     "APCP": {
+      "days": 1,
+      "hit": 1
+     }
+    },
+    "reportDays": 15,
+    "reportDaysFlagged": 7,
+    "plusMinusOne": {
+     "eventDays": 2,
+     "eventHit": 2,
+     "partOnly": {
+      "GUST": {
+       "days": 38,
+       "hit": 6
+      },
+      "APCP": {
+       "days": 1,
+       "hit": 1
+      }
+     },
+     "reportDays": 15,
+     "reportDaysFlagged": 11
+    }
+   },
+   {
+    "label": "2017",
+    "eventDays": 5,
+    "eventHit": 5,
+    "partOnly": {
+     "GUST": {
+      "days": 32,
+      "hit": 5
+     },
+     "APCP": {
+      "days": 2,
+      "hit": 2
+     }
+    },
+    "reportDays": 19,
+    "reportDaysFlagged": 12,
+    "plusMinusOne": {
+     "eventDays": 5,
+     "eventHit": 5,
+     "partOnly": {
+      "GUST": {
+       "days": 32,
+       "hit": 12
+      },
+      "APCP": {
+       "days": 2,
+       "hit": 2
+      }
+     },
+     "reportDays": 19,
+     "reportDaysFlagged": 18
+    }
+   },
+   {
+    "label": "2018",
+    "eventDays": 8,
+    "eventHit": 7,
+    "partOnly": {
+     "GUST": {
+      "days": 33,
+      "hit": 7
+     },
+     "APCP": {
+      "days": 1,
+      "hit": 0
+     }
+    },
+    "reportDays": 21,
+    "reportDaysFlagged": 14,
+    "plusMinusOne": {
+     "eventDays": 8,
+     "eventHit": 8,
+     "partOnly": {
+      "GUST": {
+       "days": 33,
+       "hit": 13
+      },
+      "APCP": {
+       "days": 1,
+       "hit": 1
+      }
+     },
+     "reportDays": 21,
+     "reportDaysFlagged": 18
+    }
+   },
+   {
+    "label": "2019",
+    "eventDays": 3,
+    "eventHit": 3,
+    "partOnly": {
+     "GUST": {
+      "days": 56,
+      "hit": 5
+     },
+     "APCP": {
+      "days": 1,
+      "hit": 1
+     }
+    },
+    "reportDays": 12,
+    "reportDaysFlagged": 9,
+    "plusMinusOne": {
+     "eventDays": 3,
+     "eventHit": 3,
+     "partOnly": {
+      "GUST": {
+       "days": 56,
+       "hit": 15
+      },
+      "APCP": {
+       "days": 1,
+       "hit": 1
+      }
+     },
+     "reportDays": 12,
+     "reportDaysFlagged": 12
+    }
+   },
+   {
+    "label": "2020",
+    "eventDays": 1,
+    "eventHit": 1,
+    "partOnly": {
+     "GUST": {
+      "days": 55,
+      "hit": 6
+     },
+     "APCP": {
+      "days": 0,
+      "hit": 0
+     }
+    },
+    "reportDays": 10,
+    "reportDaysFlagged": 7,
+    "plusMinusOne": {
+     "eventDays": 1,
+     "eventHit": 1,
+     "partOnly": {
+      "GUST": {
+       "days": 55,
+       "hit": 14
+      },
+      "APCP": {
+       "days": 0,
+       "hit": 0
+      }
+     },
+     "reportDays": 10,
+     "reportDaysFlagged": 10
+    }
+   },
+   {
+    "label": "2021",
+    "eventDays": 7,
+    "eventHit": 7,
+    "partOnly": {
+     "GUST": {
+      "days": 50,
+      "hit": 5
+     },
+     "APCP": {
+      "days": 8,
+      "hit": 6
+     }
+    },
+    "reportDays": 24,
+    "reportDaysFlagged": 18,
+    "plusMinusOne": {
+     "eventDays": 7,
+     "eventHit": 7,
+     "partOnly": {
+      "GUST": {
+       "days": 50,
+       "hit": 12
+      },
+      "APCP": {
+       "days": 8,
+       "hit": 8
+      }
+     },
+     "reportDays": 24,
+     "reportDaysFlagged": 23
+    }
+   },
+   {
+    "label": "2022",
+    "eventDays": 11,
+    "eventHit": 8,
+    "partOnly": {
+     "GUST": {
+      "days": 49,
+      "hit": 11
+     },
+     "APCP": {
+      "days": 8,
+      "hit": 6
+     }
+    },
+    "reportDays": 33,
+    "reportDaysFlagged": 25,
+    "plusMinusOne": {
+     "eventDays": 11,
+     "eventHit": 10,
+     "partOnly": {
+      "GUST": {
+       "days": 49,
+       "hit": 20
+      },
+      "APCP": {
+       "days": 8,
+       "hit": 8
+      }
+     },
+     "reportDays": 33,
+     "reportDaysFlagged": 32
+    }
+   },
+   {
+    "label": "2023",
+    "eventDays": 1,
+    "eventHit": 1,
+    "partOnly": {
+     "GUST": {
+      "days": 53,
+      "hit": 6
+     },
+     "APCP": {
+      "days": 0,
+      "hit": 0
+     }
+    },
+    "reportDays": 8,
+    "reportDaysFlagged": 7,
+    "plusMinusOne": {
+     "eventDays": 1,
+     "eventHit": 1,
+     "partOnly": {
+      "GUST": {
+       "days": 53,
+       "hit": 14
+      },
+      "APCP": {
+       "days": 0,
+       "hit": 0
+      }
+     },
+     "reportDays": 8,
+     "reportDaysFlagged": 8
+    }
+   }
+  ],
+  "cmp": {
+   "stormDays": 41,
+   "stormConfirmed": 37,
+   "gustOnly": 390,
+   "gustOnlyConfirmed": 54,
+   "rainOnly": 25,
+   "rainOnlyConfirmed": 19,
+   "reportDays": 165,
+   "reportDaysFlagged": 111,
+   "pm1": {
+    "stormConfirmed": 40,
+    "reportDaysFlagged": 150
+   }
+  },
+  "wallSeconds": 1512.2
+ },
+ {
+  "city": "Denver",
+  "draftSeconds": 20.2,
+  "steps": [
+   "place",
+   "event",
+   "reports",
+   "compare"
+  ],
+  "event": {
+   "id": "s2",
+   "kind": "event",
+   "title": "Count May–September thunderstorm days",
+   "area": "s1",
+   "parts": [
+    {
+     "measure": "GUST",
+     "daily": "max",
+     "above": 15
+    },
+    {
+     "measure": "APCP",
+     "daily": "sum",
+     "above": 20
+    }
+   ],
+   "where": {
+    "kind": "any"
+   },
+   "years": [
+    2015,
+    2023
+   ],
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "aroundKm": 25,
+  "bbox": [
+   -105.27691519664093,
+   39.51465860625225,
+   -104.69280880335909,
+   39.96381419374776
+  ],
+  "areas": [
+   {
+    "state": "Colorado",
+    "county": "Jefferson County"
+   },
+   {
+    "state": "Colorado",
+    "county": "Arapahoe County"
+   },
+   {
+    "state": "Colorado",
+    "county": "Adams County"
+   }
+  ],
+  "totals": {
+   "episodes": 79,
+   "eventDays": 96,
+   "allParts": 96,
+   "partOnly": {
+    "GUST": 501,
+    "APCP": 99
+   },
+   "events": 96,
+   "onlyFirst": 501,
+   "onlySecond": 99,
+   "notJudged": 41
+  },
+  "parts": [
+   {
+    "measure": "GUST",
+    "source": "hrrr",
+    "format": "grib2",
+    "bytesFetched": 39019284014,
+    "bytesReused": 132150,
+    "fromProfile": false
+   },
+   {
+    "measure": "APCP",
+    "source": "aorc",
+    "format": "zarr-v2",
+    "bytesFetched": 40024158,
+    "bytesReused": 2220368,
+    "fromProfile": false
+   }
+  ],
+  "perSeason": [
+   {
+    "label": "2015",
+    "eventDays": 3,
+    "eventHit": 1,
+    "partOnly": {
+     "GUST": {
+      "days": 30,
+      "hit": 1
+     },
+     "APCP": {
+      "days": 20,
+      "hit": 4
+     }
+    },
+    "reportDays": 8,
+    "reportDaysFlagged": 6,
+    "plusMinusOne": {
+     "eventDays": 3,
+     "eventHit": 2,
+     "partOnly": {
+      "GUST": {
+       "days": 30,
+       "hit": 5
+      },
+      "APCP": {
+       "days": 20,
+       "hit": 8
+      }
+     },
+     "reportDays": 8,
+     "reportDaysFlagged": 8
+    }
+   },
+   {
+    "label": "2016",
+    "eventDays": 8,
+    "eventHit": 1,
+    "partOnly": {
+     "GUST": {
+      "days": 35,
+      "hit": 1
+     },
+     "APCP": {
+      "days": 10,
+      "hit": 2
+     }
+    },
+    "reportDays": 7,
+    "reportDaysFlagged": 5,
+    "plusMinusOne": {
+     "eventDays": 8,
+     "eventHit": 3,
+     "partOnly": {
+      "GUST": {
+       "days": 35,
+       "hit": 4
+      },
+      "APCP": {
+       "days": 10,
+       "hit": 3
+      }
+     },
+     "reportDays": 7,
+     "reportDaysFlagged": 7
+    }
+   },
+   {
+    "label": "2017",
+    "eventDays": 10,
+    "eventHit": 2,
+    "partOnly": {
+     "GUST": {
+      "days": 53,
+      "hit": 0
+     },
+     "APCP": {
+      "days": 10,
+      "hit": 0
+     }
+    },
+    "reportDays": 3,
+    "reportDaysFlagged": 2,
+    "plusMinusOne": {
+     "eventDays": 10,
+     "eventHit": 3,
+     "partOnly": {
+      "GUST": {
+       "days": 53,
+       "hit": 1
+      },
+      "APCP": {
+       "days": 10,
+       "hit": 0
+      }
+     },
+     "reportDays": 3,
+     "reportDaysFlagged": 3
+    }
+   },
+   {
+    "label": "2018",
+    "eventDays": 6,
+    "eventHit": 1,
+    "partOnly": {
+     "GUST": {
+      "days": 57,
+      "hit": 3
+     },
+     "APCP": {
+      "days": 9,
+      "hit": 1
+     }
+    },
+    "reportDays": 7,
+    "reportDaysFlagged": 5,
+    "plusMinusOne": {
+     "eventDays": 6,
+     "eventHit": 3,
+     "partOnly": {
+      "GUST": {
+       "days": 57,
+       "hit": 6
+      },
+      "APCP": {
+       "days": 9,
+       "hit": 3
+      }
+     },
+     "reportDays": 7,
+     "reportDaysFlagged": 6
+    }
+   },
+   {
+    "label": "2019",
+    "eventDays": 16,
+    "eventHit": 1,
+    "partOnly": {
+     "GUST": {
+      "days": 57,
+      "hit": 0
+     },
+     "APCP": {
+      "days": 16,
+      "hit": 2
+     }
+    },
+    "reportDays": 3,
+    "reportDaysFlagged": 3,
+    "plusMinusOne": {
+     "eventDays": 16,
+     "eventHit": 1,
+     "partOnly": {
+      "GUST": {
+       "days": 57,
+       "hit": 3
+      },
+      "APCP": {
+       "days": 16,
+       "hit": 3
+      }
+     },
+     "reportDays": 3,
+     "reportDaysFlagged": 3
+    }
+   },
+   {
+    "label": "2020",
+    "eventDays": 8,
+    "eventHit": 2,
+    "partOnly": {
+     "GUST": {
+      "days": 77,
+      "hit": 8
+     },
+     "APCP": {
+      "days": 2,
+      "hit": 0
+     }
+    },
+    "reportDays": 12,
+    "reportDaysFlagged": 10,
+    "plusMinusOne": {
+     "eventDays": 8,
+     "eventHit": 2,
+     "partOnly": {
+      "GUST": {
+       "days": 77,
+       "hit": 20
+      },
+      "APCP": {
+       "days": 2,
+       "hit": 0
+      }
+     },
+     "reportDays": 12,
+     "reportDaysFlagged": 11
+    }
+   },
+   {
+    "label": "2021",
+    "eventDays": 13,
+    "eventHit": 1,
+    "partOnly": {
+     "GUST": {
+      "days": 53,
+      "hit": 1
+     },
+     "APCP": {
+      "days": 8,
+      "hit": 2
+     }
+    },
+    "reportDays": 5,
+    "reportDaysFlagged": 4,
+    "plusMinusOne": {
+     "eventDays": 13,
+     "eventHit": 5,
+     "partOnly": {
+      "GUST": {
+       "days": 53,
+       "hit": 3
+      },
+      "APCP": {
+       "days": 8,
+       "hit": 2
+      }
+     },
+     "reportDays": 5,
+     "reportDaysFlagged": 5
+    }
+   },
+   {
+    "label": "2022",
+    "eventDays": 14,
+    "eventHit": 1,
+    "partOnly": {
+     "GUST": {
+      "days": 77,
+      "hit": 2
+     },
+     "APCP": {
+      "days": 8,
+      "hit": 3
+     }
+    },
+    "reportDays": 6,
+    "reportDaysFlagged": 6,
+    "plusMinusOne": {
+     "eventDays": 14,
+     "eventHit": 4,
+     "partOnly": {
+      "GUST": {
+       "days": 77,
+       "hit": 6
+      },
+      "APCP": {
+       "days": 8,
+       "hit": 3
+      }
+     },
+     "reportDays": 6,
+     "reportDaysFlagged": 6
+    }
+   },
+   {
+    "label": "2023",
+    "eventDays": 18,
+    "eventHit": 5,
+    "partOnly": {
+     "GUST": {
+      "days": 62,
+      "hit": 6
+     },
+     "APCP": {
+      "days": 16,
+      "hit": 2
+     }
+    },
+    "reportDays": 13,
+    "reportDaysFlagged": 13,
+    "plusMinusOne": {
+     "eventDays": 18,
+     "eventHit": 7,
+     "partOnly": {
+      "GUST": {
+       "days": 62,
+       "hit": 14
+      },
+      "APCP": {
+       "days": 16,
+       "hit": 3
+      }
+     },
+     "reportDays": 13,
+     "reportDaysFlagged": 13
+    }
+   }
+  ],
+  "cmp": {
+   "stormDays": 96,
+   "stormConfirmed": 15,
+   "gustOnly": 501,
+   "gustOnlyConfirmed": 22,
+   "rainOnly": 99,
+   "rainOnlyConfirmed": 16,
+   "reportDays": 64,
+   "reportDaysFlagged": 54,
+   "pm1": {
+    "stormConfirmed": 30,
+    "reportDaysFlagged": 62
+   }
+  },
+  "wallSeconds": 1510.6
+ },
+ {
+  "city": "Oklahoma City",
+  "draftSeconds": 28.4,
+  "steps": [
+   "place",
+   "event",
+   "reports",
+   "compare"
+  ],
+  "event": {
+   "id": "s2",
+   "kind": "event",
+   "title": "Count May–September thunderstorm days",
+   "area": "s1",
+   "parts": [
+    {
+     "measure": "GUST",
+     "daily": "max",
+     "above": 15
+    },
+    {
+     "measure": "APCP",
+     "daily": "sum",
+     "above": 20
+    }
+   ],
+   "where": {
+    "kind": "any"
+   },
+   "years": [
+    2015,
+    2023
+   ],
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "aroundKm": 25,
+  "bbox": [
+   -97.79281584686235,
+   35.248410806252245,
+   -97.24129135313764,
+   35.697566393747756
+  ],
+  "areas": [
+   {
+    "state": "Oklahoma",
+    "county": "Oklahoma County"
+   },
+   {
+    "state": "Oklahoma",
+    "county": "Grady County"
+   },
+   {
+    "state": "Oklahoma",
+    "county": "Canadian County"
+   },
+   {
+    "state": "Oklahoma",
+    "county": "Cleveland County"
+   }
+  ],
+  "totals": {
+   "episodes": 123,
+   "eventDays": 140,
+   "allParts": 140,
+   "partOnly": {
+    "GUST": 240,
+    "APCP": 112
+   },
+   "events": 140,
+   "onlyFirst": 240,
+   "onlySecond": 112,
+   "notJudged": 38
+  },
+  "parts": [
+   {
+    "measure": "GUST",
+    "source": "hrrr",
+    "format": "grib2",
+    "bytesFetched": 39019284014,
+    "bytesReused": 132150,
+    "fromProfile": false
+   },
+   {
+    "measure": "APCP",
+    "source": "aorc",
+    "format": "zarr-v2",
+    "bytesFetched": 30686629,
+    "bytesReused": 2220368,
+    "fromProfile": false
+   }
+  ],
+  "perSeason": [
+   {
+    "label": "2015",
+    "eventDays": 14,
+    "eventHit": 7,
+    "partOnly": {
+     "GUST": {
+      "days": 18,
+      "hit": 2
+     },
+     "APCP": {
+      "days": 19,
+      "hit": 8
+     }
+    },
+    "reportDays": 18,
+    "reportDaysFlagged": 17,
+    "plusMinusOne": {
+     "eventDays": 14,
+     "eventHit": 12,
+     "partOnly": {
+      "GUST": {
+       "days": 18,
+       "hit": 3
+      },
+      "APCP": {
+       "days": 19,
+       "hit": 9
+      }
+     },
+     "reportDays": 18,
+     "reportDaysFlagged": 18
+    }
+   },
+   {
+    "label": "2016",
+    "eventDays": 13,
+    "eventHit": 6,
+    "partOnly": {
+     "GUST": {
+      "days": 27,
+      "hit": 1
+     },
+     "APCP": {
+      "days": 13,
+      "hit": 7
+     }
+    },
+    "reportDays": 17,
+    "reportDaysFlagged": 15,
+    "plusMinusOne": {
+     "eventDays": 13,
+     "eventHit": 9,
+     "partOnly": {
+      "GUST": {
+       "days": 27,
+       "hit": 7
+      },
+      "APCP": {
+       "days": 13,
+       "hit": 10
+      }
+     },
+     "reportDays": 17,
+     "reportDaysFlagged": 16
+    }
+   },
+   {
+    "label": "2017",
+    "eventDays": 14,
+    "eventHit": 9,
+    "partOnly": {
+     "GUST": {
+      "days": 30,
+      "hit": 0
+     },
+     "APCP": {
+      "days": 11,
+      "hit": 1
+     }
+    },
+    "reportDays": 12,
+    "reportDaysFlagged": 10,
+    "plusMinusOne": {
+     "eventDays": 14,
+     "eventHit": 11,
+     "partOnly": {
+      "GUST": {
+       "days": 30,
+       "hit": 4
+      },
+      "APCP": {
+       "days": 11,
+       "hit": 2
+      }
+     },
+     "reportDays": 12,
+     "reportDaysFlagged": 12
+    }
+   },
+   {
+    "label": "2018",
+    "eventDays": 19,
+    "eventHit": 13,
+    "partOnly": {
+     "GUST": {
+      "days": 27,
+      "hit": 0
+     },
+     "APCP": {
+      "days": 12,
+      "hit": 3
+     }
+    },
+    "reportDays": 18,
+    "reportDaysFlagged": 17,
+    "plusMinusOne": {
+     "eventDays": 19,
+     "eventHit": 14,
+     "partOnly": {
+      "GUST": {
+       "days": 27,
+       "hit": 6
+      },
+      "APCP": {
+       "days": 12,
+       "hit": 7
+      }
+     },
+     "reportDays": 18,
+     "reportDaysFlagged": 18
+    }
+   },
+   {
+    "label": "2019",
+    "eventDays": 21,
+    "eventHit": 9,
+    "partOnly": {
+     "GUST": {
+      "days": 26,
+      "hit": 3
+     },
+     "APCP": {
+      "days": 9,
+      "hit": 3
+     }
+    },
+    "reportDays": 15,
+    "reportDaysFlagged": 15,
+    "plusMinusOne": {
+     "eventDays": 21,
+     "eventHit": 10,
+     "partOnly": {
+      "GUST": {
+       "days": 26,
+       "hit": 10
+      },
+      "APCP": {
+       "days": 9,
+       "hit": 4
+      }
+     },
+     "reportDays": 15,
+     "reportDaysFlagged": 15
+    }
+   },
+   {
+    "label": "2020",
+    "eventDays": 13,
+    "eventHit": 8,
+    "partOnly": {
+     "GUST": {
+      "days": 24,
+      "hit": 2
+     },
+     "APCP": {
+      "days": 9,
+      "hit": 3
+     }
+    },
+    "reportDays": 14,
+    "reportDaysFlagged": 13,
+    "plusMinusOne": {
+     "eventDays": 13,
+     "eventHit": 9,
+     "partOnly": {
+      "GUST": {
+       "days": 24,
+       "hit": 6
+      },
+      "APCP": {
+       "days": 9,
+       "hit": 4
+      }
+     },
+     "reportDays": 14,
+     "reportDaysFlagged": 14
+    }
+   },
+   {
+    "label": "2021",
+    "eventDays": 11,
+    "eventHit": 5,
+    "partOnly": {
+     "GUST": {
+      "days": 26,
+      "hit": 0
+     },
+     "APCP": {
+      "days": 20,
+      "hit": 6
+     }
+    },
+    "reportDays": 11,
+    "reportDaysFlagged": 11,
+    "plusMinusOne": {
+     "eventDays": 11,
+     "eventHit": 7,
+     "partOnly": {
+      "GUST": {
+       "days": 26,
+       "hit": 3
+      },
+      "APCP": {
+       "days": 20,
+       "hit": 9
+      }
+     },
+     "reportDays": 11,
+     "reportDaysFlagged": 11
+    }
+   },
+   {
+    "label": "2022",
+    "eventDays": 13,
+    "eventHit": 10,
+    "partOnly": {
+     "GUST": {
+      "days": 39,
+      "hit": 2
+     },
+     "APCP": {
+      "days": 9,
+      "hit": 3
+     }
+    },
+    "reportDays": 16,
+    "reportDaysFlagged": 15,
+    "plusMinusOne": {
+     "eventDays": 13,
+     "eventHit": 10,
+     "partOnly": {
+      "GUST": {
+       "days": 39,
+       "hit": 6
+      },
+      "APCP": {
+       "days": 9,
+       "hit": 4
+      }
+     },
+     "reportDays": 16,
+     "reportDaysFlagged": 16
+    }
+   },
+   {
+    "label": "2023",
+    "eventDays": 22,
+    "eventHit": 11,
+    "partOnly": {
+     "GUST": {
+      "days": 23,
+      "hit": 2
+     },
+     "APCP": {
+      "days": 10,
+      "hit": 0
+     }
+    },
+    "reportDays": 14,
+    "reportDaysFlagged": 13,
+    "plusMinusOne": {
+     "eventDays": 22,
+     "eventHit": 14,
+     "partOnly": {
+      "GUST": {
+       "days": 23,
+       "hit": 5
+      },
+      "APCP": {
+       "days": 10,
+       "hit": 3
+      }
+     },
+     "reportDays": 14,
+     "reportDaysFlagged": 14
+    }
+   }
+  ],
+  "cmp": {
+   "stormDays": 140,
+   "stormConfirmed": 78,
+   "gustOnly": 240,
+   "gustOnlyConfirmed": 12,
+   "rainOnly": 112,
+   "rainOnlyConfirmed": 34,
+   "reportDays": 135,
+   "reportDaysFlagged": 126,
+   "pm1": {
+    "stormConfirmed": 96,
+    "reportDaysFlagged": 134
+   }
+  },
+  "wallSeconds": 1522
+ },
+ {
+  "city": "Houston",
+  "draftSeconds": 21,
+  "steps": [
+   "place",
+   "event",
+   "reports",
+   "compare"
+  ],
+  "event": {
+   "id": "s2",
+   "kind": "event",
+   "title": "Count May–Sep days with gust ≥ 15 m/s and rain ≥ 20 mm",
+   "area": "s1",
+   "parts": [
+    {
+     "measure": "GUST",
+     "daily": "max",
+     "above": 15
+    },
+    {
+     "measure": "APCP",
+     "daily": "sum",
+     "above": 20
+    }
+   ],
+   "where": {
+    "kind": "any"
+   },
+   "years": [
+    2015,
+    2023
+   ],
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "aroundKm": 25,
+  "bbox": [
+   -95.6263913976273,
+   29.534360406252244,
+   -95.1090034023727,
+   29.983515993747755
+  ],
+  "areas": [
+   {
+    "state": "Texas",
+    "county": "Harris County"
+   },
+   {
+    "state": "Texas",
+    "county": "Fort Bend County"
+   }
+  ],
+  "totals": {
+   "episodes": 73,
+   "eventDays": 93,
+   "allParts": 93,
+   "partOnly": {
+    "GUST": 34,
+    "APCP": 337
+   },
+   "events": 93,
+   "onlyFirst": 34,
+   "onlySecond": 337,
+   "notJudged": 55
+  },
+  "parts": [
+   {
+    "measure": "GUST",
+    "source": "hrrr",
+    "format": "grib2",
+    "bytesFetched": 39019284014,
+    "bytesReused": 132150,
+    "fromProfile": false,
+    "edgeCellsDropped": 1
+   },
+   {
+    "measure": "APCP",
+    "source": "aorc",
+    "format": "zarr-v2",
+    "bytesFetched": 90293597,
+    "bytesReused": 2220368,
+    "fromProfile": false
+   }
+  ],
+  "perSeason": [
+   {
+    "label": "2015",
+    "eventDays": 8,
+    "eventHit": 3,
+    "partOnly": {
+     "GUST": {
+      "days": 1,
+      "hit": 1
+     },
+     "APCP": {
+      "days": 35,
+      "hit": 4
+     }
+    },
+    "reportDays": 11,
+    "reportDaysFlagged": 9,
+    "plusMinusOne": {
+     "eventDays": 8,
+     "eventHit": 6,
+     "partOnly": {
+      "GUST": {
+       "days": 1,
+       "hit": 1
+      },
+      "APCP": {
+       "days": 35,
+       "hit": 9
+      }
+     },
+     "reportDays": 11,
+     "reportDaysFlagged": 10
+    }
+   },
+   {
+    "label": "2016",
+    "eventDays": 11,
+    "eventHit": 2,
+    "partOnly": {
+     "GUST": {
+      "days": 3,
+      "hit": 0
+     },
+     "APCP": {
+      "days": 30,
+      "hit": 4
+     }
+    },
+    "reportDays": 7,
+    "reportDaysFlagged": 7,
+    "plusMinusOne": {
+     "eventDays": 11,
+     "eventHit": 5,
+     "partOnly": {
+      "GUST": {
+       "days": 3,
+       "hit": 0
+      },
+      "APCP": {
+       "days": 30,
+       "hit": 8
+      }
+     },
+     "reportDays": 7,
+     "reportDaysFlagged": 7
+    }
+   },
+   {
+    "label": "2017",
+    "eventDays": 24,
+    "eventHit": 9,
+    "partOnly": {
+     "GUST": {
+      "days": 3,
+      "hit": 1
+     },
+     "APCP": {
+      "days": 24,
+      "hit": 2
+     }
+    },
+    "reportDays": 12,
+    "reportDaysFlagged": 12,
+    "plusMinusOne": {
+     "eventDays": 24,
+     "eventHit": 13,
+     "partOnly": {
+      "GUST": {
+       "days": 3,
+       "hit": 1
+      },
+      "APCP": {
+       "days": 24,
+       "hit": 5
+      }
+     },
+     "reportDays": 12,
+     "reportDaysFlagged": 12
+    }
+   },
+   {
+    "label": "2018",
+    "eventDays": 8,
+    "eventHit": 1,
+    "partOnly": {
+     "GUST": {
+      "days": 4,
+      "hit": 1
+     },
+     "APCP": {
+      "days": 48,
+      "hit": 3
+     }
+    },
+    "reportDays": 5,
+    "reportDaysFlagged": 5,
+    "plusMinusOne": {
+     "eventDays": 8,
+     "eventHit": 1,
+     "partOnly": {
+      "GUST": {
+       "days": 4,
+       "hit": 1
+      },
+      "APCP": {
+       "days": 48,
+       "hit": 8
+      }
+     },
+     "reportDays": 5,
+     "reportDaysFlagged": 5
+    }
+   },
+   {
+    "label": "2019",
+    "eventDays": 8,
+    "eventHit": 5,
+    "partOnly": {
+     "GUST": {
+      "days": 1,
+      "hit": 0
+     },
+     "APCP": {
+      "days": 48,
+      "hit": 6
+     }
+    },
+    "reportDays": 12,
+    "reportDaysFlagged": 11,
+    "plusMinusOne": {
+     "eventDays": 8,
+     "eventHit": 6,
+     "partOnly": {
+      "GUST": {
+       "days": 1,
+       "hit": 0
+      },
+      "APCP": {
+       "days": 48,
+       "hit": 12
+      }
+     },
+     "reportDays": 12,
+     "reportDaysFlagged": 12
+    }
+   },
+   {
+    "label": "2020",
+    "eventDays": 7,
+    "eventHit": 1,
+    "partOnly": {
+     "GUST": {
+      "days": 3,
+      "hit": 0
+     },
+     "APCP": {
+      "days": 36,
+      "hit": 4
+     }
+    },
+    "reportDays": 5,
+    "reportDaysFlagged": 5,
+    "plusMinusOne": {
+     "eventDays": 7,
+     "eventHit": 2,
+     "partOnly": {
+      "GUST": {
+       "days": 3,
+       "hit": 0
+      },
+      "APCP": {
+       "days": 36,
+       "hit": 8
+      }
+     },
+     "reportDays": 5,
+     "reportDaysFlagged": 5
+    }
+   },
+   {
+    "label": "2021",
+    "eventDays": 14,
+    "eventHit": 4,
+    "partOnly": {
+     "GUST": {
+      "days": 5,
+      "hit": 0
+     },
+     "APCP": {
+      "days": 57,
+      "hit": 7
+     }
+    },
+    "reportDays": 11,
+    "reportDaysFlagged": 11,
+    "plusMinusOne": {
+     "eventDays": 14,
+     "eventHit": 5,
+     "partOnly": {
+      "GUST": {
+       "days": 5,
+       "hit": 1
+      },
+      "APCP": {
+       "days": 57,
+       "hit": 17
+      }
+     },
+     "reportDays": 11,
+     "reportDaysFlagged": 11
+    }
+   },
+   {
+    "label": "2022",
+    "eventDays": 5,
+    "eventHit": 1,
+    "partOnly": {
+     "GUST": {
+      "days": 6,
+      "hit": 1
+     },
+     "APCP": {
+      "days": 34,
+      "hit": 1
+     }
+    },
+    "reportDays": 3,
+    "reportDaysFlagged": 3,
+    "plusMinusOne": {
+     "eventDays": 5,
+     "eventHit": 1,
+     "partOnly": {
+      "GUST": {
+       "days": 6,
+       "hit": 1
+      },
+      "APCP": {
+       "days": 34,
+       "hit": 3
+      }
+     },
+     "reportDays": 3,
+     "reportDaysFlagged": 3
+    }
+   },
+   {
+    "label": "2023",
+    "eventDays": 8,
+    "eventHit": 5,
+    "partOnly": {
+     "GUST": {
+      "days": 8,
+      "hit": 2
+     },
+     "APCP": {
+      "days": 25,
+      "hit": 7
+     }
+    },
+    "reportDays": 15,
+    "reportDaysFlagged": 14,
+    "plusMinusOne": {
+     "eventDays": 8,
+     "eventHit": 7,
+     "partOnly": {
+      "GUST": {
+       "days": 8,
+       "hit": 3
+      },
+      "APCP": {
+       "days": 25,
+       "hit": 14
+      }
+     },
+     "reportDays": 15,
+     "reportDaysFlagged": 15
+    }
+   }
+  ],
+  "cmp": {
+   "stormDays": 93,
+   "stormConfirmed": 31,
+   "gustOnly": 34,
+   "gustOnlyConfirmed": 6,
+   "rainOnly": 337,
+   "rainOnlyConfirmed": 38,
+   "reportDays": 81,
+   "reportDaysFlagged": 77,
+   "pm1": {
+    "stormConfirmed": 46,
+    "reportDaysFlagged": 80
+   }
+  },
+  "wallSeconds": 2045.9
+ },
+ {
+  "city": "Miami",
+  "draftSeconds": 22.4,
+  "steps": [
+   "place",
+   "event",
+   "reports",
+   "compare"
+  ],
+  "event": {
+   "id": "s2",
+   "kind": "event",
+   "title": "Count May–September thunderstorm days",
+   "area": "s1",
+   "parts": [
+    {
+     "measure": "GUST",
+     "daily": "max",
+     "above": 15
+    },
+    {
+     "measure": "APCP",
+     "daily": "sum",
+     "above": 20
+    }
+   ],
+   "where": {
+    "kind": "any"
+   },
+   "years": [
+    2015,
+    2023
+   ],
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "aroundKm": 25,
+  "bbox": [
+   -80.4429854787419,
+   25.549578806252246,
+   -79.94420912125808,
+   25.998734393747757
+  ],
+  "areas": [
+   {
+    "state": "Florida",
+    "county": "Miami-Dade County"
+   }
+  ],
+  "totals": {
+   "episodes": 94,
+   "eventDays": 137,
+   "allParts": 137,
+   "partOnly": {
+    "GUST": 33,
+    "APCP": 513
+   },
+   "events": 137,
+   "onlyFirst": 33,
+   "onlySecond": 513,
+   "notJudged": 48
+  },
+  "parts": [
+   {
+    "measure": "GUST",
+    "source": "hrrr",
+    "format": "grib2",
+    "bytesFetched": 39019284014,
+    "bytesReused": 132150,
+    "fromProfile": false,
+    "edgeCellsDropped": 1
+   },
+   {
+    "measure": "APCP",
+    "source": "aorc",
+    "format": "zarr-v2",
+    "bytesFetched": 60025511,
+    "bytesReused": 2220368,
+    "fromProfile": false
+   }
+  ],
+  "perSeason": [
+   {
+    "label": "2015",
+    "eventDays": 3,
+    "eventHit": 1,
+    "partOnly": {
+     "GUST": {
+      "days": 0,
+      "hit": 0
+     },
+     "APCP": {
+      "days": 58,
+      "hit": 2
+     }
+    },
+    "reportDays": 3,
+    "reportDaysFlagged": 3,
+    "plusMinusOne": {
+     "eventDays": 3,
+     "eventHit": 1,
+     "partOnly": {
+      "GUST": {
+       "days": 0,
+       "hit": 0
+      },
+      "APCP": {
+       "days": 58,
+       "hit": 6
+      }
+     },
+     "reportDays": 3,
+     "reportDaysFlagged": 3
+    }
+   },
+   {
+    "label": "2016",
+    "eventDays": 17,
+    "eventHit": 2,
+    "partOnly": {
+     "GUST": {
+      "days": 2,
+      "hit": 0
+     },
+     "APCP": {
+      "days": 40,
+      "hit": 0
+     }
+    },
+    "reportDays": 3,
+    "reportDaysFlagged": 2,
+    "plusMinusOne": {
+     "eventDays": 17,
+     "eventHit": 3,
+     "partOnly": {
+      "GUST": {
+       "days": 2,
+       "hit": 0
+      },
+      "APCP": {
+       "days": 40,
+       "hit": 2
+      }
+     },
+     "reportDays": 3,
+     "reportDaysFlagged": 3
+    }
+   },
+   {
+    "label": "2017",
+    "eventDays": 29,
+    "eventHit": 0,
+    "partOnly": {
+     "GUST": {
+      "days": 5,
+      "hit": 0
+     },
+     "APCP": {
+      "days": 34,
+      "hit": 1
+     }
+    },
+    "reportDays": 2,
+    "reportDaysFlagged": 1,
+    "plusMinusOne": {
+     "eventDays": 29,
+     "eventHit": 1,
+     "partOnly": {
+      "GUST": {
+       "days": 5,
+       "hit": 0
+      },
+      "APCP": {
+       "days": 34,
+       "hit": 2
+      }
+     },
+     "reportDays": 2,
+     "reportDaysFlagged": 2
+    }
+   },
+   {
+    "label": "2018",
+    "eventDays": 22,
+    "eventHit": 0,
+    "partOnly": {
+     "GUST": {
+      "days": 4,
+      "hit": 0
+     },
+     "APCP": {
+      "days": 60,
+      "hit": 0
+     }
+    },
+    "reportDays": 0,
+    "reportDaysFlagged": 0,
+    "plusMinusOne": {
+     "eventDays": 22,
+     "eventHit": 0,
+     "partOnly": {
+      "GUST": {
+       "days": 4,
+       "hit": 0
+      },
+      "APCP": {
+       "days": 60,
+       "hit": 0
+      }
+     },
+     "reportDays": 0,
+     "reportDaysFlagged": 0
+    }
+   },
+   {
+    "label": "2019",
+    "eventDays": 7,
+    "eventHit": 1,
+    "partOnly": {
+     "GUST": {
+      "days": 2,
+      "hit": 0
+     },
+     "APCP": {
+      "days": 71,
+      "hit": 3
+     }
+    },
+    "reportDays": 4,
+    "reportDaysFlagged": 4,
+    "plusMinusOne": {
+     "eventDays": 7,
+     "eventHit": 1,
+     "partOnly": {
+      "GUST": {
+       "days": 2,
+       "hit": 1
+      },
+      "APCP": {
+       "days": 71,
+       "hit": 6
+      }
+     },
+     "reportDays": 4,
+     "reportDaysFlagged": 4
+    }
+   },
+   {
+    "label": "2020",
+    "eventDays": 12,
+    "eventHit": 2,
+    "partOnly": {
+     "GUST": {
+      "days": 4,
+      "hit": 1
+     },
+     "APCP": {
+      "days": 58,
+      "hit": 4
+     }
+    },
+    "reportDays": 7,
+    "reportDaysFlagged": 7,
+    "plusMinusOne": {
+     "eventDays": 12,
+     "eventHit": 4,
+     "partOnly": {
+      "GUST": {
+       "days": 4,
+       "hit": 1
+      },
+      "APCP": {
+       "days": 58,
+       "hit": 10
+      }
+     },
+     "reportDays": 7,
+     "reportDaysFlagged": 7
+    }
+   },
+   {
+    "label": "2021",
+    "eventDays": 13,
+    "eventHit": 2,
+    "partOnly": {
+     "GUST": {
+      "days": 7,
+      "hit": 0
+     },
+     "APCP": {
+      "days": 63,
+      "hit": 3
+     }
+    },
+    "reportDays": 5,
+    "reportDaysFlagged": 5,
+    "plusMinusOne": {
+     "eventDays": 13,
+     "eventHit": 2,
+     "partOnly": {
+      "GUST": {
+       "days": 7,
+       "hit": 1
+      },
+      "APCP": {
+       "days": 63,
+       "hit": 7
+      }
+     },
+     "reportDays": 5,
+     "reportDaysFlagged": 5
+    }
+   },
+   {
+    "label": "2022",
+    "eventDays": 13,
+    "eventHit": 3,
+    "partOnly": {
+     "GUST": {
+      "days": 3,
+      "hit": 0
+     },
+     "APCP": {
+      "days": 61,
+      "hit": 3
+     }
+    },
+    "reportDays": 6,
+    "reportDaysFlagged": 6,
+    "plusMinusOne": {
+     "eventDays": 13,
+     "eventHit": 5,
+     "partOnly": {
+      "GUST": {
+       "days": 3,
+       "hit": 0
+      },
+      "APCP": {
+       "days": 61,
+       "hit": 10
+      }
+     },
+     "reportDays": 6,
+     "reportDaysFlagged": 6
+    }
+   },
+   {
+    "label": "2023",
+    "eventDays": 21,
+    "eventHit": 3,
+    "partOnly": {
+     "GUST": {
+      "days": 6,
+      "hit": 0
+     },
+     "APCP": {
+      "days": 68,
+      "hit": 4
+     }
+    },
+    "reportDays": 7,
+    "reportDaysFlagged": 7,
+    "plusMinusOne": {
+     "eventDays": 21,
+     "eventHit": 6,
+     "partOnly": {
+      "GUST": {
+       "days": 6,
+       "hit": 0
+      },
+      "APCP": {
+       "days": 68,
+       "hit": 10
+      }
+     },
+     "reportDays": 7,
+     "reportDaysFlagged": 7
+    }
+   }
+  ],
+  "cmp": {
+   "stormDays": 137,
+   "stormConfirmed": 14,
+   "gustOnly": 33,
+   "gustOnlyConfirmed": 1,
+   "rainOnly": 513,
+   "rainOnlyConfirmed": 20,
+   "reportDays": 37,
+   "reportDaysFlagged": 35,
+   "pm1": {
+    "stormConfirmed": 23,
+    "reportDaysFlagged": 37
+   }
+  },
+  "wallSeconds": 2004
+ },
+ {
+  "city": "Atlanta",
+  "draftSeconds": 19.8,
+  "steps": [
+   "place",
+   "event",
+   "reports",
+   "compare"
+  ],
+  "event": {
+   "id": "s2",
+   "kind": "event",
+   "title": "Count May–September thunderstorm days",
+   "area": "s1",
+   "parts": [
+    {
+     "measure": "GUST",
+     "daily": "max",
+     "above": 15
+    },
+    {
+     "measure": "APCP",
+     "daily": "sum",
+     "above": 20
+    }
+   ],
+   "where": {
+    "kind": "any"
+   },
+   "years": [
+    2015,
+    2023
+   ],
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "aroundKm": 25,
+  "bbox": [
+   -84.6599265838335,
+   33.52988790625224,
+   -84.11970361616652,
+   33.97904349374775
+  ],
+  "areas": [
+   {
+    "state": "Georgia",
+    "county": "Fulton County"
+   },
+   {
+    "state": "Georgia",
+    "county": "Cobb County"
+   },
+   {
+    "state": "Georgia",
+    "county": "Clayton County"
+   },
+   {
+    "state": "Georgia",
+    "county": "Henry County"
+   },
+   {
+    "state": "Georgia",
+    "county": "DeKalb County"
+   },
+   {
+    "state": "Georgia",
+    "county": "Gwinnett County"
+   }
+  ],
+  "totals": {
+   "episodes": 58,
+   "eventDays": 63,
+   "allParts": 63,
+   "partOnly": {
+    "GUST": 31,
+    "APCP": 350
+   },
+   "events": 63,
+   "onlyFirst": 31,
+   "onlySecond": 350,
+   "notJudged": 56
+  },
+  "parts": [
+   {
+    "measure": "GUST",
+    "source": "hrrr",
+    "format": "grib2",
+    "bytesFetched": 39019395788,
+    "bytesReused": 20376,
+    "fromProfile": false
+   },
+   {
+    "measure": "APCP",
+    "source": "aorc",
+    "format": "zarr-v2",
+    "bytesFetched": 104585777,
+    "bytesReused": 2835,
+    "fromProfile": false
+   }
+  ],
+  "perSeason": [
+   {
+    "label": "2015",
+    "eventDays": 4,
+    "eventHit": 1,
+    "partOnly": {
+     "GUST": {
+      "days": 0,
+      "hit": 0
+     },
+     "APCP": {
+      "days": 46,
+      "hit": 12
+     }
+    },
+    "reportDays": 16,
+    "reportDaysFlagged": 14,
+    "plusMinusOne": {
+     "eventDays": 4,
+     "eventHit": 2,
+     "partOnly": {
+      "GUST": {
+       "days": 0,
+       "hit": 0
+      },
+      "APCP": {
+       "days": 46,
+       "hit": 21
+      }
+     },
+     "reportDays": 16,
+     "reportDaysFlagged": 15
+    }
+   },
+   {
+    "label": "2016",
+    "eventDays": 4,
+    "eventHit": 1,
+    "partOnly": {
+     "GUST": {
+      "days": 3,
+      "hit": 1
+     },
+     "APCP": {
+      "days": 24,
+      "hit": 8
+     }
+    },
+    "reportDays": 13,
+    "reportDaysFlagged": 11,
+    "plusMinusOne": {
+     "eventDays": 4,
+     "eventHit": 1,
+     "partOnly": {
+      "GUST": {
+       "days": 3,
+       "hit": 1
+      },
+      "APCP": {
+       "days": 24,
+       "hit": 12
+      }
+     },
+     "reportDays": 13,
+     "reportDaysFlagged": 12
+    }
+   },
+   {
+    "label": "2017",
+    "eventDays": 14,
+    "eventHit": 6,
+    "partOnly": {
+     "GUST": {
+      "days": 8,
+      "hit": 4
+     },
+     "APCP": {
+      "days": 40,
+      "hit": 9
+     }
+    },
+    "reportDays": 22,
+    "reportDaysFlagged": 19,
+    "plusMinusOne": {
+     "eventDays": 14,
+     "eventHit": 11,
+     "partOnly": {
+      "GUST": {
+       "days": 8,
+       "hit": 5
+      },
+      "APCP": {
+       "days": 40,
+       "hit": 20
+      }
+     },
+     "reportDays": 22,
+     "reportDaysFlagged": 22
+    }
+   },
+   {
+    "label": "2018",
+    "eventDays": 11,
+    "eventHit": 9,
+    "partOnly": {
+     "GUST": {
+      "days": 2,
+      "hit": 1
+     },
+     "APCP": {
+      "days": 43,
+      "hit": 8
+     }
+    },
+    "reportDays": 20,
+    "reportDaysFlagged": 18,
+    "plusMinusOne": {
+     "eventDays": 11,
+     "eventHit": 10,
+     "partOnly": {
+      "GUST": {
+       "days": 2,
+       "hit": 1
+      },
+      "APCP": {
+       "days": 43,
+       "hit": 16
+      }
+     },
+     "reportDays": 20,
+     "reportDaysFlagged": 20
+    }
+   },
+   {
+    "label": "2019",
+    "eventDays": 5,
+    "eventHit": 1,
+    "partOnly": {
+     "GUST": {
+      "days": 0,
+      "hit": 0
+     },
+     "APCP": {
+      "days": 32,
+      "hit": 12
+     }
+    },
+    "reportDays": 16,
+    "reportDaysFlagged": 13,
+    "plusMinusOne": {
+     "eventDays": 5,
+     "eventHit": 1,
+     "partOnly": {
+      "GUST": {
+       "days": 0,
+       "hit": 0
+      },
+      "APCP": {
+       "days": 32,
+       "hit": 16
+      }
+     },
+     "reportDays": 16,
+     "reportDaysFlagged": 16
+    }
+   },
+   {
+    "label": "2020",
+    "eventDays": 7,
+    "eventHit": 5,
+    "partOnly": {
+     "GUST": {
+      "days": 4,
+      "hit": 0
+     },
+     "APCP": {
+      "days": 48,
+      "hit": 11
+     }
+    },
+    "reportDays": 22,
+    "reportDaysFlagged": 16,
+    "plusMinusOne": {
+     "eventDays": 7,
+     "eventHit": 6,
+     "partOnly": {
+      "GUST": {
+       "days": 4,
+       "hit": 1
+      },
+      "APCP": {
+       "days": 48,
+       "hit": 20
+      }
+     },
+     "reportDays": 22,
+     "reportDaysFlagged": 21
+    }
+   },
+   {
+    "label": "2021",
+    "eventDays": 8,
+    "eventHit": 3,
+    "partOnly": {
+     "GUST": {
+      "days": 4,
+      "hit": 0
+     },
+     "APCP": {
+      "days": 42,
+      "hit": 9
+     }
+    },
+    "reportDays": 12,
+    "reportDaysFlagged": 12,
+    "plusMinusOne": {
+     "eventDays": 8,
+     "eventHit": 4,
+     "partOnly": {
+      "GUST": {
+       "days": 4,
+       "hit": 0
+      },
+      "APCP": {
+       "days": 42,
+       "hit": 17
+      }
+     },
+     "reportDays": 12,
+     "reportDaysFlagged": 12
+    }
+   },
+   {
+    "label": "2022",
+    "eventDays": 5,
+    "eventHit": 2,
+    "partOnly": {
+     "GUST": {
+      "days": 4,
+      "hit": 0
+     },
+     "APCP": {
+      "days": 38,
+      "hit": 9
+     }
+    },
+    "reportDays": 12,
+    "reportDaysFlagged": 11,
+    "plusMinusOne": {
+     "eventDays": 5,
+     "eventHit": 2,
+     "partOnly": {
+      "GUST": {
+       "days": 4,
+       "hit": 1
+      },
+      "APCP": {
+       "days": 38,
+       "hit": 15
+      }
+     },
+     "reportDays": 12,
+     "reportDaysFlagged": 11
+    }
+   },
+   {
+    "label": "2023",
+    "eventDays": 5,
+    "eventHit": 4,
+    "partOnly": {
+     "GUST": {
+      "days": 6,
+      "hit": 0
+     },
+     "APCP": {
+      "days": 37,
+      "hit": 12
+     }
+    },
+    "reportDays": 18,
+    "reportDaysFlagged": 16,
+    "plusMinusOne": {
+     "eventDays": 5,
+     "eventHit": 4,
+     "partOnly": {
+      "GUST": {
+       "days": 6,
+       "hit": 1
+      },
+      "APCP": {
+       "days": 37,
+       "hit": 17
+      }
+     },
+     "reportDays": 18,
+     "reportDaysFlagged": 17
+    }
+   }
+  ],
+  "cmp": {
+   "stormDays": 63,
+   "stormConfirmed": 32,
+   "gustOnly": 31,
+   "gustOnlyConfirmed": 6,
+   "rainOnly": 350,
+   "rainOnlyConfirmed": 90,
+   "reportDays": 151,
+   "reportDaysFlagged": 130,
+   "pm1": {
+    "stormConfirmed": 41,
+    "reportDaysFlagged": 146
+   }
+  },
+  "wallSeconds": 2153.3
+ },
+ {
+  "city": "Chicago",
+  "draftSeconds": 20.1,
+  "steps": [
+   "place",
+   "event",
+   "reports",
+   "compare"
+  ],
+  "event": {
+   "id": "s2",
+   "kind": "event",
+   "title": "Count May–September thunderstorm days",
+   "area": "s1",
+   "parts": [
+    {
+     "measure": "GUST",
+     "daily": "max",
+     "above": 15
+    },
+    {
+     "measure": "APCP",
+     "daily": "sum",
+     "above": 20
+    }
+   ],
+   "where": {
+    "kind": "any"
+   },
+   "years": [
+    2015,
+    2023
+   ],
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "aroundKm": 25,
+  "bbox": [
+   -87.92603132732707,
+   41.65098380625224,
+   -87.32281107267293,
+   42.10013939374775
+  ],
+  "areas": [
+   {
+    "state": "Illinois",
+    "county": "Cook County"
+   },
+   {
+    "state": "Indiana",
+    "county": "Lake County"
+   }
+  ],
+  "totals": {
+   "episodes": 87,
+   "eventDays": 105,
+   "allParts": 105,
+   "partOnly": {
+    "GUST": 179,
+    "APCP": 122
+   },
+   "events": 105,
+   "onlyFirst": 179,
+   "onlySecond": 122,
+   "notJudged": 53
+  },
+  "parts": [
+   {
+    "measure": "GUST",
+    "source": "hrrr",
+    "format": "grib2",
+    "bytesFetched": 39019284014,
+    "bytesReused": 132150,
+    "fromProfile": false
+   },
+   {
+    "measure": "APCP",
+    "source": "aorc",
+    "format": "zarr-v2",
+    "bytesFetched": 78805019,
+    "bytesReused": 2220368,
+    "fromProfile": false
+   }
+  ],
+  "perSeason": [
+   {
+    "label": "2015",
+    "eventDays": 9,
+    "eventHit": 4,
+    "partOnly": {
+     "GUST": {
+      "days": 16,
+      "hit": 1
+     },
+     "APCP": {
+      "days": 18,
+      "hit": 4
+     }
+    },
+    "reportDays": 10,
+    "reportDaysFlagged": 9,
+    "plusMinusOne": {
+     "eventDays": 9,
+     "eventHit": 7,
+     "partOnly": {
+      "GUST": {
+       "days": 16,
+       "hit": 2
+      },
+      "APCP": {
+       "days": 18,
+       "hit": 6
+      }
+     },
+     "reportDays": 10,
+     "reportDaysFlagged": 10
+    }
+   },
+   {
+    "label": "2016",
+    "eventDays": 7,
+    "eventHit": 4,
+    "partOnly": {
+     "GUST": {
+      "days": 17,
+      "hit": 0
+     },
+     "APCP": {
+      "days": 14,
+      "hit": 4
+     }
+    },
+    "reportDays": 11,
+    "reportDaysFlagged": 9,
+    "plusMinusOne": {
+     "eventDays": 7,
+     "eventHit": 4,
+     "partOnly": {
+      "GUST": {
+       "days": 17,
+       "hit": 1
+      },
+      "APCP": {
+       "days": 14,
+       "hit": 5
+      }
+     },
+     "reportDays": 11,
+     "reportDaysFlagged": 11
+    }
+   },
+   {
+    "label": "2017",
+    "eventDays": 9,
+    "eventHit": 2,
+    "partOnly": {
+     "GUST": {
+      "days": 23,
+      "hit": 1
+     },
+     "APCP": {
+      "days": 7,
+      "hit": 1
+     }
+    },
+    "reportDays": 8,
+    "reportDaysFlagged": 4,
+    "plusMinusOne": {
+     "eventDays": 9,
+     "eventHit": 4,
+     "partOnly": {
+      "GUST": {
+       "days": 23,
+       "hit": 6
+      },
+      "APCP": {
+       "days": 7,
+       "hit": 2
+      }
+     },
+     "reportDays": 8,
+     "reportDaysFlagged": 6
+    }
+   },
+   {
+    "label": "2018",
+    "eventDays": 7,
+    "eventHit": 3,
+    "partOnly": {
+     "GUST": {
+      "days": 14,
+      "hit": 2
+     },
+     "APCP": {
+      "days": 25,
+      "hit": 5
+     }
+    },
+    "reportDays": 12,
+    "reportDaysFlagged": 10,
+    "plusMinusOne": {
+     "eventDays": 7,
+     "eventHit": 4,
+     "partOnly": {
+      "GUST": {
+       "days": 14,
+       "hit": 5
+      },
+      "APCP": {
+       "days": 25,
+       "hit": 12
+      }
+     },
+     "reportDays": 12,
+     "reportDaysFlagged": 11
+    }
+   },
+   {
+    "label": "2019",
+    "eventDays": 17,
+    "eventHit": 5,
+    "partOnly": {
+     "GUST": {
+      "days": 10,
+      "hit": 2
+     },
+     "APCP": {
+      "days": 19,
+      "hit": 3
+     }
+    },
+    "reportDays": 12,
+    "reportDaysFlagged": 10,
+    "plusMinusOne": {
+     "eventDays": 17,
+     "eventHit": 7,
+     "partOnly": {
+      "GUST": {
+       "days": 10,
+       "hit": 2
+      },
+      "APCP": {
+       "days": 19,
+       "hit": 6
+      }
+     },
+     "reportDays": 12,
+     "reportDaysFlagged": 11
+    }
+   },
+   {
+    "label": "2020",
+    "eventDays": 13,
+    "eventHit": 6,
+    "partOnly": {
+     "GUST": {
+      "days": 10,
+      "hit": 1
+     },
+     "APCP": {
+      "days": 14,
+      "hit": 3
+     }
+    },
+    "reportDays": 13,
+    "reportDaysFlagged": 10,
+    "plusMinusOne": {
+     "eventDays": 13,
+     "eventHit": 8,
+     "partOnly": {
+      "GUST": {
+       "days": 10,
+       "hit": 2
+      },
+      "APCP": {
+       "days": 14,
+       "hit": 7
+      }
+     },
+     "reportDays": 13,
+     "reportDaysFlagged": 13
+    }
+   },
+   {
+    "label": "2021",
+    "eventDays": 13,
+    "eventHit": 6,
+    "partOnly": {
+     "GUST": {
+      "days": 32,
+      "hit": 4
+     },
+     "APCP": {
+      "days": 9,
+      "hit": 3
+     }
+    },
+    "reportDays": 14,
+    "reportDaysFlagged": 13,
+    "plusMinusOne": {
+     "eventDays": 13,
+     "eventHit": 9,
+     "partOnly": {
+      "GUST": {
+       "days": 32,
+       "hit": 9
+      },
+      "APCP": {
+       "days": 9,
+       "hit": 3
+      }
+     },
+     "reportDays": 14,
+     "reportDaysFlagged": 14
+    }
+   },
+   {
+    "label": "2022",
+    "eventDays": 15,
+    "eventHit": 7,
+    "partOnly": {
+     "GUST": {
+      "days": 31,
+      "hit": 4
+     },
+     "APCP": {
+      "days": 6,
+      "hit": 0
+     }
+    },
+    "reportDays": 12,
+    "reportDaysFlagged": 11,
+    "plusMinusOne": {
+     "eventDays": 15,
+     "eventHit": 8,
+     "partOnly": {
+      "GUST": {
+       "days": 31,
+       "hit": 11
+      },
+      "APCP": {
+       "days": 6,
+       "hit": 0
+      }
+     },
+     "reportDays": 12,
+     "reportDaysFlagged": 12
+    }
+   },
+   {
+    "label": "2023",
+    "eventDays": 15,
+    "eventHit": 8,
+    "partOnly": {
+     "GUST": {
+      "days": 26,
+      "hit": 0
+     },
+     "APCP": {
+      "days": 10,
+      "hit": 4
+     }
+    },
+    "reportDays": 12,
+    "reportDaysFlagged": 12,
+    "plusMinusOne": {
+     "eventDays": 15,
+     "eventHit": 11,
+     "partOnly": {
+      "GUST": {
+       "days": 26,
+       "hit": 1
+      },
+      "APCP": {
+       "days": 10,
+       "hit": 5
+      }
+     },
+     "reportDays": 12,
+     "reportDaysFlagged": 12
+    }
+   }
+  ],
+  "cmp": {
+   "stormDays": 105,
+   "stormConfirmed": 45,
+   "gustOnly": 179,
+   "gustOnlyConfirmed": 15,
+   "rainOnly": 122,
+   "rainOnlyConfirmed": 27,
+   "reportDays": 104,
+   "reportDaysFlagged": 88,
+   "pm1": {
+    "stormConfirmed": 62,
+    "reportDaysFlagged": 100
+   }
+  },
+  "wallSeconds": 2072.7
+ },
+ {
+  "city": "Minneapolis",
+  "draftSeconds": 19.8,
+  "steps": [
+   "place",
+   "event",
+   "reports",
+   "compare"
+  ],
+  "event": {
+   "id": "s2",
+   "kind": "event",
+   "title": "Count May–September thunderstorm days",
+   "area": "s1",
+   "parts": [
+    {
+     "measure": "GUST",
+     "daily": "max",
+     "above": 15
+    },
+    {
+     "measure": "APCP",
+     "daily": "sum",
+     "above": 20
+    }
+   ],
+   "where": {
+    "kind": "any"
+   },
+   "years": [
+    2015,
+    2023
+   ],
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "aroundKm": 25,
+  "bbox": [
+   -93.58294440345787,
+   44.752721706252245,
+   -92.94799399654212,
+   45.201877293747756
+  ],
+  "areas": [
+   {
+    "state": "Minnesota",
+    "county": "Hennepin County"
+   },
+   {
+    "state": "Minnesota",
+    "county": "Anoka County"
+   },
+   {
+    "state": "Minnesota",
+    "county": "Dakota County"
+   },
+   {
+    "state": "Minnesota",
+    "county": "Ramsey County"
+   }
+  ],
+  "totals": {
+   "episodes": 86,
+   "eventDays": 97,
+   "allParts": 97,
+   "partOnly": {
+    "GUST": 180,
+    "APCP": 118
+   },
+   "events": 97,
+   "onlyFirst": 180,
+   "onlySecond": 118,
+   "notJudged": 43
+  },
+  "parts": [
+   {
+    "measure": "GUST",
+    "source": "hrrr",
+    "format": "grib2",
+    "bytesFetched": 39019284014,
+    "bytesReused": 132150,
+    "fromProfile": false
+   },
+   {
+    "measure": "APCP",
+    "source": "aorc",
+    "format": "zarr-v2",
+    "bytesFetched": 35531522,
+    "bytesReused": 2220368,
+    "fromProfile": false
+   }
+  ],
+  "perSeason": [
+   {
+    "label": "2015",
+    "eventDays": 15,
+    "eventHit": 4,
+    "partOnly": {
+     "GUST": {
+      "days": 14,
+      "hit": 0
+     },
+     "APCP": {
+      "days": 15,
+      "hit": 2
+     }
+    },
+    "reportDays": 6,
+    "reportDaysFlagged": 6,
+    "plusMinusOne": {
+     "eventDays": 15,
+     "eventHit": 5,
+     "partOnly": {
+      "GUST": {
+       "days": 14,
+       "hit": 1
+      },
+      "APCP": {
+       "days": 15,
+       "hit": 3
+      }
+     },
+     "reportDays": 6,
+     "reportDaysFlagged": 6
+    }
+   },
+   {
+    "label": "2016",
+    "eventDays": 12,
+    "eventHit": 7,
+    "partOnly": {
+     "GUST": {
+      "days": 26,
+      "hit": 2
+     },
+     "APCP": {
+      "days": 14,
+      "hit": 5
+     }
+    },
+    "reportDays": 15,
+    "reportDaysFlagged": 15,
+    "plusMinusOne": {
+     "eventDays": 12,
+     "eventHit": 7,
+     "partOnly": {
+      "GUST": {
+       "days": 26,
+       "hit": 3
+      },
+      "APCP": {
+       "days": 14,
+       "hit": 8
+      }
+     },
+     "reportDays": 15,
+     "reportDaysFlagged": 15
+    }
+   },
+   {
+    "label": "2017",
+    "eventDays": 14,
+    "eventHit": 4,
+    "partOnly": {
+     "GUST": {
+      "days": 15,
+      "hit": 1
+     },
+     "APCP": {
+      "days": 8,
+      "hit": 2
+     }
+    },
+    "reportDays": 7,
+    "reportDaysFlagged": 7,
+    "plusMinusOne": {
+     "eventDays": 14,
+     "eventHit": 4,
+     "partOnly": {
+      "GUST": {
+       "days": 15,
+       "hit": 6
+      },
+      "APCP": {
+       "days": 8,
+       "hit": 2
+      }
+     },
+     "reportDays": 7,
+     "reportDaysFlagged": 7
+    }
+   },
+   {
+    "label": "2018",
+    "eventDays": 9,
+    "eventHit": 3,
+    "partOnly": {
+     "GUST": {
+      "days": 16,
+      "hit": 0
+     },
+     "APCP": {
+      "days": 19,
+      "hit": 2
+     }
+    },
+    "reportDays": 6,
+    "reportDaysFlagged": 5,
+    "plusMinusOne": {
+     "eventDays": 9,
+     "eventHit": 4,
+     "partOnly": {
+      "GUST": {
+       "days": 16,
+       "hit": 3
+      },
+      "APCP": {
+       "days": 19,
+       "hit": 3
+      }
+     },
+     "reportDays": 6,
+     "reportDaysFlagged": 6
+    }
+   },
+   {
+    "label": "2019",
+    "eventDays": 15,
+    "eventHit": 2,
+    "partOnly": {
+     "GUST": {
+      "days": 14,
+      "hit": 0
+     },
+     "APCP": {
+      "days": 18,
+      "hit": 4
+     }
+    },
+    "reportDays": 7,
+    "reportDaysFlagged": 6,
+    "plusMinusOne": {
+     "eventDays": 15,
+     "eventHit": 2,
+     "partOnly": {
+      "GUST": {
+       "days": 14,
+       "hit": 1
+      },
+      "APCP": {
+       "days": 18,
+       "hit": 6
+      }
+     },
+     "reportDays": 7,
+     "reportDaysFlagged": 6
+    }
+   },
+   {
+    "label": "2020",
+    "eventDays": 9,
+    "eventHit": 2,
+    "partOnly": {
+     "GUST": {
+      "days": 23,
+      "hit": 1
+     },
+     "APCP": {
+      "days": 12,
+      "hit": 2
+     }
+    },
+    "reportDays": 6,
+    "reportDaysFlagged": 5,
+    "plusMinusOne": {
+     "eventDays": 9,
+     "eventHit": 3,
+     "partOnly": {
+      "GUST": {
+       "days": 23,
+       "hit": 1
+      },
+      "APCP": {
+       "days": 12,
+       "hit": 5
+      }
+     },
+     "reportDays": 6,
+     "reportDaysFlagged": 5
+    }
+   },
+   {
+    "label": "2021",
+    "eventDays": 7,
+    "eventHit": 1,
+    "partOnly": {
+     "GUST": {
+      "days": 23,
+      "hit": 1
+     },
+     "APCP": {
+      "days": 12,
+      "hit": 1
+     }
+    },
+    "reportDays": 4,
+    "reportDaysFlagged": 3,
+    "plusMinusOne": {
+     "eventDays": 7,
+     "eventHit": 1,
+     "partOnly": {
+      "GUST": {
+       "days": 23,
+       "hit": 3
+      },
+      "APCP": {
+       "days": 12,
+       "hit": 2
+      }
+     },
+     "reportDays": 4,
+     "reportDaysFlagged": 4
+    }
+   },
+   {
+    "label": "2022",
+    "eventDays": 7,
+    "eventHit": 3,
+    "partOnly": {
+     "GUST": {
+      "days": 37,
+      "hit": 3
+     },
+     "APCP": {
+      "days": 7,
+      "hit": 0
+     }
+    },
+    "reportDays": 6,
+    "reportDaysFlagged": 6,
+    "plusMinusOne": {
+     "eventDays": 7,
+     "eventHit": 4,
+     "partOnly": {
+      "GUST": {
+       "days": 37,
+       "hit": 8
+      },
+      "APCP": {
+       "days": 7,
+       "hit": 0
+      }
+     },
+     "reportDays": 6,
+     "reportDaysFlagged": 6
+    }
+   },
+   {
+    "label": "2023",
+    "eventDays": 9,
+    "eventHit": 1,
+    "partOnly": {
+     "GUST": {
+      "days": 12,
+      "hit": 1
+     },
+     "APCP": {
+      "days": 13,
+      "hit": 2
+     }
+    },
+    "reportDays": 7,
+    "reportDaysFlagged": 4,
+    "plusMinusOne": {
+     "eventDays": 9,
+     "eventHit": 3,
+     "partOnly": {
+      "GUST": {
+       "days": 12,
+       "hit": 1
+      },
+      "APCP": {
+       "days": 13,
+       "hit": 3
+      }
+     },
+     "reportDays": 7,
+     "reportDaysFlagged": 6
+    }
+   }
+  ],
+  "cmp": {
+   "stormDays": 97,
+   "stormConfirmed": 27,
+   "gustOnly": 180,
+   "gustOnlyConfirmed": 9,
+   "rainOnly": 118,
+   "rainOnlyConfirmed": 20,
+   "reportDays": 64,
+   "reportDaysFlagged": 57,
+   "pm1": {
+    "stormConfirmed": 33,
+    "reportDaysFlagged": 61
+   }
+  },
+  "wallSeconds": 1536.9
+ },
+ {
+  "city": "New York City",
+  "draftSeconds": 24.8,
+  "steps": [
+   "place",
+   "event",
+   "reports",
+   "compare"
+  ],
+  "event": {
+   "id": "s2",
+   "kind": "event",
+   "title": "Count May–September thunderstorm days",
+   "area": "s1",
+   "parts": [
+    {
+     "measure": "GUST",
+     "daily": "max",
+     "above": 15
+    },
+    {
+     "measure": "APCP",
+     "daily": "sum",
+     "above": 20
+    }
+   ],
+   "where": {
+    "kind": "any"
+   },
+   "years": [
+    2015,
+    2023
+   ],
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "aroundKm": 25,
+  "bbox": [
+   -74.30229609425476,
+   40.488150306252244,
+   -73.70973430574523,
+   40.937305893747755
+  ],
+  "areas": [
+   {
+    "state": "New Jersey",
+    "county": "Essex County"
+   },
+   {
+    "state": "New Jersey",
+    "county": "Passaic County"
+   },
+   {
+    "state": "New York",
+    "county": "Kings County"
+   },
+   {
+    "state": "New York",
+    "county": "New York County"
+   },
+   {
+    "state": "New Jersey",
+    "county": "Bergen County"
+   },
+   {
+    "state": "New York",
+    "county": "Queens County"
+   },
+   {
+    "state": "New York",
+    "county": "Bronx County"
+   }
+  ],
+  "totals": {
+   "episodes": 79,
+   "eventDays": 88,
+   "allParts": 88,
+   "partOnly": {
+    "GUST": 184,
+    "APCP": 161
+   },
+   "events": 88,
+   "onlyFirst": 184,
+   "onlySecond": 161,
+   "notJudged": 55
+  },
+  "parts": [
+   {
+    "measure": "GUST",
+    "source": "hrrr",
+    "format": "grib2",
+    "bytesFetched": 39019284014,
+    "bytesReused": 132150,
+    "fromProfile": false
+   },
+   {
+    "measure": "APCP",
+    "source": "aorc",
+    "format": "zarr-v2",
+    "bytesFetched": 32970869,
+    "bytesReused": 2220368,
+    "fromProfile": false
+   }
+  ],
+  "perSeason": [
+   {
+    "label": "2015",
+    "eventDays": 5,
+    "eventHit": 2,
+    "partOnly": {
+     "GUST": {
+      "days": 23,
+      "hit": 1
+     },
+     "APCP": {
+      "days": 14,
+      "hit": 6
+     }
+    },
+    "reportDays": 9,
+    "reportDaysFlagged": 9,
+    "plusMinusOne": {
+     "eventDays": 5,
+     "eventHit": 2,
+     "partOnly": {
+      "GUST": {
+       "days": 23,
+       "hit": 2
+      },
+      "APCP": {
+       "days": 14,
+       "hit": 8
+      }
+     },
+     "reportDays": 9,
+     "reportDaysFlagged": 9
+    }
+   },
+   {
+    "label": "2016",
+    "eventDays": 4,
+    "eventHit": 2,
+    "partOnly": {
+     "GUST": {
+      "days": 19,
+      "hit": 2
+     },
+     "APCP": {
+      "days": 14,
+      "hit": 4
+     }
+    },
+    "reportDays": 8,
+    "reportDaysFlagged": 8,
+    "plusMinusOne": {
+     "eventDays": 4,
+     "eventHit": 2,
+     "partOnly": {
+      "GUST": {
+       "days": 19,
+       "hit": 2
+      },
+      "APCP": {
+       "days": 14,
+       "hit": 5
+      }
+     },
+     "reportDays": 8,
+     "reportDaysFlagged": 8
+    }
+   },
+   {
+    "label": "2017",
+    "eventDays": 8,
+    "eventHit": 4,
+    "partOnly": {
+     "GUST": {
+      "days": 18,
+      "hit": 1
+     },
+     "APCP": {
+      "days": 14,
+      "hit": 3
+     }
+    },
+    "reportDays": 9,
+    "reportDaysFlagged": 8,
+    "plusMinusOne": {
+     "eventDays": 8,
+     "eventHit": 5,
+     "partOnly": {
+      "GUST": {
+       "days": 18,
+       "hit": 4
+      },
+      "APCP": {
+       "days": 14,
+       "hit": 3
+      }
+     },
+     "reportDays": 9,
+     "reportDaysFlagged": 8
+    }
+   },
+   {
+    "label": "2018",
+    "eventDays": 12,
+    "eventHit": 5,
+    "partOnly": {
+     "GUST": {
+      "days": 11,
+      "hit": 2
+     },
+     "APCP": {
+      "days": 26,
+      "hit": 8
+     }
+    },
+    "reportDays": 16,
+    "reportDaysFlagged": 15,
+    "plusMinusOne": {
+     "eventDays": 12,
+     "eventHit": 7,
+     "partOnly": {
+      "GUST": {
+       "days": 11,
+       "hit": 2
+      },
+      "APCP": {
+       "days": 26,
+       "hit": 13
+      }
+     },
+     "reportDays": 16,
+     "reportDaysFlagged": 16
+    }
+   },
+   {
+    "label": "2019",
+    "eventDays": 7,
+    "eventHit": 3,
+    "partOnly": {
+     "GUST": {
+      "days": 9,
+      "hit": 2
+     },
+     "APCP": {
+      "days": 27,
+      "hit": 12
+     }
+    },
+    "reportDays": 22,
+    "reportDaysFlagged": 17,
+    "plusMinusOne": {
+     "eventDays": 7,
+     "eventHit": 5,
+     "partOnly": {
+      "GUST": {
+       "days": 9,
+       "hit": 2
+      },
+      "APCP": {
+       "days": 27,
+       "hit": 14
+      }
+     },
+     "reportDays": 22,
+     "reportDaysFlagged": 19
+    }
+   },
+   {
+    "label": "2020",
+    "eventDays": 10,
+    "eventHit": 6,
+    "partOnly": {
+     "GUST": {
+      "days": 19,
+      "hit": 1
+     },
+     "APCP": {
+      "days": 17,
+      "hit": 7
+     }
+    },
+    "reportDays": 19,
+    "reportDaysFlagged": 14,
+    "plusMinusOne": {
+     "eventDays": 10,
+     "eventHit": 6,
+     "partOnly": {
+      "GUST": {
+       "days": 19,
+       "hit": 4
+      },
+      "APCP": {
+       "days": 17,
+       "hit": 11
+      }
+     },
+     "reportDays": 19,
+     "reportDaysFlagged": 18
+    }
+   },
+   {
+    "label": "2021",
+    "eventDays": 16,
+    "eventHit": 8,
+    "partOnly": {
+     "GUST": {
+      "days": 27,
+      "hit": 2
+     },
+     "APCP": {
+      "days": 19,
+      "hit": 10
+     }
+    },
+    "reportDays": 22,
+    "reportDaysFlagged": 20,
+    "plusMinusOne": {
+     "eventDays": 16,
+     "eventHit": 12,
+     "partOnly": {
+      "GUST": {
+       "days": 27,
+       "hit": 7
+      },
+      "APCP": {
+       "days": 19,
+       "hit": 13
+      }
+     },
+     "reportDays": 22,
+     "reportDaysFlagged": 22
+    }
+   },
+   {
+    "label": "2022",
+    "eventDays": 9,
+    "eventHit": 5,
+    "partOnly": {
+     "GUST": {
+      "days": 40,
+      "hit": 3
+     },
+     "APCP": {
+      "days": 12,
+      "hit": 3
+     }
+    },
+    "reportDays": 11,
+    "reportDaysFlagged": 11,
+    "plusMinusOne": {
+     "eventDays": 9,
+     "eventHit": 5,
+     "partOnly": {
+      "GUST": {
+       "days": 40,
+       "hit": 8
+      },
+      "APCP": {
+       "days": 12,
+       "hit": 4
+      }
+     },
+     "reportDays": 11,
+     "reportDaysFlagged": 11
+    }
+   },
+   {
+    "label": "2023",
+    "eventDays": 17,
+    "eventHit": 6,
+    "partOnly": {
+     "GUST": {
+      "days": 18,
+      "hit": 0
+     },
+     "APCP": {
+      "days": 18,
+      "hit": 4
+     }
+    },
+    "reportDays": 10,
+    "reportDaysFlagged": 10,
+    "plusMinusOne": {
+     "eventDays": 17,
+     "eventHit": 6,
+     "partOnly": {
+      "GUST": {
+       "days": 18,
+       "hit": 1
+      },
+      "APCP": {
+       "days": 18,
+       "hit": 9
+      }
+     },
+     "reportDays": 10,
+     "reportDaysFlagged": 10
+    }
+   }
+  ],
+  "cmp": {
+   "stormDays": 88,
+   "stormConfirmed": 41,
+   "gustOnly": 184,
+   "gustOnlyConfirmed": 14,
+   "rainOnly": 161,
+   "rainOnlyConfirmed": 57,
+   "reportDays": 126,
+   "reportDaysFlagged": 112,
+   "pm1": {
+    "stormConfirmed": 50,
+    "reportDaysFlagged": 121
+   }
+  },
+  "wallSeconds": 1504.2
+ },
+ {
+  "city": "Seattle",
+  "draftSeconds": 19.6,
+  "steps": [
+   "place",
+   "event",
+   "reports",
+   "compare"
+  ],
+  "event": {
+   "id": "s2",
+   "kind": "event",
+   "title": "Count May–September thunderstorm days",
+   "area": "s1",
+   "parts": [
+    {
+     "measure": "GUST",
+     "daily": "max",
+     "above": 15
+    },
+    {
+     "measure": "APCP",
+     "daily": "sum",
+     "above": 20
+    }
+   ],
+   "where": {
+    "kind": "any"
+   },
+   "years": [
+    2015,
+    2023
+   ],
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "aroundKm": 25,
+  "bbox": [
+   -122.66313844909635,
+   47.37925430625224,
+   -121.99698555090364,
+   47.828409893747754
+  ],
+  "areas": [
+   {
+    "state": "Washington",
+    "county": "King County"
+   },
+   {
+    "state": "Washington",
+    "county": "Kitsap County"
+   }
+  ],
+  "totals": {
+   "episodes": 18,
+   "eventDays": 24,
+   "allParts": 24,
+   "partOnly": {
+    "GUST": 35,
+    "APCP": 29
+   },
+   "events": 24,
+   "onlyFirst": 35,
+   "onlySecond": 29,
+   "notJudged": 55
+  },
+  "parts": [
+   {
+    "measure": "GUST",
+    "source": "hrrr",
+    "format": "grib2",
+    "bytesFetched": 39015397161,
+    "bytesReused": 132150,
+    "fromProfile": false
+   },
+   {
+    "measure": "APCP",
+    "source": "aorc",
+    "format": "zarr-v2",
+    "bytesFetched": 59657284,
+    "bytesReused": 2220368,
+    "fromProfile": false
+   }
+  ],
+  "perSeason": [
+   {
+    "label": "2015",
+    "eventDays": 5,
+    "eventHit": 0,
+    "partOnly": {
+     "GUST": {
+      "days": 3,
+      "hit": 0
+     },
+     "APCP": {
+      "days": 0,
+      "hit": 0
+     }
+    },
+    "reportDays": 0,
+    "reportDaysFlagged": 0,
+    "plusMinusOne": {
+     "eventDays": 5,
+     "eventHit": 0,
+     "partOnly": {
+      "GUST": {
+       "days": 3,
+       "hit": 0
+      },
+      "APCP": {
+       "days": 0,
+       "hit": 0
+      }
+     },
+     "reportDays": 0,
+     "reportDaysFlagged": 0
+    }
+   },
+   {
+    "label": "2016",
+    "eventDays": 1,
+    "eventHit": 0,
+    "partOnly": {
+     "GUST": {
+      "days": 3,
+      "hit": 0
+     },
+     "APCP": {
+      "days": 3,
+      "hit": 0
+     }
+    },
+    "reportDays": 0,
+    "reportDaysFlagged": 0,
+    "plusMinusOne": {
+     "eventDays": 1,
+     "eventHit": 0,
+     "partOnly": {
+      "GUST": {
+       "days": 3,
+       "hit": 0
+      },
+      "APCP": {
+       "days": 3,
+       "hit": 0
+      }
+     },
+     "reportDays": 0,
+     "reportDaysFlagged": 0
+    }
+   },
+   {
+    "label": "2017",
+    "eventDays": 3,
+    "eventHit": 0,
+    "partOnly": {
+     "GUST": {
+      "days": 0,
+      "hit": 0
+     },
+     "APCP": {
+      "days": 1,
+      "hit": 0
+     }
+    },
+    "reportDays": 0,
+    "reportDaysFlagged": 0,
+    "plusMinusOne": {
+     "eventDays": 3,
+     "eventHit": 0,
+     "partOnly": {
+      "GUST": {
+       "days": 0,
+       "hit": 0
+      },
+      "APCP": {
+       "days": 1,
+       "hit": 0
+      }
+     },
+     "reportDays": 0,
+     "reportDaysFlagged": 0
+    }
+   },
+   {
+    "label": "2018",
+    "eventDays": 1,
+    "eventHit": 0,
+    "partOnly": {
+     "GUST": {
+      "days": 2,
+      "hit": 0
+     },
+     "APCP": {
+      "days": 1,
+      "hit": 0
+     }
+    },
+    "reportDays": 0,
+    "reportDaysFlagged": 0,
+    "plusMinusOne": {
+     "eventDays": 1,
+     "eventHit": 0,
+     "partOnly": {
+      "GUST": {
+       "days": 2,
+       "hit": 0
+      },
+      "APCP": {
+       "days": 1,
+       "hit": 0
+      }
+     },
+     "reportDays": 0,
+     "reportDaysFlagged": 0
+    }
+   },
+   {
+    "label": "2019",
+    "eventDays": 1,
+    "eventHit": 0,
+    "partOnly": {
+     "GUST": {
+      "days": 5,
+      "hit": 0
+     },
+     "APCP": {
+      "days": 3,
+      "hit": 0
+     }
+    },
+    "reportDays": 0,
+    "reportDaysFlagged": 0,
+    "plusMinusOne": {
+     "eventDays": 1,
+     "eventHit": 0,
+     "partOnly": {
+      "GUST": {
+       "days": 5,
+       "hit": 0
+      },
+      "APCP": {
+       "days": 3,
+       "hit": 0
+      }
+     },
+     "reportDays": 0,
+     "reportDaysFlagged": 0
+    }
+   },
+   {
+    "label": "2020",
+    "eventDays": 4,
+    "eventHit": 0,
+    "partOnly": {
+     "GUST": {
+      "days": 3,
+      "hit": 0
+     },
+     "APCP": {
+      "days": 10,
+      "hit": 0
+     }
+    },
+    "reportDays": 0,
+    "reportDaysFlagged": 0,
+    "plusMinusOne": {
+     "eventDays": 4,
+     "eventHit": 0,
+     "partOnly": {
+      "GUST": {
+       "days": 3,
+       "hit": 0
+      },
+      "APCP": {
+       "days": 10,
+       "hit": 0
+      }
+     },
+     "reportDays": 0,
+     "reportDaysFlagged": 0
+    }
+   },
+   {
+    "label": "2021",
+    "eventDays": 4,
+    "eventHit": 0,
+    "partOnly": {
+     "GUST": {
+      "days": 7,
+      "hit": 0
+     },
+     "APCP": {
+      "days": 3,
+      "hit": 0
+     }
+    },
+    "reportDays": 0,
+    "reportDaysFlagged": 0,
+    "plusMinusOne": {
+     "eventDays": 4,
+     "eventHit": 0,
+     "partOnly": {
+      "GUST": {
+       "days": 7,
+       "hit": 0
+      },
+      "APCP": {
+       "days": 3,
+       "hit": 0
+      }
+     },
+     "reportDays": 0,
+     "reportDaysFlagged": 0
+    }
+   },
+   {
+    "label": "2022",
+    "eventDays": 3,
+    "eventHit": 0,
+    "partOnly": {
+     "GUST": {
+      "days": 8,
+      "hit": 0
+     },
+     "APCP": {
+      "days": 4,
+      "hit": 0
+     }
+    },
+    "reportDays": 0,
+    "reportDaysFlagged": 0,
+    "plusMinusOne": {
+     "eventDays": 3,
+     "eventHit": 0,
+     "partOnly": {
+      "GUST": {
+       "days": 8,
+       "hit": 0
+      },
+      "APCP": {
+       "days": 4,
+       "hit": 0
+      }
+     },
+     "reportDays": 0,
+     "reportDaysFlagged": 0
+    }
+   },
+   {
+    "label": "2023",
+    "eventDays": 2,
+    "eventHit": 0,
+    "partOnly": {
+     "GUST": {
+      "days": 4,
+      "hit": 0
+     },
+     "APCP": {
+      "days": 4,
+      "hit": 0
+     }
+    },
+    "reportDays": 0,
+    "reportDaysFlagged": 0,
+    "plusMinusOne": {
+     "eventDays": 2,
+     "eventHit": 0,
+     "partOnly": {
+      "GUST": {
+       "days": 4,
+       "hit": 0
+      },
+      "APCP": {
+       "days": 4,
+       "hit": 0
+      }
+     },
+     "reportDays": 0,
+     "reportDaysFlagged": 0
+    }
+   }
+  ],
+  "cmp": {
+   "stormDays": 24,
+   "stormConfirmed": 0,
+   "gustOnly": 35,
+   "gustOnlyConfirmed": 0,
+   "rainOnly": 29,
+   "rainOnlyConfirmed": 0,
+   "reportDays": 0,
+   "reportDaysFlagged": 0,
+   "pm1": {
+    "stormConfirmed": 0,
+    "reportDaysFlagged": 0
+   }
+  },
+  "wallSeconds": 1536.1
+ }
+]

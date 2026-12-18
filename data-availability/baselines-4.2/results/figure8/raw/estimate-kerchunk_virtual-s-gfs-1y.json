@@ -1,0 +1,103 @@
+{
+ "schema": "bench-compare/estimate/1",
+ "tool": "kerchunk_virtual",
+ "id": "s-gfs-1y",
+ "archive": "gfs",
+ "window": "1y",
+ "days": 366,
+ "status": "extrapolated",
+ "reason": "time 22.1 min > 15.0 min",
+ "method": {
+  "bytes": "units (1464) x mean client bytes per unit measured in the 3m window (753657 B/unit)",
+  "time": "least-squares line through 1d (5.4 s), 1w (26.0 s), 1m (113.4 s), 3m (331.3 s)"
+ },
+ "inputs": {
+  "units": 1464,
+  "units_how": "GRIB messages (one per cycle file), from the resolved selection",
+  "basis": [
+   {
+    "window": "1d",
+    "days": 1,
+    "units": 4,
+    "n": 3,
+    "time_s": 5.425352200003545,
+    "build_time_s": 4.3089219000030425,
+    "client_bytes": 2952644,
+    "wire_bytes": 3176084
+   },
+   {
+    "window": "1w",
+    "days": 7,
+    "units": 28,
+    "n": 3,
+    "time_s": 26.020387199998368,
+    "build_time_s": 24.633037300001888,
+    "client_bytes": 20913907,
+    "wire_bytes": 22798489
+   },
+   {
+    "window": "1m",
+    "days": 31,
+    "units": 124,
+    "n": 3,
+    "time_s": 113.38462440000148,
+    "build_time_s": 111.04311400000006,
+    "client_bytes": 92786064,
+    "wire_bytes": 98773269
+   },
+   {
+    "window": "3m",
+    "days": 91,
+    "units": 364,
+    "n": 1,
+    "time_s": 331.26201230000146,
+    "build_time_s": 326.5154946000002,
+    "client_bytes": 274331255,
+    "wire_bytes": 296851801
+   }
+  ],
+  "rate_basis_window": "3m",
+  "rate_client_bytes_per_unit": 753657.293956044,
+  "wire_over_client": 1.082092527152985,
+  "time_points": [
+   [
+    1,
+    5.425352200003545
+   ],
+   [
+    7,
+    26.020387199998368
+   ],
+   [
+    31,
+    113.38462440000148
+   ],
+   [
+    91,
+    331.26201230000146
+   ]
+  ],
+  "time_fit": {
+   "a_s": 1.1691764723812526,
+   "b_s_per_day": 3.6262743862344604,
+   "n_points": 4
+  },
+  "card": null,
+  "gate": null,
+  "arithmetic_client_bytes": 1103354278.3516483
+ },
+ "expected": {
+  "exp_client_bytes": 1103354278.3516483,
+  "exp_wire_bytes": 1193931419.4065933,
+  "exp_seconds": 1328.3856018341937,
+  "exp_build_seconds": 1312.5861728845393,
+  "exp_query_seconds": 15.799428949654326
+ },
+ "cap": {
+  "max_gb": 2.0,
+  "max_min": 15.0
+ },
+ "cap_exceeded": [
+  "time 22.1 min > 15.0 min"
+ ]
+}

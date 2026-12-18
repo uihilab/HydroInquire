@@ -1,0 +1,33 @@
+{
+  "_note": "Seven comparison queries, one per row of Table 3. Each is a fixed draft (what the planner model emits), so no model is involved. The dates lie inside every archive's coverage and are the same for every tool.",
+  "queries": [
+    { "id": "q1", "table3": "New Orleans, 1 month, rain total", "archive": "AORC (Zarr)",
+      "question": "Total rainfall in New Orleans in January 2023",
+      "draft": { "source": "aorc", "variable": "APCP", "level": "surface", "region": "New Orleans", "op": "sum", "over": "whole-area" },
+      "tools": ["hydroinquire", "xarray_zarr"] },
+    { "id": "q2", "table3": "Louisiana, 1 month, rain map", "archive": "AORC (Zarr)",
+      "question": "Rainfall map of Louisiana in January 2023",
+      "draft": { "source": "aorc", "variable": "APCP", "level": "surface", "region": "Louisiana", "op": "sum", "over": "per-cell" },
+      "tools": ["hydroinquire", "xarray_zarr"] },
+    { "id": "q3", "table3": "Hanoi, 1 day, mean temperature", "archive": "ERA5 (Zarr)",
+      "question": "Mean temperature in Hanoi on July 1, 2023",
+      "draft": { "source": "era5", "variable": "TMP", "level": "2 m above ground", "region": "Hanoi", "op": "mean", "over": "whole-area" },
+      "tools": ["hydroinquire", "xarray_zarr"] },
+    { "id": "q4", "table3": "Paris, 1 month, max temperature", "archive": "ERA5 (Zarr)",
+      "question": "Maximum temperature in Paris in July 2023",
+      "draft": { "source": "era5", "variable": "TMP", "level": "2 m above ground", "region": "Paris", "op": "max", "over": "whole-area" },
+      "tools": ["hydroinquire", "xarray_zarr"] },
+    { "id": "q5", "table3": "Iowa, 1 day, rain total", "archive": "HRRR (GRIB2)",
+      "question": "Total rainfall in Iowa on January 1, 2024",
+      "draft": { "source": "hrrr", "variable": "APCP", "level": "surface", "region": "Iowa", "op": "sum", "over": "whole-area" },
+      "tools": ["hydroinquire", "herbie_grib2", "kerchunk_virtual"] },
+    { "id": "q6", "table3": "Nairobi, 1 day, rain total", "archive": "GFS (GRIB2)",
+      "question": "Total rainfall in Nairobi on January 1, 2024",
+      "draft": { "source": "gfs", "variable": "APCP", "level": "surface", "region": "Nairobi", "op": "sum", "over": "whole-area" },
+      "tools": ["hydroinquire", "herbie_grib2", "kerchunk_virtual"] },
+    { "id": "q7", "table3": "Iowa City, 1 day, mean temperature", "archive": "NLDAS-3 (NetCDF4)",
+      "question": "Mean temperature in Iowa City on July 1, 2023",
+      "draft": { "source": "nldas3", "variable": "TMP", "level": "2 m above ground", "region": "Iowa City", "op": "mean", "over": "whole-area" },
+      "tools": ["hydroinquire", "kerchunk_virtual"] }
+  ]
+}

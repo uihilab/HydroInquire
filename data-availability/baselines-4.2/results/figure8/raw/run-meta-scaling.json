@@ -1,0 +1,47 @@
+{
+ "started": "2026-10-25T23:54:21.361272",
+ "args": {
+  "out_dir": "<results>\\figure8",
+  "max_gb": 2.0,
+  "max_min": 15.0,
+  "cells": "",
+  "archives": "",
+  "tools": "",
+  "rounds": 3,
+  "idle_sample": 60,
+  "resolved_from": "",
+  "dry_run": false
+ },
+ "network": {
+  "hostname": "ryzen-desktop",
+  "os": "Windows-11-10.0.26200-SP0",
+  "nics_up": [
+   {
+    "name": "Ethernet",
+    "speed_mbps": 2500
+   },
+   {
+    "name": "adapter 2",
+    "speed_mbps": 2000
+   },
+   {
+    "name": "adapter 3",
+    "speed_mbps": 100
+   },
+   {
+    "name": "adapter 4",
+    "speed_mbps": 4294
+   },
+   {
+    "name": "adapter 5",
+    "speed_mbps": 0
+   }
+  ],
+  "wlan": [
+   "Name                   : Wi-Fi",
+   "State                  : disconnected"
+  ]
+ },
+ "cpu_count": 16,
+ "python": "3.14.3"
+}

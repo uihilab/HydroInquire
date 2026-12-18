@@ -1,0 +1,90 @@
+{
+ "schema": "bench-compare/estimate/1",
+ "tool": "kerchunk_virtual",
+ "id": "s-hrrr-1y",
+ "archive": "hrrr",
+ "window": "1y",
+ "days": 366,
+ "status": "extrapolated",
+ "reason": "bytes 7.49 GB > 2.0 GB; time 152.9 min > 15.0 min",
+ "method": {
+  "bytes": "units (8784) x mean client bytes per unit measured in the 1m window (852747 B/unit)",
+  "time": "least-squares line through 1d (25.7 s), 1w (172.0 s), 1m (776.3 s)"
+ },
+ "inputs": {
+  "units": 8784,
+  "units_how": "GRIB messages = 366 days x 24 cycles per day (no resolved selection: HydroInquire's planner refused the window)",
+  "basis": [
+   {
+    "window": "1d",
+    "days": 1,
+    "units": 24,
+    "n": 3,
+    "time_s": 25.747546300000977,
+    "build_time_s": 24.400170699998853,
+    "client_bytes": 9167874,
+    "wire_bytes": 10327350
+   },
+   {
+    "window": "1w",
+    "days": 7,
+    "units": 168,
+    "n": 3,
+    "time_s": 172.02727769999547,
+    "build_time_s": 168.94068799999877,
+    "client_bytes": 120772592,
+    "wire_bytes": 131123602
+   },
+   {
+    "window": "1m",
+    "days": 31,
+    "units": 744,
+    "n": 1,
+    "time_s": 776.2861083999961,
+    "build_time_s": 766.3383322000009,
+    "client_bytes": 634443873,
+    "wire_bytes": 682905718
+   }
+  ],
+  "rate_basis_window": "1m",
+  "rate_client_bytes_per_unit": 852747.1411290322,
+  "wire_over_client": 1.0763847631955932,
+  "time_points": [
+   [
+    1,
+    25.747546300000977
+   ],
+   [
+    7,
+    172.02727769999547
+   ],
+   [
+    31,
+    776.2861083999961
+   ]
+  ],
+  "time_fit": {
+   "a_s": -1.1388250773820232,
+   "b_s_per_day": 25.06352327261894,
+   "n_points": 3
+  },
+  "card": null,
+  "gate": null,
+  "arithmetic_client_bytes": 7490530887.67742
+ },
+ "expected": {
+  "exp_client_bytes": 7490530887.67742,
+  "exp_wire_bytes": 8062693315.741936,
+  "exp_seconds": 9172.110692701151,
+  "exp_build_seconds": 9066.199140080977,
+  "exp_query_seconds": 105.91155262017223
+ },
+ "cap": {
+  "max_gb": 2.0,
+  "max_min": 15.0
+ },
+ "cap_exceeded": [
+  "bytes 7.49 GB > 2.0 GB",
+  "time 152.9 min > 15.0 min"
+ ]
+}

@@ -1,0 +1,121 @@
+{
+ "schema": "bench-compare/estimate/1",
+ "tool": "hydroinquire",
+ "id": "s-era5-1y",
+ "archive": "era5",
+ "window": "1y",
+ "days": 366,
+ "status": "extrapolated",
+ "reason": "bytes 3.04 GB > 2.0 GB",
+ "method": {
+  "bytes": "HydroInquire cost card (estimate.bytes_compressed)",
+  "time": "least-squares line through 1d (2.7 s), 1w (4.2 s), 1m (13.9 s), 3m (37.7 s)"
+ },
+ "inputs": {
+  "units": 8784,
+  "units_how": "HydroInquire cost card chunk count",
+  "basis": [
+   {
+    "window": "1d",
+    "days": 1,
+    "units": 24,
+    "n": 3,
+    "time_s": 2.6681928,
+    "build_time_s": 0.0,
+    "client_bytes": 7382058,
+    "wire_bytes": 8435642
+   },
+   {
+    "window": "1w",
+    "days": 7,
+    "units": 168,
+    "n": 3,
+    "time_s": 4.2231372,
+    "build_time_s": 0.0,
+    "client_bytes": 51654405,
+    "wire_bytes": 54923654
+   },
+   {
+    "window": "1m",
+    "days": 31,
+    "units": 744,
+    "n": 3,
+    "time_s": 13.902115699999998,
+    "build_time_s": 0.0,
+    "client_bytes": 228678191,
+    "wire_bytes": 240269718
+   },
+   {
+    "window": "3m",
+    "days": 92,
+    "units": 2208,
+    "n": 1,
+    "time_s": 37.6753616,
+    "build_time_s": 0.0,
+    "client_bytes": 676374044,
+    "wire_bytes": 709297791
+   }
+  ],
+  "rate_basis_window": "3m",
+  "rate_client_bytes_per_unit": 306328.8242753623,
+  "wire_over_client": 1.048676833908783,
+  "time_points": [
+   [
+    1,
+    2.6681928
+   ],
+   [
+    7,
+    4.2231372
+   ],
+   [
+    31,
+    13.902115699999998
+   ],
+   [
+    92,
+    37.6753616
+   ]
+  ],
+  "time_fit": {
+   "a_s": 1.8925622854235975,
+   "b_s_per_day": 0.3885386118954627,
+   "n_points": 4
+  },
+  "card": {
+   "chunks": 8784,
+   "requests": 8784,
+   "bytes_compressed": 3039966720,
+   "bytes_whole_chunks": 24319733760,
+   "bytes_decoded": 36479600640,
+   "seconds": 709.3536767999999,
+   "gate": {
+    "verdict": "offer",
+    "reason": "This reads 8,784 chunks and decodes 36.5 GB. Expect about 12 minutes.",
+    "seconds": 709.3536767999999,
+    "memory_bytes": null
+   }
+  },
+  "gate": {
+   "verdict": "offer",
+   "reason": "This reads 8,784 chunks and decodes 36.5 GB. Expect about 12 minutes.",
+   "seconds": 709.3536767999999,
+   "memory_bytes": null
+  },
+  "arithmetic_client_bytes": 2690792392.4347825
+ },
+ "expected": {
+  "exp_client_bytes": 3039966720,
+  "exp_wire_bytes": 2821771646.8043475,
+  "exp_seconds": 144.09769423916293,
+  "exp_build_seconds": null,
+  "exp_query_seconds": null
+ },
+ "cap": {
+  "max_gb": 2.0,
+  "max_min": 15.0
+ },
+ "cap_exceeded": [
+  "bytes 3.04 GB > 2.0 GB"
+ ]
+}

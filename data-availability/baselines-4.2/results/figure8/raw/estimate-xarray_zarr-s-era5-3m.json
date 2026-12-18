@@ -1,0 +1,89 @@
+{
+ "schema": "bench-compare/estimate/1",
+ "tool": "xarray_zarr",
+ "id": "s-era5-3m",
+ "archive": "era5",
+ "window": "3m",
+ "days": 92,
+ "status": "extrapolated",
+ "reason": "bytes 5.13 GB > 2.0 GB",
+ "method": {
+  "bytes": "units (2208) x mean client bytes per unit measured in the 1m window (2324327 B/unit)",
+  "time": "least-squares line through 1d (3.0 s), 1w (7.5 s), 1m (25.5 s)"
+ },
+ "inputs": {
+  "units": 2208,
+  "units_how": "Zarr chunks touched, counted from the resolved selection",
+  "basis": [
+   {
+    "window": "1d",
+    "days": 1,
+    "units": 24,
+    "n": 3,
+    "time_s": 2.982317599999078,
+    "build_time_s": 0.0,
+    "client_bytes": 56187739,
+    "wire_bytes": 58680575
+   },
+   {
+    "window": "1w",
+    "days": 7,
+    "units": 168,
+    "n": 3,
+    "time_s": 7.450323600001866,
+    "build_time_s": 0.0,
+    "client_bytes": 390999588,
+    "wire_bytes": 407000319
+   },
+   {
+    "window": "1m",
+    "days": 31,
+    "units": 744,
+    "n": 3,
+    "time_s": 25.53559479999967,
+    "build_time_s": 0.0,
+    "client_bytes": 1729299650,
+    "wire_bytes": 1799391167
+   }
+  ],
+  "rate_basis_window": "1m",
+  "rate_client_bytes_per_unit": 2324327.4865591396,
+  "wire_over_client": 1.0405317360701485,
+  "time_points": [
+   [
+    1,
+    2.982317599999078
+   ],
+   [
+    7,
+    7.450323600001866
+   ],
+   [
+    31,
+    25.53559479999967
+   ]
+  ],
+  "time_fit": {
+   "a_s": 2.209724704762266,
+   "b_s_per_day": 0.7522836380952261,
+   "n_points": 3
+  },
+  "card": null,
+  "gate": null,
+  "arithmetic_client_bytes": 5132115090.32258
+ },
+ "expected": {
+  "exp_client_bytes": 5132115090.32258,
+  "exp_wire_bytes": 5340128624.645162,
+  "exp_seconds": 71.41981940952307,
+  "exp_build_seconds": null,
+  "exp_query_seconds": null
+ },
+ "cap": {
+  "max_gb": 2.0,
+  "max_min": 15.0
+ },
+ "cap_exceeded": [
+  "bytes 5.13 GB > 2.0 GB"
+ ]
+}

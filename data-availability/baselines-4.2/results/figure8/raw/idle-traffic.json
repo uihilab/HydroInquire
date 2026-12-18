@@ -1,0 +1,30 @@
+{
+ "started": "2026-10-25T23:54:21.486497",
+ "seconds": 60.16194701194763,
+ "recv_bytes_total": 1272392,
+ "recv_bytes_per_nic": {
+  "adapter 2": 13549,
+  "adapter 3": 0,
+  "adapter 4": 0,
+  "Ethernet": 1258843,
+  "Wi-Fi": 0,
+  "Local Area Connection* 9": 0,
+  "Local Area Connection* 10": 0,
+  "adapter 5": 0
+ },
+ "mean_bytes_per_s": 21149.448500184248,
+ "cumulative_every_5s": [
+  68256,
+  167375,
+  226690,
+  282882,
+  401497,
+  470983,
+  521910,
+  599239,
+  667168,
+  770220,
+  846645,
+  1272127
+ ]
+}

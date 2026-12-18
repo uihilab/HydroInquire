@@ -1,0 +1,807 @@
+{
+  "note": "London UK bbox from the application's gazetteer; live planned queries may supply a finer outline. Date-only ends include the whole UTC day. Temperature is K, precipitation is mm (area-average depth), wind is m s-1.",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Average 2 m temperature in London in July 2019",
+      "expected": {
+        "sources": [
+          "era5"
+        ],
+        "place": "London",
+        "variable": "TMP",
+        "op": "mean",
+        "scope": "one-number",
+        "time": {
+          "start": "2019-07-01",
+          "end": "2019-07-31"
+        },
+        "placeBox": [
+          -1.0,
+          51.0,
+          0.8,
+          52.0
+        ],
+        "placeCountry": "United Kingdom"
+      },
+      "query": {
+        "source": "era5",
+        "variable": "TMP",
+        "region": "London",
+        "bbox": [
+          -0.76,
+          51.212,
+          0.814,
+          51.812
+        ],
+        "bboxSource": "gazetteer",
+        "time": {
+          "start": "2019-07-01",
+          "end": "2019-07-31"
+        },
+        "reduce": {
+          "op": "mean",
+          "over": [
+            "time",
+            "lat",
+            "lon"
+          ]
+        }
+      }
+    },
+    {
+      "id": "q2",
+      "question": "Highest temperature in London during July 2019",
+      "expected": {
+        "sources": [
+          "era5"
+        ],
+        "place": "London",
+        "variable": "TMP",
+        "op": "max",
+        "scope": "one-number",
+        "time": {
+          "start": "2019-07-01",
+          "end": "2019-07-31"
+        },
+        "placeBox": [
+          -1.0,
+          51.0,
+          0.8,
+          52.0
+        ],
+        "placeCountry": "United Kingdom"
+      },
+      "query": {
+        "source": "era5",
+        "variable": "TMP",
+        "region": "London",
+        "bbox": [
+          -0.76,
+          51.212,
+          0.814,
+          51.812
+        ],
+        "bboxSource": "gazetteer",
+        "time": {
+          "start": "2019-07-01",
+          "end": "2019-07-31"
+        },
+        "reduce": {
+          "op": "max",
+          "over": [
+            "time",
+            "lat",
+            "lon"
+          ]
+        }
+      }
+    },
+    {
+      "id": "q3",
+      "question": "Total rainfall in London each month of 2021",
+      "expected": {
+        "sources": [
+          "era5"
+        ],
+        "place": "London",
+        "variable": "APCP",
+        "op": "sum",
+        "scope": "one-number",
+        "time": {
+          "start": "2021-01-01",
+          "end": "2021-12-31"
+        },
+        "breakdown": "month",
+        "placeBox": [
+          -1.0,
+          51.0,
+          0.8,
+          52.0
+        ],
+        "placeCountry": "United Kingdom"
+      },
+      "query": {
+        "source": "era5",
+        "variable": "APCP",
+        "region": "London",
+        "bbox": [
+          -0.76,
+          51.212,
+          0.814,
+          51.812
+        ],
+        "bboxSource": "gazetteer",
+        "time": {
+          "start": "2021-01-01",
+          "end": "2021-12-31"
+        },
+        "reduce": {
+          "op": "sum",
+          "over": [
+            "time",
+            "lat",
+            "lon"
+          ]
+        },
+        "windows": [
+          {
+            "label": "Jan 2021",
+            "start": "2021-01-01",
+            "end": "2021-01-31"
+          },
+          {
+            "label": "Feb 2021",
+            "start": "2021-02-01",
+            "end": "2021-02-28"
+          },
+          {
+            "label": "Mar 2021",
+            "start": "2021-03-01",
+            "end": "2021-03-31"
+          },
+          {
+            "label": "Apr 2021",
+            "start": "2021-04-01",
+            "end": "2021-04-30"
+          },
+          {
+            "label": "May 2021",
+            "start": "2021-05-01",
+            "end": "2021-05-31"
+          },
+          {
+            "label": "Jun 2021",
+            "start": "2021-06-01",
+            "end": "2021-06-30"
+          },
+          {
+            "label": "Jul 2021",
+            "start": "2021-07-01",
+            "end": "2021-07-31"
+          },
+          {
+            "label": "Aug 2021",
+            "start": "2021-08-01",
+            "end": "2021-08-31"
+          },
+          {
+            "label": "Sep 2021",
+            "start": "2021-09-01",
+            "end": "2021-09-30"
+          },
+          {
+            "label": "Oct 2021",
+            "start": "2021-10-01",
+            "end": "2021-10-31"
+          },
+          {
+            "label": "Nov 2021",
+            "start": "2021-11-01",
+            "end": "2021-11-30"
+          },
+          {
+            "label": "Dec 2021",
+            "start": "2021-12-01",
+            "end": "2021-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q4",
+      "question": "Trend in London's annual mean temperature, 2000–2020",
+      "expected": {
+        "sources": [
+          "era5"
+        ],
+        "place": "London",
+        "variable": "TMP",
+        "op": "mean",
+        "scope": "one-number",
+        "time": {
+          "start": "2000-01-01",
+          "end": "2020-12-31"
+        },
+        "breakdown": "year",
+        "slope": "OLS on annual means",
+        "placeBox": [
+          -1.0,
+          51.0,
+          0.8,
+          52.0
+        ],
+        "placeCountry": "United Kingdom"
+      },
+      "query": {
+        "source": "era5",
+        "variable": "TMP",
+        "region": "London",
+        "bbox": [
+          -0.76,
+          51.212,
+          0.814,
+          51.812
+        ],
+        "bboxSource": "gazetteer",
+        "time": {
+          "start": "2000-01-01",
+          "end": "2020-12-31"
+        },
+        "reduce": {
+          "op": "mean",
+          "over": [
+            "time",
+            "lat",
+            "lon"
+          ]
+        },
+        "windows": [
+          {
+            "label": "2000",
+            "start": "2000-01-01",
+            "end": "2000-12-31"
+          },
+          {
+            "label": "2001",
+            "start": "2001-01-01",
+            "end": "2001-12-31"
+          },
+          {
+            "label": "2002",
+            "start": "2002-01-01",
+            "end": "2002-12-31"
+          },
+          {
+            "label": "2003",
+            "start": "2003-01-01",
+            "end": "2003-12-31"
+          },
+          {
+            "label": "2004",
+            "start": "2004-01-01",
+            "end": "2004-12-31"
+          },
+          {
+            "label": "2005",
+            "start": "2005-01-01",
+            "end": "2005-12-31"
+          },
+          {
+            "label": "2006",
+            "start": "2006-01-01",
+            "end": "2006-12-31"
+          },
+          {
+            "label": "2007",
+            "start": "2007-01-01",
+            "end": "2007-12-31"
+          },
+          {
+            "label": "2008",
+            "start": "2008-01-01",
+            "end": "2008-12-31"
+          },
+          {
+            "label": "2009",
+            "start": "2009-01-01",
+            "end": "2009-12-31"
+          },
+          {
+            "label": "2010",
+            "start": "2010-01-01",
+            "end": "2010-12-31"
+          },
+          {
+            "label": "2011",
+            "start": "2011-01-01",
+            "end": "2011-12-31"
+          },
+          {
+            "label": "2012",
+            "start": "2012-01-01",
+            "end": "2012-12-31"
+          },
+          {
+            "label": "2013",
+            "start": "2013-01-01",
+            "end": "2013-12-31"
+          },
+          {
+            "label": "2014",
+            "start": "2014-01-01",
+            "end": "2014-12-31"
+          },
+          {
+            "label": "2015",
+            "start": "2015-01-01",
+            "end": "2015-12-31"
+          },
+          {
+            "label": "2016",
+            "start": "2016-01-01",
+            "end": "2016-12-31"
+          },
+          {
+            "label": "2017",
+            "start": "2017-01-01",
+            "end": "2017-12-31"
+          },
+          {
+            "label": "2018",
+            "start": "2018-01-01",
+            "end": "2018-12-31"
+          },
+          {
+            "label": "2019",
+            "start": "2019-01-01",
+            "end": "2019-12-31"
+          },
+          {
+            "label": "2020",
+            "start": "2020-01-01",
+            "end": "2020-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q5",
+      "question": "95th percentile of daily maximum temperature for each calendar day, London 2010–2020",
+      "expected": {
+        "sources": [
+          "era5"
+        ],
+        "place": "London",
+        "variable": "TMP",
+        "op": "percentile",
+        "q": 95,
+        "scope": "one-number",
+        "time": {
+          "start": "2010-01-01",
+          "end": "2020-12-31"
+        },
+        "stages": [
+          {
+            "kind": "resample",
+            "every": "day",
+            "op": "max"
+          },
+          {
+            "kind": "group",
+            "by": "monthday",
+            "op": "percentile",
+            "q": 95
+          }
+        ],
+        "placeBox": [
+          -1.0,
+          51.0,
+          0.8,
+          52.0
+        ],
+        "placeCountry": "United Kingdom"
+      },
+      "query": {
+        "source": "era5",
+        "variable": "TMP",
+        "region": "London",
+        "bbox": [
+          -0.76,
+          51.212,
+          0.814,
+          51.812
+        ],
+        "bboxSource": "gazetteer",
+        "time": {
+          "start": "2010-01-01",
+          "end": "2020-12-31"
+        },
+        "reduce": {
+          "op": "percentile",
+          "q": 95,
+          "over": [
+            "time",
+            "lat",
+            "lon"
+          ]
+        },
+        "resample": {
+          "every": "day",
+          "op": "max"
+        },
+        "group": {
+          "by": "monthday",
+          "op": "percentile",
+          "q": 95
+        },
+        "stages": [
+          {
+            "kind": "resample",
+            "every": "day",
+            "op": "max"
+          },
+          {
+            "kind": "group",
+            "by": "monthday",
+            "op": "percentile",
+            "q": 95
+          }
+        ]
+      }
+    },
+    {
+      "id": "q6",
+      "question": "Average wind speed in London in winter 2020–21 (Dec 2020–Feb 2021)",
+      "expected": {
+        "sources": [
+          "era5"
+        ],
+        "place": "London",
+        "variable": "WIND",
+        "op": "mean",
+        "scope": "one-number",
+        "time": {
+          "start": "2020-12-01",
+          "end": "2021-02-28"
+        },
+        "placeBox": [
+          -1.0,
+          51.0,
+          0.8,
+          52.0
+        ],
+        "placeCountry": "United Kingdom"
+      },
+      "query": {
+        "source": "era5",
+        "variable": "WIND",
+        "region": "London",
+        "bbox": [
+          -0.76,
+          51.212,
+          0.814,
+          51.812
+        ],
+        "bboxSource": "gazetteer",
+        "time": {
+          "start": "2020-12-01",
+          "end": "2021-02-28"
+        },
+        "reduce": {
+          "op": "mean",
+          "over": [
+            "time",
+            "lat",
+            "lon"
+          ]
+        }
+      }
+    },
+    {
+      "id": "q7",
+      "question": "Average relative humidity in London in summer 2022 (June–August)",
+      "expected": {
+        "sources": [
+          "era5"
+        ],
+        "place": "London",
+        "variable": "RH",
+        "op": "mean",
+        "scope": "one-number",
+        "time": {
+          "start": "2022-06-01",
+          "end": "2022-08-31"
+        },
+        "placeBox": [
+          -1.0,
+          51.0,
+          0.8,
+          52.0
+        ],
+        "placeCountry": "United Kingdom"
+      },
+      "query": {
+        "source": "era5",
+        "variable": "RH",
+        "region": "London",
+        "bbox": [
+          -0.76,
+          51.212,
+          0.814,
+          51.812
+        ],
+        "bboxSource": "gazetteer",
+        "time": {
+          "start": "2022-06-01",
+          "end": "2022-08-31"
+        },
+        "reduce": {
+          "op": "mean",
+          "over": [
+            "time",
+            "lat",
+            "lon"
+          ]
+        }
+      }
+    },
+    {
+      "id": "q8",
+      "question": "Daily maximum heat index in London during the July 2022 heatwave, 16–20 July",
+      "expected": {
+        "sources": [
+          "era5"
+        ],
+        "place": "London",
+        "variable": "HINDEX",
+        "op": "max",
+        "scope": "one-number",
+        "time": {
+          "start": "2022-07-16",
+          "end": "2022-07-20"
+        },
+        "breakdown": "day",
+        "placeBox": [
+          -1.0,
+          51.0,
+          0.8,
+          52.0
+        ],
+        "placeCountry": "United Kingdom"
+      },
+      "query": {
+        "source": "era5",
+        "variable": "HINDEX",
+        "region": "London",
+        "bbox": [
+          -0.76,
+          51.212,
+          0.814,
+          51.812
+        ],
+        "bboxSource": "gazetteer",
+        "time": {
+          "start": "2022-07-16",
+          "end": "2022-07-20"
+        },
+        "reduce": {
+          "op": "max",
+          "over": [
+            "time",
+            "lat",
+            "lon"
+          ]
+        },
+        "windows": [
+          {
+            "label": "2022-07-16",
+            "start": "2022-07-16",
+            "end": "2022-07-16"
+          },
+          {
+            "label": "2022-07-17",
+            "start": "2022-07-17",
+            "end": "2022-07-17"
+          },
+          {
+            "label": "2022-07-18",
+            "start": "2022-07-18",
+            "end": "2022-07-18"
+          },
+          {
+            "label": "2022-07-19",
+            "start": "2022-07-19",
+            "end": "2022-07-19"
+          },
+          {
+            "label": "2022-07-20",
+            "start": "2022-07-20",
+            "end": "2022-07-20"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q9",
+      "question": "Standard deviation of daily mean temperature for each calendar month, London 1991–2020",
+      "expected": {
+        "sources": [
+          "era5"
+        ],
+        "place": "London",
+        "variable": "TMP",
+        "op": "std",
+        "scope": "one-number",
+        "time": {
+          "start": "1991-01-01",
+          "end": "2020-12-31"
+        },
+        "stages": [
+          {
+            "kind": "resample",
+            "every": "day",
+            "op": "mean"
+          },
+          {
+            "kind": "group",
+            "by": "month",
+            "op": "std"
+          }
+        ],
+        "placeBox": [
+          -1.0,
+          51.0,
+          0.8,
+          52.0
+        ],
+        "placeCountry": "United Kingdom"
+      },
+      "query": {
+        "source": "era5",
+        "variable": "TMP",
+        "region": "London",
+        "bbox": [
+          -0.76,
+          51.212,
+          0.814,
+          51.812
+        ],
+        "bboxSource": "gazetteer",
+        "time": {
+          "start": "1991-01-01",
+          "end": "2020-12-31"
+        },
+        "reduce": {
+          "op": "std",
+          "over": [
+            "time",
+            "lat",
+            "lon"
+          ]
+        },
+        "resample": {
+          "every": "day",
+          "op": "mean"
+        },
+        "group": {
+          "by": "month",
+          "op": "std"
+        },
+        "stages": [
+          {
+            "kind": "resample",
+            "every": "day",
+            "op": "mean"
+          },
+          {
+            "kind": "group",
+            "by": "month",
+            "op": "std"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q10",
+      "question": "Lowest wind chill in London each winter, 2010–11 to 2019–20",
+      "expected": {
+        "sources": [
+          "era5"
+        ],
+        "place": "London",
+        "variable": "WCHILL",
+        "op": "min",
+        "scope": "one-number",
+        "time": {
+          "start": "2010-12-01",
+          "end": "2020-02-29"
+        },
+        "breakdown": "winter",
+        "placeBox": [
+          -1.0,
+          51.0,
+          0.8,
+          52.0
+        ],
+        "placeCountry": "United Kingdom"
+      },
+      "query": {
+        "source": "era5",
+        "variable": "WCHILL",
+        "region": "London",
+        "bbox": [
+          -0.76,
+          51.212,
+          0.814,
+          51.812
+        ],
+        "bboxSource": "gazetteer",
+        "time": {
+          "start": "2010-12-01",
+          "end": "2020-02-29"
+        },
+        "reduce": {
+          "op": "min",
+          "over": [
+            "time",
+            "lat",
+            "lon"
+          ]
+        },
+        "windows": [
+          {
+            "label": "2010–11",
+            "start": "2010-12-01",
+            "end": "2011-02-28"
+          },
+          {
+            "label": "2011–12",
+            "start": "2011-12-01",
+            "end": "2012-02-29"
+          },
+          {
+            "label": "2012–13",
+            "start": "2012-12-01",
+            "end": "2013-02-28"
+          },
+          {
+            "label": "2013–14",
+            "start": "2013-12-01",
+            "end": "2014-02-28"
+          },
+          {
+            "label": "2014–15",
+            "start": "2014-12-01",
+            "end": "2015-02-28"
+          },
+          {
+            "label": "2015–16",
+            "start": "2015-12-01",
+            "end": "2016-02-29"
+          },
+          {
+            "label": "2016–17",
+            "start": "2016-12-01",
+            "end": "2017-02-28"
+          },
+          {
+            "label": "2017–18",
+            "start": "2017-12-01",
+            "end": "2018-02-28"
+          },
+          {
+            "label": "2018–19",
+            "start": "2018-12-01",
+            "end": "2019-02-28"
+          },
+          {
+            "label": "2019–20",
+            "start": "2019-12-01",
+            "end": "2020-02-29"
+          }
+        ]
+      }
+    }
+  ]
+}

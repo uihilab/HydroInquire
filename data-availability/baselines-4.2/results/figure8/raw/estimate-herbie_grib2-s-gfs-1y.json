@@ -1,0 +1,89 @@
+{
+ "schema": "bench-compare/estimate/1",
+ "tool": "herbie_grib2",
+ "id": "s-gfs-1y",
+ "archive": "gfs",
+ "window": "1y",
+ "days": 366,
+ "status": "extrapolated",
+ "reason": "time 36.0 min > 15.0 min",
+ "method": {
+  "bytes": "units (1464) x mean client bytes per unit measured in the 1m window (748275 B/unit)",
+  "time": "least-squares line through 1d (7.0 s), 1w (41.9 s), 1m (184.0 s)"
+ },
+ "inputs": {
+  "units": 1464,
+  "units_how": "GRIB messages (one per cycle file), from the resolved selection",
+  "basis": [
+   {
+    "window": "1d",
+    "days": 1,
+    "units": 4,
+    "n": 3,
+    "time_s": 7.02984330000254,
+    "build_time_s": 0.0,
+    "client_bytes": 2952644,
+    "wire_bytes": 3183664
+   },
+   {
+    "window": "1w",
+    "days": 7,
+    "units": 28,
+    "n": 3,
+    "time_s": 41.860276300001715,
+    "build_time_s": 0.0,
+    "client_bytes": 20913907,
+    "wire_bytes": 22607100
+   },
+   {
+    "window": "1m",
+    "days": 31,
+    "units": 124,
+    "n": 3,
+    "time_s": 183.9706326000014,
+    "build_time_s": 0.0,
+    "client_bytes": 92786064,
+    "wire_bytes": 102598870
+   }
+  ],
+  "rate_basis_window": "1m",
+  "rate_client_bytes_per_unit": 748274.7096774194,
+  "wire_over_client": 1.1057573257984088,
+  "time_points": [
+   [
+    1,
+    7.02984330000254
+   ],
+   [
+    7,
+    41.860276300001715
+   ],
+   [
+    31,
+    183.9706326000014
+   ]
+  ],
+  "time_fit": {
+   "a_s": 0.8595941416689499,
+   "b_s_per_day": 5.904665891666636,
+   "n_points": 3
+  },
+  "card": null,
+  "gate": null,
+  "arithmetic_client_bytes": 1095474174.967742
+ },
+ "expected": {
+  "exp_client_bytes": 1095474174.967742,
+  "exp_wire_bytes": 1211328594.1935484,
+  "exp_seconds": 2161.967310491658,
+  "exp_build_seconds": null,
+  "exp_query_seconds": null
+ },
+ "cap": {
+  "max_gb": 2.0,
+  "max_min": 15.0
+ },
+ "cap_exceeded": [
+  "time 36.0 min > 15.0 min"
+ ]
+}

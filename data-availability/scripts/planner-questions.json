@@ -1,0 +1,403 @@
+{
+  "note": "Labels for the planner benchmark. sources: any listed archive is accepted. place: substring of the planned query.region (case-insensitive). scope: one-number when reduce.over includes lat, else map. stages: only for complex questions; compared on kind, every|by, op, q. G1-G6 (added 2026-10-20) mirror S1, S2, S6, a season question, C1 and C4 in cities outside the US and Europe; mirrors names the original.",
+  "questions": [
+    {
+      "id": "S1",
+      "kind": "simple",
+      "question": "What was the mean 2-m temperature in Paris in July 2015?",
+      "sources": [
+        "era5"
+      ],
+      "variable": "TMP",
+      "place": "Paris",
+      "time": {
+        "start": "2015-07-01",
+        "end": "2015-07-31"
+      },
+      "op": "mean",
+      "scope": "one-number"
+    },
+    {
+      "id": "S2",
+      "kind": "simple",
+      "question": "How much rain fell in total over New Orleans in August 2005?",
+      "sources": [
+        "aorc",
+        "nldas3",
+        "era5"
+      ],
+      "variable": "APCP",
+      "place": "New Orleans",
+      "time": {
+        "start": "2005-08-01",
+        "end": "2005-08-31"
+      },
+      "op": "sum",
+      "scope": "one-number"
+    },
+    {
+      "id": "S3",
+      "kind": "simple",
+      "question": "Map the maximum temperature across Texas in June 2021.",
+      "sources": [
+        "hrrr",
+        "gfs",
+        "nam",
+        "rap",
+        "aorc",
+        "nldas3",
+        "era5"
+      ],
+      "variable": "TMP",
+      "place": "Texas",
+      "time": {
+        "start": "2021-06-01",
+        "end": "2021-06-30"
+      },
+      "op": "max",
+      "scope": "map"
+    },
+    {
+      "id": "S4",
+      "kind": "simple",
+      "question": "What was the 90th percentile of temperature in Houston in 2020?",
+      "sources": [
+        "hrrr",
+        "aorc",
+        "nldas3",
+        "era5"
+      ],
+      "variable": "TMP",
+      "place": "Houston",
+      "time": {
+        "start": "2020-01-01",
+        "end": "2020-12-31"
+      },
+      "op": "percentile",
+      "q": 90,
+      "scope": "one-number"
+    },
+    {
+      "id": "S5",
+      "kind": "simple",
+      "question": "What was the average relative humidity in Miami in June 2022?",
+      "sources": [
+        "hrrr",
+        "gfs",
+        "nam",
+        "rap",
+        "aorc"
+      ],
+      "variable": "RH",
+      "place": "Miami",
+      "time": {
+        "start": "2022-06-01",
+        "end": "2022-06-30"
+      },
+      "op": "mean",
+      "scope": "one-number",
+      "labelNote": "2026-11-03: aorc added. AORC v1.1 carries SPFH, PRES, UGRD and VGRD, so relative humidity and wind are derived from it (commit eb4bb82, \"every source answers humidity, dew point, heat index, wind chill and wind speed\"); at 1 km it is the finest archive covering this place, which is the planner rule. The label predated that capability."
+    },
+    {
+      "id": "S6",
+      "kind": "simple",
+      "question": "How windy was Chicago in January 2019?",
+      "sources": [
+        "nldas3",
+        "era5",
+        "hrrr",
+        "aorc"
+      ],
+      "variable": "WIND",
+      "place": "Chicago",
+      "time": {
+        "start": "2019-01-01",
+        "end": "2019-01-31"
+      },
+      "op": "mean",
+      "scope": "one-number",
+      "labelNote": "2026-11-03: aorc added. AORC v1.1 carries SPFH, PRES, UGRD and VGRD, so relative humidity and wind are derived from it (commit eb4bb82, \"every source answers humidity, dew point, heat index, wind chill and wind speed\"); at 1 km it is the finest archive covering this place, which is the planner rule. The label predated that capability."
+    },
+    {
+      "id": "S7",
+      "kind": "simple",
+      "question": "Show the minimum temperature in each grid cell over Denver in December 2018.",
+      "sources": [
+        "hrrr",
+        "aorc",
+        "nldas3",
+        "era5"
+      ],
+      "variable": "TMP",
+      "place": "Denver",
+      "time": {
+        "start": "2018-12-01",
+        "end": "2018-12-31"
+      },
+      "op": "min",
+      "scope": "map"
+    },
+    {
+      "id": "S8",
+      "kind": "simple",
+      "question": "What was the standard deviation of temperature in London in 2018?",
+      "sources": [
+        "era5"
+      ],
+      "variable": "TMP",
+      "place": "London",
+      "time": {
+        "start": "2018-01-01",
+        "end": "2018-12-31"
+      },
+      "op": "std",
+      "scope": "one-number",
+      "placeBox": [
+        -1.0,
+        51.0,
+        0.8,
+        52.0
+      ],
+      "placeCountry": "United Kingdom"
+    },
+    {
+      "id": "C1",
+      "kind": "complex",
+      "question": "Using ERA5 hourly 2-m temperature data, calculate the climatological distribution of daily maximum temperature for Paris from 2010–2020. Identify the 95th percentile threshold and plot how the threshold changes throughout the year.",
+      "sources": [
+        "era5"
+      ],
+      "variable": "TMP",
+      "place": "Paris",
+      "time": {
+        "start": "2010-01-01",
+        "end": "2020-12-31"
+      },
+      "scope": "one-number",
+      "stages": [
+        {
+          "kind": "resample",
+          "every": "day",
+          "op": "max"
+        },
+        {
+          "kind": "group",
+          "by": "monthday",
+          "op": "percentile",
+          "q": 95
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "kind": "complex",
+      "question": "Using AORC, for each month of the year, what was the average daily total precipitation over Houston from 2000 to 2020?",
+      "sources": [
+        "aorc"
+      ],
+      "variable": "APCP",
+      "place": "Houston",
+      "time": {
+        "start": "2000-01-01",
+        "end": "2020-12-31"
+      },
+      "scope": "one-number",
+      "stages": [
+        {
+          "kind": "resample",
+          "every": "day",
+          "op": "sum"
+        },
+        {
+          "kind": "group",
+          "by": "month",
+          "op": "mean"
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "kind": "complex",
+      "question": "Using NLDAS-3, compute the mean daily minimum temperature for each calendar day in Denver from 2001 to 2020.",
+      "sources": [
+        "nldas3"
+      ],
+      "variable": "TMP",
+      "place": "Denver",
+      "time": {
+        "start": "2001-01-01",
+        "end": "2020-12-31"
+      },
+      "scope": "one-number",
+      "stages": [
+        {
+          "kind": "resample",
+          "every": "day",
+          "op": "min"
+        },
+        {
+          "kind": "group",
+          "by": "monthday",
+          "op": "mean"
+        }
+      ]
+    },
+    {
+      "id": "C4",
+      "kind": "complex",
+      "question": "For each month of the year, what is the 10th percentile of daily mean temperature in Chicago from 1991 to 2020?",
+      "sources": [
+        "aorc",
+        "era5"
+      ],
+      "variable": "TMP",
+      "place": "Chicago",
+      "time": {
+        "start": "1991-01-01",
+        "end": "2020-12-31"
+      },
+      "scope": "one-number",
+      "stages": [
+        {
+          "kind": "resample",
+          "every": "day",
+          "op": "mean"
+        },
+        {
+          "kind": "group",
+          "by": "month",
+          "op": "percentile",
+          "q": 10
+        }
+      ]
+    },
+    {
+      "id": "G1",
+      "kind": "simple",
+      "mirrors": "S1",
+      "question": "What was the mean 2-m temperature in Kathmandu in July 2015?",
+      "sources": [
+        "era5"
+      ],
+      "variable": "TMP",
+      "place": "Kathmandu",
+      "time": {
+        "start": "2015-07-01",
+        "end": "2015-07-31"
+      },
+      "op": "mean",
+      "scope": "one-number"
+    },
+    {
+      "id": "G2",
+      "kind": "simple",
+      "mirrors": "S2",
+      "question": "How much rain fell in total over New Delhi in July 2023?",
+      "sources": [
+        "era5",
+        "gfs"
+      ],
+      "variable": "APCP",
+      "place": "New Delhi",
+      "time": {
+        "start": "2023-07-01",
+        "end": "2023-07-31"
+      },
+      "op": "sum",
+      "scope": "one-number"
+    },
+    {
+      "id": "G3",
+      "kind": "simple",
+      "mirrors": "S6",
+      "question": "How windy was Nairobi in January 2019?",
+      "sources": [
+        "era5"
+      ],
+      "variable": "WIND",
+      "place": "Nairobi",
+      "time": {
+        "start": "2019-01-01",
+        "end": "2019-01-31"
+      },
+      "op": "mean",
+      "scope": "one-number"
+    },
+    {
+      "id": "G4",
+      "kind": "simple",
+      "mirrors": "season",
+      "question": "What was the mean temperature in Johannesburg in winter 2021?",
+      "sources": [
+        "era5",
+        "gfs"
+      ],
+      "variable": "TMP",
+      "place": "Johannesburg",
+      "time": {
+        "start": "2021-06-01",
+        "end": "2021-08-31"
+      },
+      "op": "mean",
+      "scope": "one-number"
+    },
+    {
+      "id": "G5",
+      "kind": "complex",
+      "mirrors": "C1",
+      "question": "Using ERA5 hourly 2-m temperature data, calculate the climatological distribution of daily maximum temperature for Dhaka from 2010–2020. Identify the 95th percentile threshold and plot how the threshold changes throughout the year.",
+      "sources": [
+        "era5"
+      ],
+      "variable": "TMP",
+      "place": "Dhaka",
+      "time": {
+        "start": "2010-01-01",
+        "end": "2020-12-31"
+      },
+      "scope": "one-number",
+      "stages": [
+        {
+          "kind": "resample",
+          "every": "day",
+          "op": "max"
+        },
+        {
+          "kind": "group",
+          "by": "monthday",
+          "op": "percentile",
+          "q": 95
+        }
+      ]
+    },
+    {
+      "id": "G6",
+      "kind": "complex",
+      "mirrors": "C4",
+      "question": "For each month of the year, what is the 10th percentile of daily mean temperature in Cape Town from 1991 to 2020?",
+      "sources": [
+        "era5"
+      ],
+      "variable": "TMP",
+      "place": "Cape Town",
+      "time": {
+        "start": "1991-01-01",
+        "end": "2020-12-31"
+      },
+      "scope": "one-number",
+      "stages": [
+        {
+          "kind": "resample",
+          "every": "day",
+          "op": "mean"
+        },
+        {
+          "kind": "group",
+          "by": "month",
+          "op": "percentile",
+          "q": 10
+        }
+      ]
+    }
+  ]
+}

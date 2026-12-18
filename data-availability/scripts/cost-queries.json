@@ -1,0 +1,2685 @@
+{
+ "note": "Section 4.1 read-estimate benchmark. Built by make-cost-queries.mjs.",
+ "queries": [
+  {
+   "id": "aorc-nola-month",
+   "q": "total rain in New Orleans in August 2021",
+   "source": "aorc",
+   "draft": {
+    "region": "New Orleans",
+    "variable": "APCP",
+    "op": "sum",
+    "over": "whole-area"
+   },
+   "lat": 29.95,
+   "lon": -90.07,
+   "continent": "North America",
+   "tags": [],
+   "window": "month"
+  },
+  {
+   "id": "aorc-nola-year",
+   "q": "total rain in New Orleans in 2021",
+   "source": "aorc",
+   "draft": {
+    "region": "New Orleans",
+    "variable": "APCP",
+    "op": "sum",
+    "over": "whole-area"
+   },
+   "lat": 29.95,
+   "lon": -90.07,
+   "continent": "North America",
+   "tags": [],
+   "window": "year"
+  },
+  {
+   "id": "aorc-la-map",
+   "q": "map of total rain over Louisiana in June 2020",
+   "source": "aorc",
+   "draft": {
+    "region": "Louisiana",
+    "variable": "APCP",
+    "op": "sum",
+    "over": "per-cell"
+   },
+   "lat": 31,
+   "lon": -92,
+   "continent": "North America",
+   "tags": [],
+   "window": "month"
+  },
+  {
+   "id": "era5-hanoi-day",
+   "q": "mean temperature in Hanoi on 1 June 2020",
+   "source": "era5",
+   "draft": {
+    "region": "Hanoi",
+    "variable": "TMP",
+    "op": "mean",
+    "over": "whole-area"
+   },
+   "lat": 21.03,
+   "lon": 105.85,
+   "continent": "Asia",
+   "tags": [],
+   "window": "day"
+  },
+  {
+   "id": "era5-paris-month",
+   "q": "highest temperature in Paris in July 2019",
+   "source": "era5",
+   "draft": {
+    "region": "Paris",
+    "variable": "TMP",
+    "op": "max",
+    "over": "whole-area"
+   },
+   "lat": 48.86,
+   "lon": 2.35,
+   "continent": "Europe",
+   "tags": [],
+   "window": "month"
+  },
+  {
+   "id": "era5-kathmandu-day",
+   "q": "mean temperature in Kathmandu on 1 June 2020",
+   "source": "era5",
+   "draft": {
+    "region": "Kathmandu",
+    "variable": "TMP",
+    "op": "mean",
+    "over": "whole-area"
+   },
+   "lat": 27.7,
+   "lon": 85.32,
+   "continent": "Asia",
+   "tags": [
+    "mountain"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "era5-delhi-month",
+   "q": "highest temperature in New Delhi in May 2019",
+   "source": "era5",
+   "draft": {
+    "region": "New Delhi",
+    "variable": "TMP",
+    "op": "max",
+    "over": "whole-area"
+   },
+   "lat": 28.61,
+   "lon": 77.21,
+   "continent": "Asia",
+   "tags": [],
+   "window": "month"
+  },
+  {
+   "id": "era5-johannesburg-day",
+   "q": "mean temperature in Johannesburg on 15 July 2021",
+   "source": "era5",
+   "draft": {
+    "region": "Johannesburg",
+    "variable": "TMP",
+    "op": "mean",
+    "over": "whole-area"
+   },
+   "lat": -26.2,
+   "lon": 28.05,
+   "continent": "Africa",
+   "tags": [],
+   "window": "day"
+  },
+  {
+   "id": "era5-capetown-month",
+   "q": "total rain in Cape Town in June 2021",
+   "source": "era5",
+   "draft": {
+    "region": "Cape Town",
+    "variable": "APCP",
+    "op": "sum",
+    "over": "whole-area"
+   },
+   "lat": -33.92,
+   "lon": 18.42,
+   "continent": "Africa",
+   "tags": [],
+   "window": "month"
+  },
+  {
+   "id": "gfs-nairobi-day",
+   "q": "total rain in Nairobi on 15 April 2023",
+   "source": "gfs",
+   "draft": {
+    "region": "Nairobi",
+    "variable": "APCP",
+    "op": "sum",
+    "over": "whole-area"
+   },
+   "lat": -1.29,
+   "lon": 36.82,
+   "continent": "Africa",
+   "tags": [],
+   "window": "day"
+  },
+  {
+   "id": "hrrr-iowa-day",
+   "q": "total rain in Iowa on 15 August 2023",
+   "source": "hrrr",
+   "draft": {
+    "region": "Iowa",
+    "variable": "APCP",
+    "op": "sum",
+    "over": "whole-area"
+   },
+   "lat": 42,
+   "lon": -93.5,
+   "continent": "North America",
+   "tags": [],
+   "window": "day"
+  },
+  {
+   "id": "gfs-vietnam-day",
+   "q": "total rain in Vietnam on 1 September 2023",
+   "source": "gfs",
+   "draft": {
+    "region": "Vietnam",
+    "variable": "APCP",
+    "op": "sum",
+    "over": "whole-area"
+   },
+   "lat": 16,
+   "lon": 107,
+   "continent": "Asia",
+   "tags": [],
+   "window": "day"
+  },
+  {
+   "id": "nam-la-day",
+   "q": "highest temperature in Louisiana on 1 August 2023",
+   "source": "nam",
+   "draft": {
+    "region": "Louisiana",
+    "variable": "TMP",
+    "op": "max",
+    "over": "whole-area"
+   },
+   "lat": 31,
+   "lon": -92,
+   "continent": "North America",
+   "tags": [],
+   "window": "day"
+  },
+  {
+   "id": "rap-texas-day",
+   "q": "mean temperature in Texas on 1 August 2023",
+   "source": "rap",
+   "draft": {
+    "region": "Texas",
+    "variable": "TMP",
+    "op": "mean",
+    "over": "whole-area"
+   },
+   "lat": 31,
+   "lon": -99,
+   "continent": "North America",
+   "tags": [],
+   "window": "day"
+  },
+  {
+   "id": "nldas3-iowacity-day",
+   "q": "mean temperature in Iowa City on 1 January 2015",
+   "source": "nldas3",
+   "draft": {
+    "region": "Iowa City",
+    "variable": "TMP",
+    "op": "mean",
+    "over": "whole-area"
+   },
+   "lat": 41.66,
+   "lon": -91.53,
+   "continent": "North America",
+   "tags": [],
+   "window": "day"
+  },
+  {
+   "id": "era5-lagos-month-rh",
+   "q": "mean relative humidity in Lagos in August 2019",
+   "source": "era5",
+   "draft": {
+    "region": "Lagos",
+    "variable": "RH",
+    "op": "mean",
+    "over": "whole-area"
+   },
+   "lat": 6.45,
+   "lon": 3.39,
+   "continent": "Africa",
+   "tags": [
+    "coast"
+   ],
+   "window": "month"
+  },
+  {
+   "id": "gfs-lagos-year-rain",
+   "q": "total rain in Lagos in 2023",
+   "source": "gfs",
+   "draft": {
+    "region": "Lagos",
+    "variable": "APCP",
+    "op": "sum",
+    "over": "whole-area"
+   },
+   "lat": 6.45,
+   "lon": 3.39,
+   "continent": "Africa",
+   "tags": [
+    "coast"
+   ],
+   "window": "year"
+  },
+  {
+   "id": "era5-cairo-day-wind",
+   "q": "mean wind speed in Cairo on 14 March 2021",
+   "source": "era5",
+   "draft": {
+    "region": "Cairo",
+    "variable": "WIND",
+    "op": "mean",
+    "over": "whole-area"
+   },
+   "lat": 30.04,
+   "lon": 31.24,
+   "continent": "Africa",
+   "tags": [
+    "desert"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "gfs-kinshasa-day-cloud",
+   "q": "mean cloud cover in Kinshasa on 10 November 2023",
+   "source": "gfs",
+   "draft": {
+    "region": "Kinshasa",
+    "variable": "TCDC",
+    "op": "mean",
+    "over": "whole-area"
+   },
+   "lat": -4.32,
+   "lon": 15.31,
+   "continent": "Africa",
+   "tags": [],
+   "window": "day"
+  },
+  {
+   "id": "era5-addis-month-dpt",
+   "q": "mean dew point in Addis Ababa in July 2018",
+   "source": "era5",
+   "draft": {
+    "region": "Addis Ababa",
+    "variable": "DPT",
+    "op": "mean",
+    "over": "whole-area"
+   },
+   "lat": 9.03,
+   "lon": 38.74,
+   "continent": "Africa",
+   "tags": [
+    "mountain"
+   ],
+   "window": "month"
+  },
+  {
+   "id": "era5-timbuktu-day-tmp",
+   "q": "highest temperature in Timbuktu on 20 May 2020",
+   "source": "era5",
+   "draft": {
+    "region": "Timbuktu",
+    "variable": "TMP",
+    "op": "max",
+    "over": "whole-area"
+   },
+   "lat": 16.77,
+   "lon": -3,
+   "continent": "Africa",
+   "tags": [
+    "desert",
+    "small-town"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "gfs-antananarivo-day-gust",
+   "q": "strongest wind gust in Antananarivo on 5 February 2022",
+   "source": "gfs",
+   "draft": {
+    "region": "Antananarivo",
+    "variable": "GUST",
+    "op": "max",
+    "over": "whole-area"
+   },
+   "lat": -18.88,
+   "lon": 47.51,
+   "continent": "Africa",
+   "tags": [
+    "island"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "era5-dakar-month-pres",
+   "q": "mean surface pressure in Dakar in January 2017",
+   "source": "era5",
+   "draft": {
+    "region": "Dakar",
+    "variable": "PRES",
+    "op": "mean",
+    "over": "whole-area"
+   },
+   "lat": 14.72,
+   "lon": -17.47,
+   "continent": "Africa",
+   "tags": [
+    "coast"
+   ],
+   "window": "month"
+  },
+  {
+   "id": "gfs-marrakesh-day-vis",
+   "q": "lowest visibility in Marrakesh on 12 January 2024",
+   "source": "gfs",
+   "draft": {
+    "region": "Marrakesh",
+    "variable": "VIS",
+    "op": "min",
+    "over": "whole-area"
+   },
+   "lat": 31.63,
+   "lon": -8,
+   "continent": "Africa",
+   "tags": [],
+   "window": "day"
+  },
+  {
+   "id": "era5-windhoek-day-hi",
+   "q": "highest heat index in Windhoek on 15 January 2016",
+   "source": "era5",
+   "draft": {
+    "region": "Windhoek",
+    "variable": "HINDEX",
+    "op": "max",
+    "over": "whole-area"
+   },
+   "lat": -22.56,
+   "lon": 17.08,
+   "continent": "Africa",
+   "tags": [
+    "desert"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "gfs-morocco-day-tmp-map",
+   "q": "map of lowest temperature across Morocco on 1 February 2023",
+   "source": "gfs",
+   "draft": {
+    "region": "Morocco",
+    "variable": "TMP",
+    "op": "min",
+    "over": "per-cell"
+   },
+   "lat": 31.8,
+   "lon": -7.1,
+   "continent": "Africa",
+   "tags": [],
+   "window": "day"
+  },
+  {
+   "id": "era5-tokyo-month-wind",
+   "q": "mean wind speed in Tokyo in September 2019",
+   "source": "era5",
+   "draft": {
+    "region": "Tokyo",
+    "variable": "WIND",
+    "op": "mean",
+    "over": "whole-area"
+   },
+   "lat": 35.68,
+   "lon": 139.69,
+   "continent": "Asia",
+   "tags": [
+    "coast"
+   ],
+   "window": "month"
+  },
+  {
+   "id": "gfs-tokyo-year-gust",
+   "q": "strongest wind gust in Tokyo in 2022",
+   "source": "gfs",
+   "draft": {
+    "region": "Tokyo",
+    "variable": "GUST",
+    "op": "max",
+    "over": "whole-area"
+   },
+   "lat": 35.68,
+   "lon": 139.69,
+   "continent": "Asia",
+   "tags": [
+    "coast"
+   ],
+   "window": "year"
+  },
+  {
+   "id": "era5-jakarta-day-rain",
+   "q": "total rain in Jakarta on 1 January 2020",
+   "source": "era5",
+   "draft": {
+    "region": "Jakarta",
+    "variable": "APCP",
+    "op": "sum",
+    "over": "whole-area"
+   },
+   "lat": -6.2,
+   "lon": 106.85,
+   "continent": "Asia",
+   "tags": [
+    "coast"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "era5-ulaanbaatar-month-wchill",
+   "q": "lowest wind chill in Ulaanbaatar in January 2018",
+   "source": "era5",
+   "draft": {
+    "region": "Ulaanbaatar",
+    "variable": "WCHILL",
+    "op": "min",
+    "over": "whole-area"
+   },
+   "lat": 47.89,
+   "lon": 106.9,
+   "continent": "Asia",
+   "tags": [
+    "polar"
+   ],
+   "window": "month"
+  },
+  {
+   "id": "era5-riyadh-day-dpt",
+   "q": "mean dew point in Riyadh on 1 August 2022",
+   "source": "era5",
+   "draft": {
+    "region": "Riyadh",
+    "variable": "DPT",
+    "op": "mean",
+    "over": "whole-area"
+   },
+   "lat": 24.71,
+   "lon": 46.68,
+   "continent": "Asia",
+   "tags": [
+    "desert"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "gfs-mumbai-day-refc",
+   "q": "highest radar reflectivity in Mumbai on 26 July 2023",
+   "source": "gfs",
+   "draft": {
+    "region": "Mumbai",
+    "variable": "REFC",
+    "op": "max",
+    "over": "whole-area"
+   },
+   "lat": 19.08,
+   "lon": 72.88,
+   "continent": "Asia",
+   "tags": [
+    "coast"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "era5-almaty-month-pres",
+   "q": "mean surface pressure in Almaty in December 2015",
+   "source": "era5",
+   "draft": {
+    "region": "Almaty",
+    "variable": "PRES",
+    "op": "mean",
+    "over": "whole-area"
+   },
+   "lat": 43.24,
+   "lon": 76.89,
+   "continent": "Asia",
+   "tags": [
+    "mountain"
+   ],
+   "window": "month"
+  },
+  {
+   "id": "era5-lhasa-day-tmp",
+   "q": "lowest temperature in Lhasa on 15 January 2021",
+   "source": "era5",
+   "draft": {
+    "region": "Lhasa",
+    "variable": "TMP",
+    "op": "min",
+    "over": "whole-area"
+   },
+   "lat": 29.65,
+   "lon": 91.12,
+   "continent": "Asia",
+   "tags": [
+    "mountain"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "gfs-manila-day-rain",
+   "q": "total rain in Manila on 24 July 2024",
+   "source": "gfs",
+   "draft": {
+    "region": "Manila",
+    "variable": "APCP",
+    "op": "sum",
+    "over": "whole-area"
+   },
+   "lat": 14.6,
+   "lon": 120.98,
+   "continent": "Asia",
+   "tags": [
+    "island",
+    "coast"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "gfs-kabul-day-snow",
+   "q": "mean snow depth in Kabul on 15 January 2023",
+   "source": "gfs",
+   "draft": {
+    "region": "Kabul",
+    "variable": "SNOD",
+    "op": "mean",
+    "over": "whole-area"
+   },
+   "lat": 34.53,
+   "lon": 69.17,
+   "continent": "Asia",
+   "tags": [
+    "mountain"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "era5-singapore-month-rh",
+   "q": "mean relative humidity in Singapore in December 2021",
+   "source": "era5",
+   "draft": {
+    "region": "Singapore",
+    "variable": "RH",
+    "op": "mean",
+    "over": "whole-area"
+   },
+   "lat": 1.35,
+   "lon": 103.82,
+   "continent": "Asia",
+   "tags": [
+    "island"
+   ],
+   "window": "month"
+  },
+  {
+   "id": "gfs-dubai-day-vis",
+   "q": "lowest visibility in Dubai on 10 March 2022",
+   "source": "gfs",
+   "draft": {
+    "region": "Dubai",
+    "variable": "VIS",
+    "op": "min",
+    "over": "whole-area"
+   },
+   "lat": 25.2,
+   "lon": 55.27,
+   "continent": "Asia",
+   "tags": [
+    "desert",
+    "coast"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "era5-seoul-day-wchill",
+   "q": "lowest wind chill in Seoul on 25 January 2023",
+   "source": "era5",
+   "draft": {
+    "region": "Seoul",
+    "variable": "WCHILL",
+    "op": "min",
+    "over": "whole-area"
+   },
+   "lat": 37.57,
+   "lon": 126.98,
+   "continent": "Asia",
+   "tags": [],
+   "window": "day"
+  },
+  {
+   "id": "gfs-japan-day-rain-map",
+   "q": "map of total rain across Japan on 1 October 2022",
+   "source": "gfs",
+   "draft": {
+    "region": "Japan",
+    "variable": "APCP",
+    "op": "sum",
+    "over": "per-cell"
+   },
+   "lat": 36.2,
+   "lon": 138.25,
+   "continent": "Asia",
+   "tags": [
+    "island"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "era5-madrid-month-tmp",
+   "q": "highest temperature in Madrid in August 2021",
+   "source": "era5",
+   "draft": {
+    "region": "Madrid",
+    "variable": "TMP",
+    "op": "max",
+    "over": "whole-area"
+   },
+   "lat": 40.42,
+   "lon": -3.7,
+   "continent": "Europe",
+   "tags": [],
+   "window": "month"
+  },
+  {
+   "id": "era5-reykjavik-day-wind",
+   "q": "mean wind speed in Reykjavik on 7 February 2022",
+   "source": "era5",
+   "draft": {
+    "region": "Reykjavik",
+    "variable": "WIND",
+    "op": "mean",
+    "over": "whole-area"
+   },
+   "lat": 64.15,
+   "lon": -21.94,
+   "continent": "Europe",
+   "tags": [
+    "island",
+    "polar"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "gfs-tromso-day-snow",
+   "q": "mean snow depth in Tromsø on 1 March 2024",
+   "source": "gfs",
+   "draft": {
+    "region": "Tromsø",
+    "variable": "SNOD",
+    "op": "mean",
+    "over": "whole-area"
+   },
+   "lat": 69.65,
+   "lon": 18.96,
+   "continent": "Europe",
+   "tags": [
+    "polar"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "era5-rome-day-dpt",
+   "q": "mean dew point in Rome on 1 August 2023",
+   "source": "era5",
+   "draft": {
+    "region": "Rome",
+    "variable": "DPT",
+    "op": "mean",
+    "over": "whole-area"
+   },
+   "lat": 41.9,
+   "lon": 12.5,
+   "continent": "Europe",
+   "tags": [],
+   "window": "day"
+  },
+  {
+   "id": "era5-warsaw-month-pres",
+   "q": "lowest surface pressure in Warsaw in January 2019",
+   "source": "era5",
+   "draft": {
+    "region": "Warsaw",
+    "variable": "PRES",
+    "op": "min",
+    "over": "whole-area"
+   },
+   "lat": 52.23,
+   "lon": 21.01,
+   "continent": "Europe",
+   "tags": [],
+   "window": "month"
+  },
+  {
+   "id": "era5-zermatt-day-tmp",
+   "q": "lowest temperature in Zermatt on 1 February 2012",
+   "source": "era5",
+   "draft": {
+    "region": "Zermatt",
+    "variable": "TMP",
+    "op": "min",
+    "over": "whole-area"
+   },
+   "lat": 46.02,
+   "lon": 7.75,
+   "continent": "Europe",
+   "tags": [
+    "mountain",
+    "small-town"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "gfs-istanbul-day-cloud",
+   "q": "mean cloud cover in Istanbul on 15 December 2022",
+   "source": "gfs",
+   "draft": {
+    "region": "Istanbul",
+    "variable": "TCDC",
+    "op": "mean",
+    "over": "whole-area"
+   },
+   "lat": 41.01,
+   "lon": 28.98,
+   "continent": "Europe",
+   "tags": [
+    "coast"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "era5-london-month-rain",
+   "q": "total rain in London in October 2020",
+   "source": "era5",
+   "draft": {
+    "region": "London",
+    "variable": "APCP",
+    "op": "sum",
+    "over": "whole-area"
+   },
+   "lat": 51.51,
+   "lon": -0.13,
+   "continent": "Europe",
+   "tags": [],
+   "window": "month"
+  },
+  {
+   "id": "gfs-lisbon-day-gust",
+   "q": "strongest wind gust in Lisbon on 4 January 2024",
+   "source": "gfs",
+   "draft": {
+    "region": "Lisbon",
+    "variable": "GUST",
+    "op": "max",
+    "over": "whole-area"
+   },
+   "lat": 38.72,
+   "lon": -9.14,
+   "continent": "Europe",
+   "tags": [
+    "coast"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "era5-hallstatt-day-rain",
+   "q": "total rain in Hallstatt on 2 June 2013",
+   "source": "era5",
+   "draft": {
+    "region": "Hallstatt",
+    "variable": "APCP",
+    "op": "sum",
+    "over": "whole-area"
+   },
+   "lat": 47.56,
+   "lon": 13.65,
+   "continent": "Europe",
+   "tags": [
+    "mountain",
+    "small-town"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "era5-norway-month-tmp-map",
+   "q": "map of mean temperature across Norway in January 2010",
+   "source": "era5",
+   "draft": {
+    "region": "Norway",
+    "variable": "TMP",
+    "op": "mean",
+    "over": "per-cell"
+   },
+   "lat": 64.5,
+   "lon": 11.5,
+   "continent": "Europe",
+   "tags": [
+    "polar"
+   ],
+   "window": "month"
+  },
+  {
+   "id": "era5-moscow-day-wchill",
+   "q": "lowest wind chill in Moscow on 1 February 2021",
+   "source": "era5",
+   "draft": {
+    "region": "Moscow",
+    "variable": "WCHILL",
+    "op": "min",
+    "over": "whole-area"
+   },
+   "lat": 55.76,
+   "lon": 37.62,
+   "continent": "Europe",
+   "tags": [],
+   "window": "day"
+  },
+  {
+   "id": "gfs-athens-day-rh",
+   "q": "mean relative humidity in Athens on 15 July 2023",
+   "source": "gfs",
+   "draft": {
+    "region": "Athens",
+    "variable": "RH",
+    "op": "mean",
+    "over": "whole-area"
+   },
+   "lat": 37.98,
+   "lon": 23.73,
+   "continent": "Europe",
+   "tags": [
+    "coast"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "era5-saopaulo-month-rain",
+   "q": "total rain in São Paulo in January 2011",
+   "source": "era5",
+   "draft": {
+    "region": "São Paulo",
+    "variable": "APCP",
+    "op": "sum",
+    "over": "whole-area"
+   },
+   "lat": -23.55,
+   "lon": -46.63,
+   "continent": "South America",
+   "tags": [],
+   "window": "month"
+  },
+  {
+   "id": "gfs-saopaulo-year-rh",
+   "q": "mean relative humidity in São Paulo in 2023",
+   "source": "gfs",
+   "draft": {
+    "region": "São Paulo",
+    "variable": "RH",
+    "op": "mean",
+    "over": "whole-area"
+   },
+   "lat": -23.55,
+   "lon": -46.63,
+   "continent": "South America",
+   "tags": [],
+   "window": "year"
+  },
+  {
+   "id": "era5-lima-day-dpt",
+   "q": "mean dew point in Lima on 1 August 2020",
+   "source": "era5",
+   "draft": {
+    "region": "Lima",
+    "variable": "DPT",
+    "op": "mean",
+    "over": "whole-area"
+   },
+   "lat": -12.05,
+   "lon": -77.04,
+   "continent": "South America",
+   "tags": [
+    "coast",
+    "desert"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "era5-lapaz-month-tmp",
+   "q": "mean temperature in La Paz in July 2019",
+   "source": "era5",
+   "draft": {
+    "region": "La Paz",
+    "variable": "TMP",
+    "op": "mean",
+    "over": "whole-area"
+   },
+   "lat": -16.5,
+   "lon": -68.15,
+   "continent": "South America",
+   "tags": [
+    "mountain"
+   ],
+   "window": "month"
+  },
+  {
+   "id": "gfs-bogota-day-cloud",
+   "q": "mean cloud cover in Bogotá on 20 April 2023",
+   "source": "gfs",
+   "draft": {
+    "region": "Bogotá",
+    "variable": "TCDC",
+    "op": "mean",
+    "over": "whole-area"
+   },
+   "lat": 4.71,
+   "lon": -74.07,
+   "continent": "South America",
+   "tags": [
+    "mountain"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "era5-buenosaires-day-wind",
+   "q": "strongest wind speed in Buenos Aires on 17 December 2023",
+   "source": "era5",
+   "draft": {
+    "region": "Buenos Aires",
+    "variable": "WIND",
+    "op": "max",
+    "over": "whole-area"
+   },
+   "lat": -34.6,
+   "lon": -58.38,
+   "continent": "South America",
+   "tags": [
+    "coast"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "era5-santiago-month-pres",
+   "q": "mean surface pressure in Santiago in June 2016",
+   "source": "era5",
+   "draft": {
+    "region": "Santiago",
+    "variable": "PRES",
+    "op": "mean",
+    "over": "whole-area"
+   },
+   "lat": -33.45,
+   "lon": -70.67,
+   "continent": "South America",
+   "tags": [],
+   "window": "month"
+  },
+  {
+   "id": "gfs-manaus-day-refc",
+   "q": "highest radar reflectivity in Manaus on 15 March 2023",
+   "source": "gfs",
+   "draft": {
+    "region": "Manaus",
+    "variable": "REFC",
+    "op": "max",
+    "over": "whole-area"
+   },
+   "lat": -3.12,
+   "lon": -60.02,
+   "continent": "South America",
+   "tags": [],
+   "window": "day"
+  },
+  {
+   "id": "era5-ushuaia-day-wchill",
+   "q": "lowest wind chill in Ushuaia on 1 July 2020",
+   "source": "era5",
+   "draft": {
+    "region": "Ushuaia",
+    "variable": "WCHILL",
+    "op": "min",
+    "over": "whole-area"
+   },
+   "lat": -54.8,
+   "lon": -68.3,
+   "continent": "South America",
+   "tags": [
+    "polar",
+    "small-town"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "era5-atacama-day-rh",
+   "q": "lowest relative humidity in San Pedro de Atacama on 15 October 2019",
+   "source": "era5",
+   "draft": {
+    "region": "San Pedro de Atacama",
+    "variable": "RH",
+    "op": "min",
+    "over": "whole-area"
+   },
+   "lat": -22.91,
+   "lon": -68.2,
+   "continent": "South America",
+   "tags": [
+    "desert",
+    "mountain",
+    "small-town"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "gfs-quito-day-tmp",
+   "q": "highest temperature in Quito on 1 September 2022",
+   "source": "gfs",
+   "draft": {
+    "region": "Quito",
+    "variable": "TMP",
+    "op": "max",
+    "over": "whole-area"
+   },
+   "lat": -0.18,
+   "lon": -78.47,
+   "continent": "South America",
+   "tags": [
+    "mountain"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "gfs-colombia-day-rain-map",
+   "q": "map of total rain across Colombia on 10 May 2024",
+   "source": "gfs",
+   "draft": {
+    "region": "Colombia",
+    "variable": "APCP",
+    "op": "sum",
+    "over": "per-cell"
+   },
+   "lat": 4,
+   "lon": -73,
+   "continent": "South America",
+   "tags": [],
+   "window": "day"
+  },
+  {
+   "id": "era5-sydney-month-rain",
+   "q": "total rain in Sydney in March 2022",
+   "source": "era5",
+   "draft": {
+    "region": "Sydney",
+    "variable": "APCP",
+    "op": "sum",
+    "over": "whole-area"
+   },
+   "lat": -33.87,
+   "lon": 151.21,
+   "continent": "Oceania",
+   "tags": [
+    "coast"
+   ],
+   "window": "month"
+  },
+  {
+   "id": "gfs-auckland-day-gust",
+   "q": "strongest wind gust in Auckland on 27 January 2023",
+   "source": "gfs",
+   "draft": {
+    "region": "Auckland",
+    "variable": "GUST",
+    "op": "max",
+    "over": "whole-area"
+   },
+   "lat": -36.85,
+   "lon": 174.76,
+   "continent": "Oceania",
+   "tags": [
+    "island",
+    "coast"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "era5-perth-month-tmp",
+   "q": "highest temperature in Perth in February 2016",
+   "source": "era5",
+   "draft": {
+    "region": "Perth",
+    "variable": "TMP",
+    "op": "max",
+    "over": "whole-area"
+   },
+   "lat": -31.95,
+   "lon": 115.86,
+   "continent": "Oceania",
+   "tags": [
+    "coast"
+   ],
+   "window": "month"
+  },
+  {
+   "id": "era5-alicesprings-day-hi",
+   "q": "highest heat index in Alice Springs on 10 January 2019",
+   "source": "era5",
+   "draft": {
+    "region": "Alice Springs",
+    "variable": "HINDEX",
+    "op": "max",
+    "over": "whole-area"
+   },
+   "lat": -23.7,
+   "lon": 133.88,
+   "continent": "Oceania",
+   "tags": [
+    "desert",
+    "small-town"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "gfs-suva-day-rain",
+   "q": "total rain in Suva on 1 April 2022",
+   "source": "gfs",
+   "draft": {
+    "region": "Suva",
+    "variable": "APCP",
+    "op": "sum",
+    "over": "whole-area"
+   },
+   "lat": -18.14,
+   "lon": 178.44,
+   "continent": "Oceania",
+   "tags": [
+    "island"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "era5-portmoresby-month-rh",
+   "q": "mean relative humidity in Port Moresby in January 2014",
+   "source": "era5",
+   "draft": {
+    "region": "Port Moresby",
+    "variable": "RH",
+    "op": "mean",
+    "over": "whole-area"
+   },
+   "lat": -9.44,
+   "lon": 147.18,
+   "continent": "Oceania",
+   "tags": [
+    "coast"
+   ],
+   "window": "month"
+  },
+  {
+   "id": "era5-hobart-day-wind",
+   "q": "mean wind speed in Hobart on 1 September 2021",
+   "source": "era5",
+   "draft": {
+    "region": "Hobart",
+    "variable": "WIND",
+    "op": "mean",
+    "over": "whole-area"
+   },
+   "lat": -42.88,
+   "lon": 147.33,
+   "continent": "Oceania",
+   "tags": [
+    "island"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "gfs-noumea-day-pres",
+   "q": "lowest surface pressure in Nouméa on 10 February 2024",
+   "source": "gfs",
+   "draft": {
+    "region": "Nouméa",
+    "variable": "PRES",
+    "op": "min",
+    "over": "whole-area"
+   },
+   "lat": -22.27,
+   "lon": 166.44,
+   "continent": "Oceania",
+   "tags": [
+    "island"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "era5-darwin-month-dpt",
+   "q": "mean dew point in Darwin in January 2020",
+   "source": "era5",
+   "draft": {
+    "region": "Darwin",
+    "variable": "DPT",
+    "op": "mean",
+    "over": "whole-area"
+   },
+   "lat": -12.46,
+   "lon": 130.84,
+   "continent": "Oceania",
+   "tags": [
+    "coast"
+   ],
+   "window": "month"
+  },
+  {
+   "id": "gfs-tasmania-day-tmp-map",
+   "q": "map of highest temperature across Tasmania on 15 January 2024",
+   "source": "gfs",
+   "draft": {
+    "region": "Tasmania",
+    "variable": "TMP",
+    "op": "max",
+    "over": "per-cell"
+   },
+   "lat": -42,
+   "lon": 146.6,
+   "continent": "Oceania",
+   "tags": [
+    "island"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "nam-toronto-month-pres",
+   "q": "mean surface pressure in Toronto in February 2023",
+   "source": "nam",
+   "draft": {
+    "region": "Toronto",
+    "variable": "PRES",
+    "op": "mean",
+    "over": "whole-area"
+   },
+   "lat": 43.65,
+   "lon": -79.38,
+   "continent": "North America",
+   "tags": [],
+   "window": "month"
+  },
+  {
+   "id": "gfs-mexicocity-day-rain",
+   "q": "total rain in Mexico City on 1 July 2023",
+   "source": "gfs",
+   "draft": {
+    "region": "Mexico City",
+    "variable": "APCP",
+    "op": "sum",
+    "over": "whole-area"
+   },
+   "lat": 19.43,
+   "lon": -99.13,
+   "continent": "North America",
+   "tags": [
+    "mountain"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "era5-anchorage-month-tmp",
+   "q": "lowest temperature in Anchorage in January 2012",
+   "source": "era5",
+   "draft": {
+    "region": "Anchorage",
+    "variable": "TMP",
+    "op": "min",
+    "over": "whole-area"
+   },
+   "lat": 61.22,
+   "lon": -149.9,
+   "continent": "North America",
+   "tags": [
+    "polar"
+   ],
+   "window": "month"
+  },
+  {
+   "id": "era5-honolulu-day-wind",
+   "q": "mean wind speed in Honolulu on 8 August 2023",
+   "source": "era5",
+   "draft": {
+    "region": "Honolulu",
+    "variable": "WIND",
+    "op": "mean",
+    "over": "whole-area"
+   },
+   "lat": 21.31,
+   "lon": -157.86,
+   "continent": "North America",
+   "tags": [
+    "island"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "era5-sanjuan-month-hi",
+   "q": "highest heat index in San Juan, Puerto Rico in August 2020",
+   "source": "era5",
+   "draft": {
+    "region": "San Juan",
+    "variable": "HINDEX",
+    "op": "max",
+    "over": "whole-area"
+   },
+   "lat": 18.47,
+   "lon": -66.11,
+   "continent": "North America",
+   "tags": [
+    "island"
+   ],
+   "window": "month"
+  },
+  {
+   "id": "gfs-havana-day-gust",
+   "q": "strongest wind gust in Havana on 28 September 2022",
+   "source": "gfs",
+   "draft": {
+    "region": "Havana",
+    "variable": "GUST",
+    "op": "max",
+    "over": "whole-area"
+   },
+   "lat": 23.11,
+   "lon": -82.37,
+   "continent": "North America",
+   "tags": [
+    "island",
+    "coast"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "hrrr-denver-day-snow",
+   "q": "mean snow depth in Denver on 15 March 2021",
+   "source": "hrrr",
+   "draft": {
+    "region": "Denver",
+    "variable": "SNOD",
+    "op": "mean",
+    "over": "whole-area"
+   },
+   "lat": 39.74,
+   "lon": -104.99,
+   "continent": "North America",
+   "tags": [
+    "mountain"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "hrrr-seattle-day-vis",
+   "q": "lowest visibility in Seattle on 10 November 2022",
+   "source": "hrrr",
+   "draft": {
+    "region": "Seattle",
+    "variable": "VIS",
+    "op": "min",
+    "over": "whole-area"
+   },
+   "lat": 47.61,
+   "lon": -122.33,
+   "continent": "North America",
+   "tags": [
+    "coast"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "hrrr-miami-day-refc",
+   "q": "highest radar reflectivity in Miami on 12 April 2023",
+   "source": "hrrr",
+   "draft": {
+    "region": "Miami",
+    "variable": "REFC",
+    "op": "max",
+    "over": "whole-area"
+   },
+   "lat": 25.76,
+   "lon": -80.19,
+   "continent": "North America",
+   "tags": [
+    "coast"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "hrrr-boston-day-wchill",
+   "q": "lowest wind chill in Boston on 4 February 2023",
+   "source": "hrrr",
+   "draft": {
+    "region": "Boston",
+    "variable": "WCHILL",
+    "op": "min",
+    "over": "whole-area"
+   },
+   "lat": 42.36,
+   "lon": -71.06,
+   "continent": "North America",
+   "tags": [
+    "coast"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "aorc-colorado-day-spfh-map",
+   "q": "map of mean specific humidity across Colorado on 1 August 2020",
+   "source": "aorc",
+   "draft": {
+    "region": "Colorado",
+    "variable": "SPFH",
+    "op": "mean",
+    "over": "per-cell"
+   },
+   "lat": 39,
+   "lon": -105.5,
+   "continent": "North America",
+   "tags": [
+    "mountain"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "aorc-denver-month-spfh",
+   "q": "mean specific humidity in Denver in July 2015",
+   "source": "aorc",
+   "draft": {
+    "region": "Denver",
+    "variable": "SPFH",
+    "op": "mean",
+    "over": "whole-area"
+   },
+   "lat": 39.74,
+   "lon": -104.99,
+   "continent": "North America",
+   "tags": [
+    "mountain"
+   ],
+   "window": "month"
+  },
+  {
+   "id": "nam-florida-year-rain",
+   "q": "total rain over Florida in 2022",
+   "source": "nam",
+   "draft": {
+    "region": "Florida",
+    "variable": "APCP",
+    "op": "sum",
+    "over": "whole-area"
+   },
+   "lat": 28,
+   "lon": -82,
+   "continent": "North America",
+   "tags": [],
+   "window": "year"
+  },
+  {
+   "id": "nldas3-vancouver-day-wind",
+   "q": "mean wind speed in Vancouver on 1 November 2019",
+   "source": "nldas3",
+   "draft": {
+    "region": "Vancouver",
+    "variable": "WIND",
+    "op": "mean",
+    "over": "whole-area"
+   },
+   "lat": 49.28,
+   "lon": -123.12,
+   "continent": "North America",
+   "tags": [
+    "coast"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "aorc-texas-day-spfh",
+   "q": "highest specific humidity in Houston on 1 August 2017",
+   "source": "aorc",
+   "draft": {
+    "region": "Houston",
+    "variable": "SPFH",
+    "op": "max",
+    "over": "whole-area"
+   },
+   "lat": 29.76,
+   "lon": -95.37,
+   "continent": "North America",
+   "tags": [
+    "coast"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "era5-yakutsk-month-tmp",
+   "q": "lowest temperature in Yakutsk in January 2023",
+   "source": "era5",
+   "draft": {
+    "region": "Yakutsk",
+    "variable": "TMP",
+    "op": "min",
+    "over": "whole-area"
+   },
+   "lat": 62.03,
+   "lon": 129.73,
+   "continent": "Asia",
+   "tags": [
+    "polar"
+   ],
+   "window": "month"
+  },
+  {
+   "id": "era5-oymyakon-month-wchill",
+   "q": "lowest wind chill in Oymyakon in January 2018",
+   "source": "era5",
+   "draft": {
+    "region": "Oymyakon",
+    "variable": "WCHILL",
+    "op": "min",
+    "over": "whole-area"
+   },
+   "lat": 63.46,
+   "lon": 142.79,
+   "continent": "Asia",
+   "tags": [
+    "polar",
+    "mountain",
+    "small-town"
+   ],
+   "window": "month"
+  },
+  {
+   "id": "gfs-norilsk-day-snow",
+   "q": "mean snow depth in Norilsk on 15 March 2023",
+   "source": "gfs",
+   "draft": {
+    "region": "Norilsk",
+    "variable": "SNOD",
+    "op": "mean",
+    "over": "whole-area"
+   },
+   "lat": 69.35,
+   "lon": 88.2,
+   "continent": "Asia",
+   "tags": [
+    "polar"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "era5-novosibirsk-month-tmp",
+   "q": "mean temperature in Novosibirsk in July 2021",
+   "source": "era5",
+   "draft": {
+    "region": "Novosibirsk",
+    "variable": "TMP",
+    "op": "mean",
+    "over": "whole-area"
+   },
+   "lat": 55.03,
+   "lon": 82.92,
+   "continent": "Asia",
+   "tags": [],
+   "window": "month"
+  },
+  {
+   "id": "gfs-vladivostok-month-rain",
+   "q": "total rain in Vladivostok in August 2022",
+   "source": "gfs",
+   "draft": {
+    "region": "Vladivostok",
+    "variable": "APCP",
+    "op": "sum",
+    "over": "whole-area"
+   },
+   "lat": 43.12,
+   "lon": 131.89,
+   "continent": "Asia",
+   "tags": [
+    "coast"
+   ],
+   "window": "month"
+  },
+  {
+   "id": "gfs-krasnoyarsk-day-tmp-map",
+   "q": "map of mean temperature across Krasnoyarsk Krai on 1 January 2024",
+   "source": "gfs",
+   "draft": {
+    "region": "Krasnoyarsk Krai",
+    "variable": "TMP",
+    "op": "mean",
+    "over": "per-cell"
+   },
+   "lat": 64,
+   "lon": 93,
+   "continent": "Asia",
+   "tags": [
+    "polar"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "era5-nuuk-month-wind",
+   "q": "mean wind speed in Nuuk in February 2020",
+   "source": "era5",
+   "draft": {
+    "region": "Nuuk",
+    "variable": "WIND",
+    "op": "mean",
+    "over": "whole-area"
+   },
+   "lat": 64.18,
+   "lon": -51.72,
+   "continent": "North America",
+   "tags": [
+    "polar",
+    "island",
+    "coast"
+   ],
+   "window": "month"
+  },
+  {
+   "id": "era5-iqaluit-day-tmp",
+   "q": "lowest temperature in Iqaluit on 1 February 2019",
+   "source": "era5",
+   "draft": {
+    "region": "Iqaluit",
+    "variable": "TMP",
+    "op": "min",
+    "over": "whole-area"
+   },
+   "lat": 63.75,
+   "lon": -68.52,
+   "continent": "North America",
+   "tags": [
+    "polar",
+    "small-town"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "gfs-tehran-day-vis",
+   "q": "lowest visibility in Tehran on 5 June 2022",
+   "source": "gfs",
+   "draft": {
+    "region": "Tehran",
+    "variable": "VIS",
+    "op": "min",
+    "over": "whole-area"
+   },
+   "lat": 35.69,
+   "lon": 51.39,
+   "continent": "Asia",
+   "tags": [
+    "mountain",
+    "desert"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "era5-mcmurdo-month-tmp",
+   "q": "mean temperature at McMurdo Station in July 2021",
+   "source": "era5",
+   "draft": {
+    "region": "McMurdo Station",
+    "variable": "TMP",
+    "op": "mean",
+    "over": "whole-area"
+   },
+   "lat": -77.85,
+   "lon": 166.67,
+   "continent": "Antarctica",
+   "tags": [
+    "polar",
+    "small-town"
+   ],
+   "window": "month"
+  },
+  {
+   "id": "hrrr-phoenix-day-hi",
+   "q": "highest heat index in Phoenix on 15 July 2023",
+   "source": "hrrr",
+   "draft": {
+    "region": "Phoenix",
+    "variable": "HINDEX",
+    "op": "max",
+    "over": "whole-area"
+   },
+   "lat": 33.45,
+   "lon": -112.07,
+   "continent": "North America",
+   "tags": [
+    "us",
+    "desert"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "hrrr-chicago-day-gust",
+   "q": "strongest wind gust in Chicago on 10 August 2020",
+   "source": "hrrr",
+   "draft": {
+    "region": "Chicago",
+    "variable": "GUST",
+    "op": "max",
+    "over": "whole-area"
+   },
+   "lat": 41.88,
+   "lon": -87.63,
+   "continent": "North America",
+   "tags": [
+    "us"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "hrrr-oklahoma-day-refc-map",
+   "q": "map of highest radar reflectivity across Oklahoma on 20 May 2019",
+   "source": "hrrr",
+   "draft": {
+    "region": "Oklahoma",
+    "variable": "REFC",
+    "op": "max",
+    "over": "per-cell"
+   },
+   "lat": 35.5,
+   "lon": -97.5,
+   "continent": "North America",
+   "tags": [
+    "us"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "hrrr-buffalo-day-snow",
+   "q": "mean snow depth in Buffalo on 26 December 2022",
+   "source": "hrrr",
+   "draft": {
+    "region": "Buffalo",
+    "variable": "SNOD",
+    "op": "mean",
+    "over": "whole-area"
+   },
+   "lat": 42.89,
+   "lon": -78.88,
+   "continent": "North America",
+   "tags": [
+    "us"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "hrrr-sanfrancisco-day-vis",
+   "q": "lowest visibility in San Francisco on 15 July 2021",
+   "source": "hrrr",
+   "draft": {
+    "region": "San Francisco",
+    "variable": "VIS",
+    "op": "min",
+    "over": "whole-area"
+   },
+   "lat": 37.77,
+   "lon": -122.42,
+   "continent": "North America",
+   "tags": [
+    "us",
+    "coast"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "hrrr-minneapolis-day-wchill",
+   "q": "lowest wind chill in Minneapolis on 31 January 2019",
+   "source": "hrrr",
+   "draft": {
+    "region": "Minneapolis",
+    "variable": "WCHILL",
+    "op": "min",
+    "over": "whole-area"
+   },
+   "lat": 44.98,
+   "lon": -93.27,
+   "continent": "North America",
+   "tags": [
+    "us"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "hrrr-kansascity-day-ugrd",
+   "q": "mean eastward wind in Kansas City on 1 April 2022",
+   "source": "hrrr",
+   "draft": {
+    "region": "Kansas City",
+    "variable": "UGRD",
+    "op": "mean",
+    "over": "whole-area"
+   },
+   "lat": 39.1,
+   "lon": -94.58,
+   "continent": "North America",
+   "tags": [
+    "us"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "hrrr-atlanta-month-dpt",
+   "q": "mean dew point in Atlanta in July 2022",
+   "source": "hrrr",
+   "draft": {
+    "region": "Atlanta",
+    "variable": "DPT",
+    "op": "mean",
+    "over": "whole-area"
+   },
+   "lat": 33.75,
+   "lon": -84.39,
+   "continent": "North America",
+   "tags": [
+    "us"
+   ],
+   "window": "month"
+  },
+  {
+   "id": "hrrr-saltlake-day-pres",
+   "q": "lowest surface pressure in Salt Lake City on 1 March 2023",
+   "source": "hrrr",
+   "draft": {
+    "region": "Salt Lake City",
+    "variable": "PRES",
+    "op": "min",
+    "over": "whole-area"
+   },
+   "lat": 40.76,
+   "lon": -111.89,
+   "continent": "North America",
+   "tags": [
+    "us",
+    "mountain"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "hrrr-nashville-day-rh",
+   "q": "lowest relative humidity in Nashville on 15 October 2023",
+   "source": "hrrr",
+   "draft": {
+    "region": "Nashville",
+    "variable": "RH",
+    "op": "min",
+    "over": "whole-area"
+   },
+   "lat": 36.16,
+   "lon": -86.78,
+   "continent": "North America",
+   "tags": [
+    "us"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "hrrr-portlandme-day-wind",
+   "q": "strongest wind speed in Portland, Maine on 18 December 2023",
+   "source": "hrrr",
+   "draft": {
+    "region": "Portland, Maine",
+    "variable": "WIND",
+    "op": "max",
+    "over": "whole-area"
+   },
+   "lat": 43.66,
+   "lon": -70.26,
+   "continent": "North America",
+   "tags": [
+    "us",
+    "coast"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "hrrr-raleigh-day-vgrd",
+   "q": "mean northward wind in Raleigh on 1 August 2021",
+   "source": "hrrr",
+   "draft": {
+    "region": "Raleigh",
+    "variable": "VGRD",
+    "op": "mean",
+    "over": "whole-area"
+   },
+   "lat": 35.78,
+   "lon": -78.64,
+   "continent": "North America",
+   "tags": [
+    "us"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "aorc-sacramento-year-rain",
+   "q": "total rain in Sacramento in 2017",
+   "source": "aorc",
+   "draft": {
+    "region": "Sacramento",
+    "variable": "APCP",
+    "op": "sum",
+    "over": "whole-area"
+   },
+   "lat": 38.58,
+   "lon": -121.49,
+   "continent": "North America",
+   "tags": [
+    "us"
+   ],
+   "window": "year"
+  },
+  {
+   "id": "aorc-tucson-day-tmp",
+   "q": "highest temperature in Tucson on 20 June 2017",
+   "source": "aorc",
+   "draft": {
+    "region": "Tucson",
+    "variable": "TMP",
+    "op": "max",
+    "over": "whole-area"
+   },
+   "lat": 32.22,
+   "lon": -110.97,
+   "continent": "North America",
+   "tags": [
+    "us",
+    "desert"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "aorc-duluth-month-wchill",
+   "q": "lowest wind chill in Duluth in February 1996",
+   "source": "aorc",
+   "draft": {
+    "region": "Duluth",
+    "variable": "WCHILL",
+    "op": "min",
+    "over": "whole-area"
+   },
+   "lat": 46.79,
+   "lon": -92.1,
+   "continent": "North America",
+   "tags": [
+    "us"
+   ],
+   "window": "month"
+  },
+  {
+   "id": "aorc-boise-day-rh",
+   "q": "lowest relative humidity in Boise on 1 August 2015",
+   "source": "aorc",
+   "draft": {
+    "region": "Boise",
+    "variable": "RH",
+    "op": "min",
+    "over": "whole-area"
+   },
+   "lat": 43.62,
+   "lon": -116.2,
+   "continent": "North America",
+   "tags": [
+    "us"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "aorc-mobile-day-pres",
+   "q": "lowest surface pressure in Mobile on 16 September 2004",
+   "source": "aorc",
+   "draft": {
+    "region": "Mobile",
+    "variable": "PRES",
+    "op": "min",
+    "over": "whole-area"
+   },
+   "lat": 30.69,
+   "lon": -88.04,
+   "continent": "North America",
+   "tags": [
+    "us",
+    "coast"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "aorc-wyoming-day-wind-map",
+   "q": "map of mean wind speed across Wyoming on 1 March 2010",
+   "source": "aorc",
+   "draft": {
+    "region": "Wyoming",
+    "variable": "WIND",
+    "op": "mean",
+    "over": "per-cell"
+   },
+   "lat": 43,
+   "lon": -107.5,
+   "continent": "North America",
+   "tags": [
+    "us",
+    "mountain"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "aorc-cheyenne-day-vgrd",
+   "q": "mean northward wind in Cheyenne on 15 January 2012",
+   "source": "aorc",
+   "draft": {
+    "region": "Cheyenne",
+    "variable": "VGRD",
+    "op": "mean",
+    "over": "whole-area"
+   },
+   "lat": 41.14,
+   "lon": -104.82,
+   "continent": "North America",
+   "tags": [
+    "us",
+    "mountain"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "aorc-charleston-month-dpt",
+   "q": "mean dew point in Charleston, South Carolina in August 2019",
+   "source": "aorc",
+   "draft": {
+    "region": "Charleston, South Carolina",
+    "variable": "DPT",
+    "op": "mean",
+    "over": "whole-area"
+   },
+   "lat": 32.78,
+   "lon": -79.93,
+   "continent": "North America",
+   "tags": [
+    "us",
+    "coast"
+   ],
+   "window": "month"
+  },
+  {
+   "id": "aorc-lasvegas-day-hi",
+   "q": "highest heat index in Las Vegas on 11 July 2021",
+   "source": "aorc",
+   "draft": {
+    "region": "Las Vegas",
+    "variable": "HINDEX",
+    "op": "max",
+    "over": "whole-area"
+   },
+   "lat": 36.17,
+   "lon": -115.14,
+   "continent": "North America",
+   "tags": [
+    "us",
+    "desert"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "aorc-pennsylvania-day-tmp-map",
+   "q": "map of lowest temperature across Pennsylvania on 21 January 1994",
+   "source": "aorc",
+   "draft": {
+    "region": "Pennsylvania",
+    "variable": "TMP",
+    "op": "min",
+    "over": "per-cell"
+   },
+   "lat": 40.9,
+   "lon": -77.8,
+   "continent": "North America",
+   "tags": [
+    "us"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "nldas3-fairbanks-month-tmp",
+   "q": "lowest temperature in Fairbanks in January 2012",
+   "source": "nldas3",
+   "draft": {
+    "region": "Fairbanks",
+    "variable": "TMP",
+    "op": "min",
+    "over": "whole-area"
+   },
+   "lat": 64.84,
+   "lon": -147.72,
+   "continent": "North America",
+   "tags": [
+    "us",
+    "polar"
+   ],
+   "window": "month"
+  },
+  {
+   "id": "nldas3-juneau-day-rain",
+   "q": "total rain in Juneau on 1 October 2020",
+   "source": "nldas3",
+   "draft": {
+    "region": "Juneau",
+    "variable": "APCP",
+    "op": "sum",
+    "over": "whole-area"
+   },
+   "lat": 58.3,
+   "lon": -134.42,
+   "continent": "North America",
+   "tags": [
+    "us",
+    "coast",
+    "small-town"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "nldas3-albuquerque-day-spfh",
+   "q": "mean specific humidity in Albuquerque on 1 July 2018",
+   "source": "nldas3",
+   "draft": {
+    "region": "Albuquerque",
+    "variable": "SPFH",
+    "op": "mean",
+    "over": "whole-area"
+   },
+   "lat": 35.08,
+   "lon": -106.65,
+   "continent": "North America",
+   "tags": [
+    "us",
+    "desert",
+    "mountain"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "nldas3-detroit-day-wchill",
+   "q": "lowest wind chill in Detroit on 30 January 2019",
+   "source": "nldas3",
+   "draft": {
+    "region": "Detroit",
+    "variable": "WCHILL",
+    "op": "min",
+    "over": "whole-area"
+   },
+   "lat": 42.33,
+   "lon": -83.05,
+   "continent": "North America",
+   "tags": [
+    "us"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "nldas3-stlouis-month-hi",
+   "q": "highest heat index in St. Louis in July 2012",
+   "source": "nldas3",
+   "draft": {
+    "region": "St. Louis",
+    "variable": "HINDEX",
+    "op": "max",
+    "over": "whole-area"
+   },
+   "lat": 38.63,
+   "lon": -90.2,
+   "continent": "North America",
+   "tags": [
+    "us"
+   ],
+   "window": "month"
+  },
+  {
+   "id": "nldas3-bismarck-day-vgrd",
+   "q": "mean northward wind in Bismarck on 1 April 2015",
+   "source": "nldas3",
+   "draft": {
+    "region": "Bismarck",
+    "variable": "VGRD",
+    "op": "mean",
+    "over": "whole-area"
+   },
+   "lat": 46.81,
+   "lon": -100.78,
+   "continent": "North America",
+   "tags": [
+    "us"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "nldas3-elpaso-day-dpt",
+   "q": "mean dew point in El Paso on 15 August 2016",
+   "source": "nldas3",
+   "draft": {
+    "region": "El Paso",
+    "variable": "DPT",
+    "op": "mean",
+    "over": "whole-area"
+   },
+   "lat": 31.76,
+   "lon": -106.49,
+   "continent": "North America",
+   "tags": [
+    "us",
+    "desert"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "nldas3-montana-day-pres-map",
+   "q": "map of mean surface pressure across Montana on 1 December 2013",
+   "source": "nldas3",
+   "draft": {
+    "region": "Montana",
+    "variable": "PRES",
+    "op": "mean",
+    "over": "per-cell"
+   },
+   "lat": 47,
+   "lon": -109.5,
+   "continent": "North America",
+   "tags": [
+    "us",
+    "mountain"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "nldas3-spokane-day-ugrd",
+   "q": "mean eastward wind in Spokane on 17 November 2015",
+   "source": "nldas3",
+   "draft": {
+    "region": "Spokane",
+    "variable": "UGRD",
+    "op": "mean",
+    "over": "whole-area"
+   },
+   "lat": 47.66,
+   "lon": -117.43,
+   "continent": "North America",
+   "tags": [
+    "us"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "nam-memphis-day-hi",
+   "q": "highest heat index in Memphis on 1 August 2023",
+   "source": "nam",
+   "draft": {
+    "region": "Memphis",
+    "variable": "HINDEX",
+    "op": "max",
+    "over": "whole-area"
+   },
+   "lat": 35.15,
+   "lon": -90.05,
+   "continent": "North America",
+   "tags": [
+    "us"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "nam-denver-day-rh",
+   "q": "lowest relative humidity in Denver on 1 June 2022",
+   "source": "nam",
+   "draft": {
+    "region": "Denver",
+    "variable": "RH",
+    "op": "min",
+    "over": "whole-area"
+   },
+   "lat": 39.74,
+   "lon": -104.99,
+   "continent": "North America",
+   "tags": [
+    "us",
+    "mountain"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "nam-cleveland-month-pres",
+   "q": "mean surface pressure in Cleveland in December 2022",
+   "source": "nam",
+   "draft": {
+    "region": "Cleveland",
+    "variable": "PRES",
+    "op": "mean",
+    "over": "whole-area"
+   },
+   "lat": 41.5,
+   "lon": -81.69,
+   "continent": "North America",
+   "tags": [
+    "us"
+   ],
+   "window": "month"
+  },
+  {
+   "id": "nam-tampa-day-dpt",
+   "q": "mean dew point in Tampa on 28 September 2022",
+   "source": "nam",
+   "draft": {
+    "region": "Tampa",
+    "variable": "DPT",
+    "op": "mean",
+    "over": "whole-area"
+   },
+   "lat": 27.95,
+   "lon": -82.46,
+   "continent": "North America",
+   "tags": [
+    "us",
+    "coast"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "nam-kentucky-day-rain-map",
+   "q": "map of total rain across Kentucky on 28 July 2022",
+   "source": "nam",
+   "draft": {
+    "region": "Kentucky",
+    "variable": "APCP",
+    "op": "sum",
+    "over": "per-cell"
+   },
+   "lat": 37.5,
+   "lon": -85.3,
+   "continent": "North America",
+   "tags": [
+    "us"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "nam-omaha-day-spfh",
+   "q": "mean specific humidity in Omaha on 15 June 2023",
+   "source": "nam",
+   "draft": {
+    "region": "Omaha",
+    "variable": "SPFH",
+    "op": "mean",
+    "over": "whole-area"
+   },
+   "lat": 41.26,
+   "lon": -95.94,
+   "continent": "North America",
+   "tags": [
+    "us"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "nam-fargo-day-tmp",
+   "q": "lowest temperature in Fargo on 23 December 2022",
+   "source": "nam",
+   "draft": {
+    "region": "Fargo",
+    "variable": "TMP",
+    "op": "min",
+    "over": "whole-area"
+   },
+   "lat": 46.88,
+   "lon": -96.79,
+   "continent": "North America",
+   "tags": [
+    "us"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "rap-austin-day-tmp",
+   "q": "mean temperature in Austin on 1 February 2023",
+   "source": "rap",
+   "draft": {
+    "region": "Austin",
+    "variable": "TMP",
+    "op": "mean",
+    "over": "whole-area"
+   },
+   "lat": 30.27,
+   "lon": -97.74,
+   "continent": "North America",
+   "tags": [
+    "us"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "rap-sandiego-day-rh",
+   "q": "mean relative humidity in San Diego on 1 May 2022",
+   "source": "rap",
+   "draft": {
+    "region": "San Diego",
+    "variable": "RH",
+    "op": "mean",
+    "over": "whole-area"
+   },
+   "lat": 32.72,
+   "lon": -117.16,
+   "continent": "North America",
+   "tags": [
+    "us",
+    "coast"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "rap-newyork-month-dpt",
+   "q": "mean dew point in New York City in July 2023",
+   "source": "rap",
+   "draft": {
+    "region": "New York City",
+    "variable": "DPT",
+    "op": "mean",
+    "over": "whole-area"
+   },
+   "lat": 40.71,
+   "lon": -74.01,
+   "continent": "North America",
+   "tags": [
+    "us",
+    "coast"
+   ],
+   "window": "month"
+  },
+  {
+   "id": "rap-philadelphia-day-pres",
+   "q": "lowest surface pressure in Philadelphia on 1 September 2021",
+   "source": "rap",
+   "draft": {
+    "region": "Philadelphia",
+    "variable": "PRES",
+    "op": "min",
+    "over": "whole-area"
+   },
+   "lat": 39.95,
+   "lon": -75.17,
+   "continent": "North America",
+   "tags": [
+    "us"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "rap-arkansas-day-hi-map",
+   "q": "map of highest heat index across Arkansas on 20 August 2023",
+   "source": "rap",
+   "draft": {
+    "region": "Arkansas",
+    "variable": "HINDEX",
+    "op": "max",
+    "over": "per-cell"
+   },
+   "lat": 34.9,
+   "lon": -92.4,
+   "continent": "North America",
+   "tags": [
+    "us"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "rap-milwaukee-day-spfh",
+   "q": "mean specific humidity in Milwaukee on 1 July 2022",
+   "source": "rap",
+   "draft": {
+    "region": "Milwaukee",
+    "variable": "SPFH",
+    "op": "mean",
+    "over": "whole-area"
+   },
+   "lat": 43.04,
+   "lon": -87.91,
+   "continent": "North America",
+   "tags": [
+    "us"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "rap-portlandor-day-rain",
+   "q": "total rain in Portland, Oregon on 4 November 2022",
+   "source": "rap",
+   "draft": {
+    "region": "Portland, Oregon",
+    "variable": "APCP",
+    "op": "sum",
+    "over": "whole-area"
+   },
+   "lat": 45.52,
+   "lon": -122.68,
+   "continent": "North America",
+   "tags": [
+    "us"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "era5-washington-year-tmp",
+   "q": "mean temperature in Washington, D.C. in 2020",
+   "source": "era5",
+   "draft": {
+    "region": "Washington, D.C.",
+    "variable": "TMP",
+    "op": "mean",
+    "over": "whole-area"
+   },
+   "lat": 38.9,
+   "lon": -77.04,
+   "continent": "North America",
+   "tags": [
+    "us"
+   ],
+   "window": "year"
+  },
+  {
+   "id": "era5-billings-month-ugrd",
+   "q": "mean eastward wind in Billings in March 2018",
+   "source": "era5",
+   "draft": {
+    "region": "Billings",
+    "variable": "UGRD",
+    "op": "mean",
+    "over": "whole-area"
+   },
+   "lat": 45.78,
+   "lon": -108.5,
+   "continent": "North America",
+   "tags": [
+    "us"
+   ],
+   "window": "month"
+  },
+  {
+   "id": "gfs-charlotte-day-prate",
+   "q": "highest precipitation rate in Charlotte on 16 August 2023",
+   "source": "gfs",
+   "draft": {
+    "region": "Charlotte",
+    "variable": "PRATE",
+    "op": "max",
+    "over": "whole-area"
+   },
+   "lat": 35.23,
+   "lon": -80.84,
+   "continent": "North America",
+   "tags": [
+    "us"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "gfs-houston-day-prate",
+   "q": "highest precipitation rate in Houston on 18 September 2023",
+   "source": "gfs",
+   "draft": {
+    "region": "Houston",
+    "variable": "PRATE",
+    "op": "max",
+    "over": "whole-area"
+   },
+   "lat": 29.76,
+   "lon": -95.37,
+   "continent": "North America",
+   "tags": [
+    "us",
+    "coast"
+   ],
+   "window": "day"
+  },
+  {
+   "id": "gfs-bangor-day-prate",
+   "q": "highest precipitation rate in Bangor on 18 December 2023",
+   "source": "gfs",
+   "draft": {
+    "region": "Bangor",
+    "variable": "PRATE",
+    "op": "max",
+    "over": "whole-area"
+   },
+   "lat": 44.8,
+   "lon": -68.77,
+   "continent": "North America",
+   "tags": [
+    "us"
+   ],
+   "window": "day"
+  }
+ ]
+}

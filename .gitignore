@@ -41,3 +41,7 @@ tools/.tmp-climate/
 SciWrid-Toolkit/
 HydroSlice/
 
+
+# Data availability: keep the Section 4.2 run logs; reruns write to rerun/.
+!data-availability/**/*.log
+data-availability/baselines-4.2/rerun/

@@ -1,0 +1,8 @@
+wrote <results>\figure8\scaling.csv, <results>\figure8\table-scaling.md, <results>\figure8\decisions.md, <results>\figure8\equivalence-scaling.md
+[1] cap: PASS  (39 cells run, 11 not run with estimate records, 6 run decisions had no expectation because they are the first window)
+[2] equivalence: PASS  all 55 measured baseline runs within 1e-5 of HydroInquire
+[3] run counts: PASS  (39 measured cells; n=3 for <= 1 month, n=1 for 3 months and 1 year)
+[4] extrapolation error for the measured 1-year cells (time: line through measured windows <= 3 months; bytes: units x own bytes per unit):
+   aorc  hydroinquire            windows 1d,1w,1m,3m  time      8.2s pred vs      7.7s meas (+7%)   bytes       8.3 MB pred vs       9.1 MB meas (-9%)
+   aorc  xarray_zarr       windows 1d,1w,1m,3m  time      3.4s pred vs      3.7s meas (-6%)   bytes       8.8 MB pred vs       9.2 MB meas (-5%)
+   gfs   hydroinquire            windows 1d,1w,1m,3m  time     24.5s pred vs     23.7s meas (+3%)   bytes     522.1 MB pred vs     532.5 MB meas (-2%)

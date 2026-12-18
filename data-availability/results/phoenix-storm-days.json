@@ -1,0 +1,274 @@
+{
+ "source_run": "paper/results/cs2-2026-11-04/conversation-api.json (/api/event/run, /api/event/recut)",
+ "rule": "Met all of: daily maximum wind gust \u2265 15 m/s, daily total precipitation \u2265 20 mm/day, for at least 1 day in a row, over any cell in Phoenix, Maricopa County, Arizona, United States.",
+ "event": {
+  "parts": [
+   {
+    "measure": "GUST",
+    "daily": "max",
+    "above": 15
+   },
+   {
+    "measure": "APCP",
+    "daily": "sum",
+    "above": 20
+   }
+  ],
+  "where": {
+   "kind": "any"
+  },
+  "unit": "day"
+ },
+ "days_are": "UTC calendar days",
+ "seasons": {
+  "2021": {
+   "storm": [
+    "2021-07-14",
+    "2021-07-23",
+    "2021-07-31",
+    "2021-08-14",
+    "2021-08-17",
+    "2021-09-26"
+   ],
+   "gustOnly": [
+    "2021-07-01",
+    "2021-07-02",
+    "2021-07-04",
+    "2021-07-06",
+    "2021-07-10",
+    "2021-07-11",
+    "2021-07-13",
+    "2021-07-15",
+    "2021-07-17",
+    "2021-07-21",
+    "2021-07-22",
+    "2021-07-30",
+    "2021-08-08",
+    "2021-08-11",
+    "2021-08-28",
+    "2021-08-30",
+    "2021-08-31",
+    "2021-09-06",
+    "2021-09-24"
+   ],
+   "rainOnly": [
+    "2021-07-25",
+    "2021-08-12",
+    "2021-08-18",
+    "2021-08-19",
+    "2021-09-02"
+   ]
+  },
+  "2022": {
+   "storm": [
+    "2022-07-31",
+    "2022-08-04",
+    "2022-08-12",
+    "2022-08-13",
+    "2022-08-19"
+   ],
+   "gustOnly": [
+    "2022-07-02",
+    "2022-07-10",
+    "2022-07-12",
+    "2022-07-13",
+    "2022-07-14",
+    "2022-07-15",
+    "2022-07-17",
+    "2022-07-18",
+    "2022-07-20",
+    "2022-07-23",
+    "2022-08-07",
+    "2022-08-08",
+    "2022-08-09",
+    "2022-08-11",
+    "2022-08-14",
+    "2022-08-15",
+    "2022-08-17",
+    "2022-08-18",
+    "2022-08-22",
+    "2022-08-23",
+    "2022-08-24",
+    "2022-08-27",
+    "2022-08-31",
+    "2022-09-03",
+    "2022-09-04",
+    "2022-09-10",
+    "2022-09-12",
+    "2022-09-24"
+   ],
+   "rainOnly": [
+    "2022-07-26",
+    "2022-07-27",
+    "2022-07-28",
+    "2022-07-29",
+    "2022-08-20"
+   ]
+  },
+  "2023": {
+   "storm": [
+    "2023-07-27",
+    "2023-09-01"
+   ],
+   "gustOnly": [
+    "2023-07-04",
+    "2023-07-16",
+    "2023-07-18",
+    "2023-07-21",
+    "2023-07-22",
+    "2023-07-23",
+    "2023-07-29",
+    "2023-07-31",
+    "2023-08-01",
+    "2023-08-15",
+    "2023-08-16",
+    "2023-08-18",
+    "2023-08-19",
+    "2023-08-20",
+    "2023-08-21",
+    "2023-08-24",
+    "2023-09-10",
+    "2023-09-11",
+    "2023-09-13",
+    "2023-09-14",
+    "2023-09-30"
+   ],
+   "rainOnly": []
+  }
+ },
+ "perSeason": [
+  {
+   "label": "2021",
+   "episodes": 6,
+   "eventDays": 6,
+   "allParts": 6,
+   "partOnly": {
+    "GUST": 19,
+    "APCP": 5
+   },
+   "events": 6,
+   "onlyFirst": 19,
+   "onlySecond": 5,
+   "notJudged": 0
+  },
+  {
+   "label": "2022",
+   "episodes": 4,
+   "eventDays": 5,
+   "allParts": 5,
+   "partOnly": {
+    "GUST": 28,
+    "APCP": 5
+   },
+   "events": 5,
+   "onlyFirst": 28,
+   "onlySecond": 5,
+   "notJudged": 0
+  },
+  {
+   "label": "2023",
+   "episodes": 2,
+   "eventDays": 2,
+   "allParts": 2,
+   "partOnly": {
+    "GUST": 21,
+    "APCP": 0
+   },
+   "events": 2,
+   "onlyFirst": 21,
+   "onlySecond": 0,
+   "notJudged": 0
+  }
+ ],
+ "totals": {
+  "episodes": 12,
+  "eventDays": 13,
+  "allParts": 13,
+  "partOnly": {
+   "GUST": 68,
+   "APCP": 10
+  },
+  "events": 13,
+  "onlyFirst": 68,
+  "onlySecond": 10,
+  "notJudged": 0
+ },
+ "parts": [
+  {
+   "measure": "GUST",
+   "source": "hrrr",
+   "format": "grib2",
+   "bytesFetched": 7819633507,
+   "bytesReused": 0,
+   "fromProfile": false
+  },
+  {
+   "measure": "APCP",
+   "source": "aorc",
+   "format": "zarr-v2",
+   "bytesFetched": 14582073,
+   "bytesReused": 0,
+   "fromProfile": false
+  }
+ ],
+ "recut_whole": {
+  "rule": "Met all of: daily maximum wind gust \u2265 15 m/s, daily total precipitation \u2265 20 mm/day, for at least 1 day in a row, over the whole of Phoenix, Maricopa County, Arizona, United States.",
+  "perSeason": [
+   {
+    "label": "2021",
+    "episodes": 0,
+    "eventDays": 0,
+    "allParts": 0,
+    "partOnly": {
+     "GUST": 2,
+     "APCP": 2
+    },
+    "events": 0,
+    "onlyFirst": 2,
+    "onlySecond": 2,
+    "notJudged": 0
+   },
+   {
+    "label": "2022",
+    "episodes": 0,
+    "eventDays": 0,
+    "allParts": 0,
+    "partOnly": {
+     "GUST": 1,
+     "APCP": 0
+    },
+    "events": 0,
+    "onlyFirst": 1,
+    "onlySecond": 0,
+    "notJudged": 0
+   },
+   {
+    "label": "2023",
+    "episodes": 0,
+    "eventDays": 0,
+    "allParts": 0,
+    "partOnly": {
+     "GUST": 3,
+     "APCP": 0
+    },
+    "events": 0,
+    "onlyFirst": 3,
+    "onlySecond": 0,
+    "notJudged": 0
+   }
+  ],
+  "totals": {
+   "episodes": 0,
+   "eventDays": 0,
+   "allParts": 0,
+   "partOnly": {
+    "GUST": 6,
+    "APCP": 2
+   },
+   "events": 0,
+   "onlyFirst": 6,
+   "onlySecond": 2,
+   "notJudged": 0
+  }
+ }
+}
