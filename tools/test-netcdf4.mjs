@@ -540,7 +540,7 @@ if (process.env.HYDROINQUIRE_LIVE === '1') {
     return r;
   };
 
-  /* h5py, same bbox (lat idx 3460-3469, lon idx 7740-7749), measured 2026-10-06:
+  /* h5py, same bbox (lat idx 3460-3469, lon idx 7740-7749), measured:
      Tair 2015-01-01 t=12 mean 261.7391 K; Tair over 2015-01-01 and -02 (48 h) mean 267.2441 K. */
   await test('(a) TMP 2015-01-01 12:00Z over the Iowa City box = 261.7391 K, under 30 MB', async () => {
     const r = await run('Tair', { time: { start: '2015-01-01T12:00:00Z', end: '2015-01-01T12:00:00Z' },

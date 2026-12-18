@@ -327,7 +327,7 @@ await (async () => {
   });
 
   await test('a cached answer uses only the three asked days and keeps all ten', async () => {
-    /* Measured 2026-10-12: a cached 1991-2020 run answered 1991 with
+    /* Measured: a cached 1991-2020 run answered 1991 with
        10,958 days and thirty years behind each date. */
     rmSync(DIR, { recursive: true, force: true });
     await runClimatology({ ...CQ, time: { start: '2020-06-01', end: '2020-06-10' } },
@@ -377,7 +377,7 @@ await (async () => {
   });
 
   await test('a URL rung reads with its matching candidate variable', () => {
-    /* Measured 2026-10-12: the 1.5 degree ERA5 rung was refused because
+    /* Measured: the 1.5 degree ERA5 rung was refused because
        the runner asked its store for TMP, which that store calls 2m_temperature. */
     assert(typeof runner.climatologySourceQuery === 'function',
       'the URL reader needs a testable candidate choice');
@@ -398,7 +398,7 @@ await (async () => {
        from every 2nd timestep was saved under the key an unstrided read uses.
        missingDays then reported those days as held, the reader skipped them, and
        the biased values came back as exact -- on disk, unmarked, permanent.
-       Measured on 2026-09-30: the 6h and 12h rungs both hashed to
+       Measured: the 6h and 12h rungs both hashed to
        36c078e3f56f4bbc. This is the same invariant as 'two halves equal one
        unbroken pass': a day read one way must never stand in for the same day
        read another. */

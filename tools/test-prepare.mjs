@@ -137,7 +137,7 @@ await test('monthly bars show the variation, whatever the unit happens to be', a
      2010-2020 rendered as twelve bars of visually identical height. The first
      version of this test used Celsius, where zero-basing happens to look fine,
      which is exactly why it passed while the page was wrong. */
-  /* Since 2026-11-01 the months are an SVG bar chart (monthBars), so the
+  /* The months are an SVG bar chart (monthBars), so the
      figure is taken out with the helpers it draws with, and a bar's height is
      read as a share of the plot rather than from a CSS percentage. */
   const html = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
@@ -222,7 +222,7 @@ await test('the person chooses the reviewer, and extra hard offers no quick plan
 });
 
 await test('a second click while a guided plan runs starts nothing', async () => {
-  /* Three identical drafts reached the lab for one question (2026-10-30):
+  /* Three identical drafts reached the lab for one question:
      Prepare data, then Prepare quickly twice while it looked stuck. Each
      started a whole plan, and the abandoned ones clogged the lab's queue. */
   const html = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
@@ -976,7 +976,7 @@ await test('both routes forget by the same rule', async () => {
 });
 
 await test('a second question cannot show the first one\'s measurement', async () => {
-  /* Reported 2026-10-05: asked about Florida after New Orleans, and got
+  /* Asked about Florida after New Orleans, and got
      "temperature in Florida but precipitation in New Orleans". The cache was
      keyed by VARIABLE, so Florida's APCP lookup found New Orleans's APCP plan.
      Keyed by the measurement's question -- unique per place and window -- the
@@ -997,7 +997,7 @@ await test('a second question cannot show the first one\'s measurement', async (
 });
 
 await test('the whole set gives a way BACK, not just forward', async () => {
-  /* Reported 2026-10-05: "I can only able to change from 1st -> 2nd". The bar
+  /* "I can only able to change from 1st -> 2nd". The bar
      rendered `deferred` -- the measurements this plan does NOT cover -- so on
      the second measurement that list was empty and the bar disappeared. The
      set is fixed for the question; only which one you are looking at changes. */
@@ -1068,7 +1068,7 @@ await test('a question with HTML in it cannot break out of the attribute', async
 await test('a typed plan can be read at a coarser rung', async () => {
   /* The rung machinery lived only in /api/prepare, so a typed question -- and
      therefore every measurement reached through a deferred button -- could not
-     be read at a coarser cadence at all. Reported 2026-10-04: a three-variable
+     be read at a coarser cadence at all. A three-variable
      question, the second measurement too expensive, and choosing "every 6th
      hour" re-planned the FIRST measurement. */
   needModel();

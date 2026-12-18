@@ -281,7 +281,7 @@ test('a digest records that its number was approximated', () => {
 });
 
 await test('a whole-area answer is not a grid, and does not crash building one', async () => {
-  /* Reported 2026-10-04: "give me the 96th percentile of temperature and
+  /* "give me the 96th percentile of temperature and
      precipitation of New Orleans from 2018 to 2022" ran for 11 seconds, read
      the data, and then returned {"error":"Invalid array length"} -- the answer
      paid for and thrown away.

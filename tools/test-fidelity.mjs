@@ -16,7 +16,7 @@ async function test(name, fn) {
 
 console.log('fidelity trade tests\n');
 
-/* AORC 1 km, measured from the live store on 2026-10-03:
+/* AORC 1 km, measured from the live store:
    https://noaa-nws-aorc-v1-1-1km.s3.amazonaws.com/2022.zarr/APCP_surface/.zarray
    chunks [144, 128, 256], <i2, zstd. The real array is one year, 8,760 hourly
    steps; `shape` here carries both years of the reported question so the live
@@ -60,7 +60,7 @@ await test('a stride shorter than the chunk is not offered', () => {
 });
 
 await test('the measured savings are reproduced exactly', () => {
-  /* discover() + costOf() against the live store on 2026-10-03 gave 122
+  /* discover() + costOf() against the live store gave 122
      chunks at stride 1, 106 at 168 and 54 at 336. This fixture is one array
      of the same two years, which differs by a single chunk on a strided count
      (the phase restarts per store live, and runs straight through here), so

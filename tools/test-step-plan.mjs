@@ -26,7 +26,7 @@ assert.equal((await draftSteps(stormQuestion, { inferImpl: async () => JSON.stri
   steps: stormSteps.map((step) => step.kind === 'event' ? { ...step, source: 'hrrr' } : step), choices: [] }) })).ok, false);
 /* "Thunderstorm" names no NOAA report type: the reports step keeps the
    measurement defaults (wind and rain), not Thunderstorm Wind alone, which
-   scored Phoenix 10 of 13 against the paper's 12 (2026-12-03). */
+   scored Phoenix 10 of 13 against the paper's 12. */
 {
   const narrowed = stormSteps.map((step) => step.kind === 'reports' ? { ...step, types: ['Thunderstorm Wind'] } : step);
   const plain = await draftSteps(stormQuestion, { inferImpl: async () => JSON.stringify({ steps: narrowed, choices: [] }) });
@@ -164,8 +164,8 @@ assert.equal(cmip.ok,true);
 console.log('archive rule OK');
 
 /* A service failure is not a bad draft: retrying it with "fix these errors"
-   only waits out the lab's 600 s cap again, up to five times (a live job,
-   2026-11-02, was killed at 600 s on its first round). Stop and say so. */
+   only waits out the lab's 600 s cap again, up to five times (a live job was killed at 600 s on
+   its first round). Stop and say so. */
 {
   let calls = 0;
   const down = await draftSteps('Stations near the Alps', {
@@ -185,8 +185,7 @@ console.log('archive rule OK');
 }
 console.log('service failures OK');
 
-/* By default a draft sends the strong model ONE request (the person's call,
-   2026-11-02): a rejected draft is reported, not retried. */
+/* By default a draft sends the strong model ONE request: a rejected draft is reported, not retried. */
 {
   let sent = 0;
   const once = await draftSteps('Temperature over the Alps', {
@@ -217,7 +216,7 @@ console.log('planner rounds cap OK');
 
 /* Worked examples steer the model toward their shape and cost it thinking
    time, so a draft carries only the one example its question matches, and an
-   unrelated question carries none (2026-11-02). */
+   unrelated question carries none. */
 {
   const promptFor = async (question) => { let sent = '';
     await draftSteps(question, { inferImpl: async (p) => { sent = p; return 'not json'; } });

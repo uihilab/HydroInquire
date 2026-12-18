@@ -273,7 +273,7 @@ test('a clicked longitude and latitude reads the containing cell', () => {
 
 test('a small whole-number count keeps every step on the ramp', () => {
   const { rampBounds } = load(['rampBounds']);
-  /* Phoenix storm days per cell, 2026-12-09: 2,948 zeros, 490 ones, 65 twos.
+  /* Phoenix storm days per cell: 2,948 zeros, 490 ones, 65 twos.
      Capped at the 98th percentile, the twos took the ones' colour. */
   const values = [...Array(2948).fill(0), ...Array(490).fill(1), ...Array(65).fill(2), null];
   const b = rampBounds(values);

@@ -144,7 +144,7 @@ assert.deepEqual(stationElevation.ids, ['a', 'c']);
 assert.equal(relate(stationElevation, stationMap).n, 2);
 assert.equal(relate({ ...x, values: [0, 500, NaN, 1500] }, y).n, 3);
 // A fit over grid cells needs at least 10 cells, as the station route needs 10 stations:
-// a line through two cells reports r = -1 and says nothing (Ahaggar, 2026-11-04).
+// a line through two cells reports r = -1 and says nothing (Ahaggar).
 const fitStep = { id: 's4', kind: 'relate', x: 's3', y: 's2' };
 assert.throws(() => computeStep(fitStep, { s3: x, s2: y }),
   /only 4 grid cells.*at least 10/);
@@ -337,7 +337,7 @@ assert.match(modelCard, /Not used: E3SM-1-1-ECA, zero months/);
 assert.match(modelCard, /data-choice="quick"/);
 assert.equal((modelCard.match(/id="run"/g) ?? []).length, 1, 'a code-read card has the one standard Run button');
 assert(!cardSource.includes('id="run"'), 'the Run button comes from renderGate, not a second copy');
-/* One progress display during a step run, and no "undefineds" (2026-11-03). */
+/* One progress display during a step run, and no "undefineds". */
 const progressSource = html.match(/function showProgress\([\s\S]*?\n\}/)?.[0] ?? '';
 assert(progressSource.length > 0, 'showProgress selection must be non-empty');
 assert(progressSource.includes('if (stepsState.running) return;'), 'a step read shows progress only on its card');
@@ -470,7 +470,7 @@ assert.match(runAnomaliesHtml,/<svg/);
 assert.match(html,/A quick look: 12 models/);
 assert.match(html,/Models give surface air temperature/);
 
-/* A pick of only a step archive (GHCN) must not throw in the tile note (2026-11-03). */
+/* A pick of only a step archive (GHCN) must not throw in the tile note. */
 {
   const pickedSource = html.match(/function refreshPicked\(\) \{[\s\S]*?\n\}/)?.[0] ?? '';
   assert(pickedSource.length > 0, 'refreshPicked selection must be non-empty');
@@ -488,7 +488,7 @@ assert.match(html,/Models give surface air temperature/);
 console.log('tile note and run button OK');
 
 
-/* UI audit fixes, 2026-11-03. */
+/* UI audit fixes. */
 {
   const linesSrc = html.match(/function stepsLines\([\s\S]*?\n\}/)?.[0] ?? '';
   const resSrc = html.match(/function stepsResultHtml\(step, result(?:, [^)]*)?\) \{[\s\S]*?\n\}/)?.[0] ?? '';

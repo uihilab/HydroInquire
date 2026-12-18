@@ -65,7 +65,7 @@ console.log('\n[the cells a window really holds]');
    -112.4..-111.6, 33.2..34.0, value 290 + 0.01 * cell (row-major from the
    north-west). HydroSlice returns every pixel the box touches but reports the
    requested box as the window's extent, so cell centres must come from the
-   file's own grid. Measured live 2026-12-11: Phoenix's outline holds 6 cells,
+   file's own grid. Measured: Phoenix's outline holds 6 cells,
    and the adapter averaged all 15 it was handed. */
 const { readFileSync } = await import('node:fs');
 const { scan, extractGrid } = await import('hydroslice');

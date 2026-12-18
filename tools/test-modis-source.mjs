@@ -58,7 +58,7 @@ await assert.rejects(readModisItems([], { bbox: conus, extractImpl: async () => 
 
 console.log('\nA read that fails says why');
 {
-  /* Measured against the live catalogue 2026-10-02: a MOD11A2 COG threw a bare
+  /* Measured against the live catalogue: a MOD11A2 COG threw a bare
      TypeError with no message, and this recorded reason:"". A failure nobody
      can read is barely better than a silent one -- it sends the next person to
      the debugger to learn what the code already knew. */

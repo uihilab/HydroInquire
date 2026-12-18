@@ -292,7 +292,7 @@ console.log('\n[filters that are easy to break in a refactor]');
 
 await test('the month filter still excludes the other nine months', async () => {
   const r = await reduceRange(bytes, { ...base, months: [6, 7, 8], reduce: { op: 'sum', over: ['time', 'lat', 'lon'] } });
-  /* Reported 2026-10-17: whole-area sum now divides by selected cells during
+  /* Whole-area sum now divides by selected cells during
      the fold; this is the measured summer area-average depth. */
   close(r.values[0], 676.2233276367188, 'summer area sum');
 });
@@ -337,7 +337,7 @@ await test('the reported cost is unchanged', async () => {
      output of one blosc build: the demo store is generated rather than
      committed -- .gitignore excludes data/*.zarr.zip and "npm run data"
      rebuilds it -- so a machine with a different numcodecs produces a
-     different, equally correct number. Measured 2026-10-01: a rebuild here
+     different, equally correct number. Measured: a rebuild here
      gave 19004604, 1.6% apart, and failed a test that was pinning the
      compressor rather than the accounting.
 

@@ -116,7 +116,7 @@ test('period_calendar_checks_valid_endpoint', () => {
   ]);
 });
 
-/* ── boundaries a mutant would slip through (review 2026-11-25) ───────── */
+/* ── boundaries a mutant would slip through  ───────── */
 
 const ok = (input) => { const r = check(input); if (r.ok !== true) throw new Error(JSON.stringify(r)); return r; };
 

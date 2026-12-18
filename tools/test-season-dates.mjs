@@ -240,9 +240,9 @@ assert.equal(narrowWindow({ label: '2019', start: '2019-09-01', end: '2019-12-31
   'a period holding none of the months reads nothing');
 passed++;
 
-/* A range of days is a window, not its last day. London q8 (2026-11-08):
+/* A range of days is a window, not its last day. London q8:
    "during the July 2022 heatwave, 16–20 July" read 20 July alone. The ISO
-   case is the one open since 2026-10-03 (a year collapsed to its first day). */
+   case is the one open (a year collapsed to its first day). */
 for (const [question, window] of [
   ['Daily maximum heat index in London during the July 2022 heatwave, 16–20 July',
     { start: '2022-07-16', end: '2022-07-20' }],
@@ -330,7 +330,7 @@ for (const [question, window, years] of [
   passed++;
 }
 
-/* Split-year seasons at both ends of a range: London q10 (2026-11-08),
+/* Split-year seasons at both ends of a range: London q10,
    "2010–11 to 2019–20" read as 2010 to 2019 and lost the last winter. */
 {
   const question = 'Lowest wind chill in London each winter, 2010–11 to 2019–20';

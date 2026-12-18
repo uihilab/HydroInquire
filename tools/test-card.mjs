@@ -349,7 +349,7 @@ test('a CDS answer names the source and snapped cell', () => {
 
 test('a CDS cell south and west of zero reads without a minus sign', () => {
   /* The hemisphere letter carries the sign, so the number must not repeat it:
-     "cell -33.75 S" was printed for a southern cell (found 2026-10-19). */
+     "cell -33.75 S" was printed for a southern cell. */
   const h = renderAnswer({ ok: true, shape: [1], values: [289], lats: [-33.75], lons: [-70.5],
     units: 'K', summary: { min: 289, mean: 289, max: 289, count: 1 },
     stats: { chunksTouched: 0, requests: 1, bytesDecoded: 0, bytesCompressed: 0,
@@ -469,7 +469,7 @@ const plain = (h) => h.replace(/<[^>]+>/g, ' ').replace(/&times;/g, 'x')
   .replace(/\s+/g, ' ').trim();
 
 test('a grid rung is described as a grid, not as a cadence', () => {
-  /* Reported 2026-10-04: choosing the 0.70 degree grid announced itself as
+  /* Choosing the 0.70 degree grid announced itself as
      reading it "instead of every hour". The banner hard-coded what a rung
      replaces, what it is cheaper than, and that a measured bias note exists --
      all true of a cadence rung, none of them true of a grid one. */
@@ -670,7 +670,7 @@ const withoutFigureRestyle = (h) => h
   .replace(/           <label class="smooth">Ramp <select id="mapRampChoice"[\s\S]*?<\/select><\/label>\n/, '')
   .replace('           <label class="smooth"><input type="checkbox" id="mapRampReverse"> Reverse</label>\n', '');
 
-/* The interaction layer (2026-11-01): native <title> tooltips became a readout,
+/* The interaction layer: native <title> tooltips became a readout,
    so marks carry data-* readout attributes, the chart carries its zoom domain
    and a tabindex, and a hidden layer sits over the plot. Declared here, and
    removed from both sides, so every other byte is still compared. Whitespace
@@ -963,7 +963,7 @@ const climate = (over = {}) => ({
 const switchOfCurve = (h) => { const m = [...h.matchAll(/data-view="(\w+)"/g)]; return m.length ? m.map((x) => x[1]) : null; };
 
 test('a monthly threshold is drawn across the year, and counts days not years', () => {
-  /* Paris 1991-2020 grouped by month (2026-10-30): twelve values whose keys
+  /* Paris 1991-2020 grouped by month: twelve values whose keys
      are 1..12 were read as month 0, days 1..12, and the whole year landed in
      the first fortnight of January. Per month the count is days (30 years of
      31 days is 930), and the page called them years. */
@@ -991,7 +991,7 @@ const monthTicks = (h) => [...h.matchAll(/<text class="xl" x="([^"]+)"[^>]*>(\w+
   .map((m) => [m[2], +m[1]]);
 
 test('a monthly curve labels every month under its own point', () => {
-  /* Paris 1991-2020 by month (2026-11-01): the dots were placed mid-month, but
+  /* Paris 1991-2020 by month: the dots were placed mid-month, but
      the labels were still placed as month-days (101, 301, ...), which a monthly
      curve reads as month 101 -- NaN -- and all six labels piled up at x = 0. */
   const keys = Array.from({ length: 12 }, (_, i) => i + 1);
@@ -1444,7 +1444,7 @@ test('a map zoom keeps the shape of the whole map, so the page does not jump', (
 test('a grid stored south to north is drawn north up, and read back the same way', () => {
   /* AORC's latitudes ascend, so row 0 is the south; the canvas paints row 0 at
      the top. Drawn as stored, Phoenix and the Texas coast were upside down
-     under their own north-up outline (2026-11-01). */
+     under their own north-up outline. */
   const d = { shape: [3, 2], values: [1, 2, 3, 4, 5, 6], lats: [30, 31, 32], lons: [-100, -99], units: 'K' };
   const up = northUp(d);
   assert(JSON.stringify(up.lats) === '[32,31,30]' && JSON.stringify(up.values) === '[5,6,3,4,1,2]',

@@ -276,7 +276,7 @@ console.log('\n[store]');
   await test('whole-area sum averages cells before adding time', async () => {
     const [m, s, c] = await Promise.all(['mean', 'sum', 'count'].map(
       (op) => run({ reduce: { op, over: ['time', 'lat', 'lon'] } })));
-    /* Reported 2026-10-17: sum now holds area-average depth per timestep.
+    /* Sum now holds area-average depth per timestep.
        Count still holds all cell-timesteps, so restore the 169-cell factor. */
     assert(near(m.values[0], s.values[0] * 169 / c.values[0]),
       'mean != area sum * cells/count');

@@ -179,7 +179,7 @@ await test('a series that switches archives is carded period by period from each
   /* Extra hard switched the Phoenix summers from AORC (to 2023) to HRRR (2024),
      but the card priced every summer as one re-resolved ERA5 summer, 2,208
      hourly chunks: 46 x 2,208 = 101,568 chunks, about 2 hours, refused over the
-     ceiling, for a read that took 13 minutes in October (2026-11-04). */
+     ceiling, for a read that took 13 minutes in October. */
   needNet();
   const phoenix = { source: 'era5', variable: 'TMP', level: '2 m above ground',
     bbox: [-112.32, 33.29, -111.93, 33.92], months: [6, 7, 8],

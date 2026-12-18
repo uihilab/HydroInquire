@@ -232,7 +232,7 @@ test('recipes select stored inputs and combine all chunk costs', () => {
 });
 
 /* The estimate counts every input's chunks (two for wind speed, three for wind
-   chill), so the read must too. It counted one per time step: the 2026-12-02
+   chill), so the read must too. It counted one per time step: the
    cost benchmark had 17 derived queries measuring half or a third of the
    estimated chunks while their bytes agreed. */
 test('a combined chunk counts every input chunk it was made from', () => {

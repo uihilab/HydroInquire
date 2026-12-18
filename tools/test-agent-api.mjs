@@ -129,7 +129,7 @@ await test('verify_route_matches_function', async () => withHttp(async base => {
   deepStrictEqual(await res.json(), await verifyDraft(body));
 }));
 
-/* ── review fixes (2026-11-25) ─────────────────────────────────────────── */
+/* ── review fixes ─────────────────────────────────────────── */
 
 const bbox = { source: 'era5', variable: 'TMP', bbox: [-0.5, 51, 0.5, 52],
   op: 'mean', over: 'whole-area' };

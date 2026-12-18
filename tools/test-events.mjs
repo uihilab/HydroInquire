@@ -416,7 +416,7 @@ await test('over-cap event cell days are not saved', () => {
 
 /* NOAA's HRRR archive lacks a few hourly files on many 2015-2018 days
    (2016-08-15 has 20 of 24). Dropping the whole day left 132 of 153 days in
-   2016 unjudged (Denver and Phoenix, 2026-12-03). */
+   2016 unjudged (Denver and Phoenix). */
 await test('a day with a few hours missing is still judged', () => {
   assert(events.dayCoverage({ perDay: 24, missing: 4, daily: 'max' }) === 'full', '20 of 24 hours is a full day');
   assert(events.dayCoverage({ perDay: 24, missing: 5, daily: 'max' }) === 'partial', '19 of 24 hours is partial');

@@ -208,7 +208,7 @@ const json = (res, code, body) => {
  * A reply that starts before the answer is ready.
  *
  * A long read used to send nothing at all until it finished, so the headers
- * never arrived and the request died in the client: measured 2026-10-04 on a
+ * never arrived and the request died in the client: measured on a
  * five-year wind question at the 0.70 degree rung, `UND_ERR_HEADERS_TIMEOUT`
  * after undici's 300-second default, with no result and nothing the page could
  * explain. The person saw a run that never came back.
@@ -367,7 +367,7 @@ const ADDITIVE_COST = ['chunksTouched', 'requests', 'bytesCompressed', 'bytesDec
  * archive reads each period, and each is priced from that archive. Without
  * them every period was re-resolved from query.source: the Phoenix summers at
  * extra hard read AORC to 2023 and HRRR for 2024, but were carded as 46 ERA5
- * summers of 2,208 hourly chunks, about 2 hours, and refused (2026-11-04).
+ * summers of 2,208 hourly chunks, about 2 hours, and refused.
  */
 async function seriesEstimate(query, segments = null) {
   const shapes = new Map();
@@ -710,7 +710,7 @@ async function runWindow(query, time, { mode, pinnedSource, confirmed, families 
      full-resolution store and the rung is silently discarded. The cost card
      said 1,462 chunks and 4 GB for the 0.70 degree grid; the run then read
      43,824 chunks of the hourly store, 242 GB, about forty-five minutes.
-     Measured 2026-10-04, and it is why a rung looked like a run that never
+     Measured, and it is why a rung looked like a run that never
      came back.
 
      Built here rather than taught to planSegments because there is nothing to
@@ -840,7 +840,7 @@ function mergeCollected(parts) {
  * The cost card re-costs the query on screen, and after one rung click that
  * query IS the rung: its source is the rung's store URL and its window carries
  * the rung's stride. Choosing a second rung from it was refused, because the
- * store URL is not a family with rungs. Reported 2026-10-13 on "yearly mean
+ * store URL is not a family with rungs. Seen on "yearly mean
  * temperature in Paris, 1990-2020": 6h was taken, and then 12h said '"12h"
  * cannot answer this question'. Forced through, the swap kept the old stride,
  * so 12h then 6h would have read every 12th hour labelled as every 6th. Every
@@ -859,7 +859,7 @@ function queryBeforeRung(query) {
  * Lifted out of /api/prepare so /api/plan shares the one copy. It had lived
  * inside the guided route alone, which meant a typed question -- and therefore
  * every measurement reached through a deferred "Now <measurement>" button --
- * could not be read at a coarser rung at all. Reported 2026-10-04: a
+ * could not be read at a coarser rung at all. A
  * three-variable question, the second measurement too expensive, and choosing
  * "every 6th hour" re-planned the FIRST measurement, because the only rung
  * buttons on screen belonged to the guided route's own stale output.
@@ -978,7 +978,7 @@ async function stepsFor(question, { pinned = [], conversation, uploads = [] } = 
       return { reply: { ok: false, state: 'refused', question,
         reason: drafted.error, suggestion: 'Ask for one read of your file and one read of the archive.' } };
     /* Planned as one query, but never silently: the card says the step
-       draft was tried and why it was set aside (a live run, 2026-11-02, fell
+       draft was tried and why it was set aside (a live run, fell
        through with no trace). */
     return { note: `This question looked like it needs several steps, but the step draft was ` +
       `rejected (${drafted.error ?? 'no reason given'}), so it is planned as one query instead. ` +
@@ -994,8 +994,8 @@ async function stepsFor(question, { pinned = [], conversation, uploads = [] } = 
 /** Test seam for the steps-or-query decision. */
 export const stepsForTest = (question, opts) => stepsFor(question, opts);
 
-/* Seconds to read this many bytes from a public archive. Measured on the M3,
-   2026-11-02: all CMIP6 models, 13.16 GB in 654 s (20 MB/s); 106 GHCN station
+/* Seconds to read this many bytes from a public archive. Measured on an M3:
+   all CMIP6 models, 13.16 GB in 654 s (20 MB/s); 106 GHCN station
    CSVs, 375 MB in 16.5 s (23 MB/s). The slower figure, so the card does not
    promise more than it delivers. */
 const READ_BYTES_PER_SECOND = 20_000_000;
@@ -1367,7 +1367,7 @@ async function handleRequest(req, res) {
         discoverableFamilies: [MODIS_FAMILY_INFO],
         /* Archives read by steps rather than by the single-query planner.
            They are tiles like any other: picking one binds a step list's
-           first read to it (the person's rule, 2026-11-02). */
+           first read to it (the person's rule). */
         stepFamilies: [GHCN_INFO, CMIP6_INFO, HADCRUT5_INFO],
         families: SOURCE_FAMILIES.map((f) => ({
           id: f.id,
@@ -1666,7 +1666,7 @@ async function handleRequest(req, res) {
          needs a model. Doing it here rather than by re-planning the question is
          what makes a rung click cost seconds instead of a model round trip --
          and what makes a rung that cannot answer say so AT ONCE, rather than
-         after the wait. Reported 2026-10-04: "click on the rung, wait for it to
+         after the wait. "click on the rung, wait for it to
          plan again and receive can't run". */
       const p = { ok: true, hints: null, query: v.query, notes: v.notes,
         askedWindow: v.askedWindow, pinnedSource: v.query.source,
@@ -1679,7 +1679,7 @@ async function handleRequest(req, res) {
       /* The views the model chose at plan time ride on the posted query;
          validateQuery does not carry them, as with /api/climatology. Dropped,
          the Paris 1990-2020 question re-costed at the 1.5 degree rung drew the
-         default dot plot instead of its line with a fit (2026-10-13). */
+         default dot plot instead of its line with a fit. */
       const costed = { ...rung.query,
         ...(query.views ? { views: query.views } : {}), reuse };
       const out = await planResult({ ...p, query: costed }, mode, 0);
@@ -1761,7 +1761,7 @@ async function handleRequest(req, res) {
       const body = await readBody(req);
       const conversation = conversationFor(body);
       /* Refused before the model: an empty question would otherwise spend
-         up to five strong-model rounds drafting nothing (found 2026-11-02). */
+         up to five strong-model rounds drafting nothing. */
       if (!String(body.question ?? '').trim())
         return json(res, 400, { ok: false, error: 'Type a question first.', conversation });
       const result = await stepRouteDeps.draftSteps(String(body.question ?? ''));
@@ -1835,7 +1835,7 @@ async function handleRequest(req, res) {
           if (found?.geometry && found.address?.country_code === 'us') {
             /* Points inside the outline only. The bbox corners named Yavapai County
                for Phoenix, which the city never touches, and its reports more than
-               doubled NOAA's count (live run, 2026-12-03). A 4 × 4 grid of interior
+               doubled NOAA's count (live run). A 4 × 4 grid of interior
                points, at most nine lookups at the geocoder's one per second. */
             const [w, s, e, n] = found.bbox;
             const grid = [1, 3, 5, 7].flatMap((i) => [1, 3, 5, 7].map((j) =>
@@ -1985,7 +1985,7 @@ async function handleRequest(req, res) {
           const path = join(stormCache(), file.name);
           if (!existsSync(path)) {
             /* One retry: NCEI dropped one of three downloads in the live Phoenix
-               run (2026-12-03), and the same file came at once when asked again. */
+               run, and the same file came at once when asked again. */
             let bytes = null, failure = null;
             for (let attempt = 0; attempt < 2 && !bytes; attempt++) {
               try {
@@ -2092,7 +2092,7 @@ async function handleRequest(req, res) {
           const source = step.source ?? HADCRUT5.url;
           /* Sized by reading it, not by HEAD. A published series is a few KB,
              and the Met Office answered HEAD for HadCRUT5 with no
-             Content-Length one time and "20" another (2026-11-02), which put
+             Content-Length one time and "20" another, which put
              "0 KB" on the card. The read is the truth and costs less than the
              round trip to doubt it. */
           const response = await safeFetch(source, { fetchImpl: stepRouteDeps.publishedFetch });
@@ -2149,7 +2149,7 @@ async function handleRequest(req, res) {
           families: [pinned], extraFamilies: [uploadEntry.family] };
         /* The area is the place step's, not the planner's own reading of the
            sub-question: name it and say where it came from, and drop the
-           planner's now-false "proposed by the model" note (2026-11-03). */
+           planner's now-false "proposed by the model" note. */
         const placeStep = body.steps?.find((s) => s.id === step.area);
         p.query = { ...p.query, bbox,
           ...(step.area === 'globe' ? { region: 'the whole globe' } : {
@@ -2208,7 +2208,7 @@ async function handleRequest(req, res) {
       const response = { ...result, ok: true, state: 'costed', output,
         /* From the query as planned: after a rung, p.query.source is that
            rung's store URL, which has no rungs of its own, so the card lost
-           every button including the way back (2026-11-03). */
+           every button including the way back. */
         variants: step.kind === 'elevation' ? [] : variantsFor(planned.source, planned),
         variant: taken };
       logConversation(conversation, { type: 'steps-prepare', step: step.id, ok: true,
@@ -2635,7 +2635,7 @@ async function handleRequest(req, res) {
       const v = await validateQuery(query);
       if (!v.ok) return climateReply({ ok: false, reason: v.errors.join('; ') });
 
-      /* Measured 2026-10-12: validation replaced a selected 1.5 degree
+      /* Measured: validation replaced a selected 1.5 degree
          candidate with the free-form TMP candidate, so its store refused the
          read. The posted rung was already selected by /api/cost. */
       const q0 = query.variant
@@ -3083,7 +3083,7 @@ async function handleRequest(req, res) {
          five-year wind question at the 0.70 degree rung died in the client with
          UND_ERR_HEADERS_TIMEOUT after undici's 300-second default -- no result,
          no error the page could explain, and from where the person sat, a run
-         that never came back. Measured 2026-10-04.
+         that never came back.
          Opt-in so every existing caller, and every test, still gets one JSON
          object exactly as before. */
       const streaming = body.stream === true;

@@ -323,7 +323,7 @@ await test('a reply with no reason is still a real review, not a discarded one',
 
 console.log('\n[the reviewer says how the year should be grouped, when it can]');
 
-/* Paris 1991-2020 (2026-10-30): "plot how the threshold changes throughout the
+/* Paris 1991-2020: "plot how the threshold changes throughout the
    year" was planned per month, twelve values, where the question wants one per
    calendar date. The reviewer checked statistic, scope and quantity, so it had
    no way to object. The reviewer model states the grouping it reads; code
@@ -865,7 +865,7 @@ await test('a substitute on an unstitchable grid is dropped, not thrown over', a
 });
 
 await test('a read that folds no values falls back instead of answering NaN', async () => {
-  /* Measured 2026-09-13: ERA5 claims coverage to "now" but its data stops
+  /* Measured: ERA5 claims coverage to "now" but its data stops
      weeks back, so a recent window read fill values, folded nothing and
      finished as NaN -- with no missing file and no error, so the fallback
      never engaged. An empty accumulator must be a read failure. */
@@ -1673,7 +1673,7 @@ await test('scientist itself still spends no model rounds', () => {
 });
 
 await test('a form mode refuses a typed question instead of blaming the reviewer', async () => {
-  /* Reported 2026-10-04. The deferred "Now precipitation" button submits the
+  /* The deferred "Now precipitation" button submits the
      typed-question form, and the Scientist radio is remembered in
      localStorage, so a perfectly good question was planned at an effort whose
      `rounds: 0` means "this mode does not ask a model". The drafting loop ran

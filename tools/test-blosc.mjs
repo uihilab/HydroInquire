@@ -2,7 +2,7 @@
 // tools/test-blosc.mjs - the byte layout inside a blosc chunk.
 //
 // Pure arithmetic over a format, so it is checkable without a network: every
-// figure below was measured from a real ERA5 chunk on 2026-10-01 and is
+// figure below was measured from a real ERA5 chunk and is
 // reproduced here as a fixture. The one test that needs the store is the one
 // that cannot be faked -- that a block read and a whole read agree.
 
@@ -23,7 +23,7 @@ import '../lib/env.mjs';
 import { parseBloscHeader, readOffsets, blocksForRows, byteRange, oneBlockFrame,
   worthBlockReading } from 'hydroslice';
 
-/* The real ERA5 header, byte for byte, measured 2026-10-01:
+/* The real ERA5 header, byte for byte, measured:
    blosc v2, flags 0x21 (lz4 + shuffle, not memcpy), typesize 4,
    nbytes 4152960, blocksize 524288, cbytes 2328782. */
 function era5Header() {

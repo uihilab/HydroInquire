@@ -962,7 +962,7 @@ await test('a saved monthly grid answers difference, trend and named month maps 
       time: { start: '2000-01-01', end: '2019-12-31' },
       reduce: { op: 'mean', over: ['time'] } };
     /* Every January of both decades: the store can only compare the 2000s
-       with the 2010s when it holds every year of both (2026-11-01). */
+       with the 2010s when it holds every year of both. */
     const store = makeMonthly([1, 2], 1);
     for (let y = 2000; y <= 2019; y++)
       (y < 2010 ? [10, 20] : [16, 17]).forEach((v, c) => foldMonthly(store, y * 100 + 1, c, v));
@@ -1137,7 +1137,7 @@ await test('a conforming draft is accepted in one round', async () => {
 });
 
 await test('a draft missing only viz takes it from the question\'s words', async () => {
-  /* Live, 2026-12-09: "show that trend on a map" after a Phoenix temperature
+  /* Live: "show that trend on a map" after a Phoenix temperature
      series. The model left viz out on both rounds and the person was told
      '"viz" is required and was missing'. The question already says map. */
   const missing = { op: 'trend', over: 'space', needs: 'digest', why: 'trend per cell' };
@@ -1926,7 +1926,7 @@ await test('20 saved Julys answer each year with count-weighted area values and 
       assert(Math.abs(r.series[i].value - (912 + 3 * i) / 3) < 1e-4 &&
         r.series[i].cells === 2, JSON.stringify(r.series[i]));
     assert(/saved monthly/i.test(r.narration) && /nothing.*read/i.test(r.narration), r.narration);
-    /* The live model repeats the place on screen as scope.place (2026-11-01),
+    /* The live model repeats the place on screen as scope.place,
        which routed every such follow-up to a new read. The same place is the
        same place; another one still needs a read. */
     const named = { ...query, region: 'Phoenix, Maricopa County, Arizona, United States' };

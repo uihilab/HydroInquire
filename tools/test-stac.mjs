@@ -102,7 +102,7 @@ for (const href of [
 console.log('\nSTAC pagination follows a POST next link whose URL never changes');
 {
   /* Planetary Computer's next link is POST .../search?collections=... with only
-     body.token changing (verified live 2026-10-07). Keyed on the URL alone,
+     body.token changing (verified). Keyed on the URL alone,
      page 3 looked like page 2 and a 2003-2020 search died in five seconds. */
   const query = { family: 'MODIS', bbox, start: '2010-01-01', end: '2010-12-31' };
   const sameUrl = `${apiRoot}/search?collections=modis-11A2-061`;

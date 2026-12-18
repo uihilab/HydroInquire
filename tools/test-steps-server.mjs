@@ -48,7 +48,7 @@ try {
   const houstonPlace = await post('/api/steps/place', { name: 'Houston' });
   assert.deepEqual(houstonPlace.counties, ['Harris County', 'Fort Bend County']);
   /* Only points inside the outline name counties. Phoenix's bbox corner lies in
-     Yavapai County, which the city never touches (live run, 2026-12-03). */
+     Yavapai County, which the city never touches (live run). */
   stepRouteDeps.geocode = async () => ({ bbox: [0, 0, 1, 1], displayName: 'Triangle City',
     geometry: { type: 'Polygon', coordinates: [[[0, 0], [1, 0], [0, 1], [0, 0]]] },
     address: { county: 'Inside County', state: 'Texas', country_code: 'us' } });
@@ -458,7 +458,7 @@ try {
   stepRouteDeps.stormFetch = async (url, opts = {}) => {
     stormCalls++;
     if (url.endsWith('/csvfiles/')) return { ok: true, text: async () => names.join(' ') };
-    /* NCEI dropped one of three downloads in the live Phoenix run (2026-12-03). */
+    /* NCEI dropped one of three downloads in the live Phoenix run. */
     if (opts.method !== 'HEAD' && dropOnce) { dropOnce = false; throw new TypeError('fetch failed'); }
     if (opts.method === 'HEAD') return { ok: true, headers: new Headers({ 'content-length': String(fixture.length) }) };
     return { ok: true, arrayBuffer: async () => fixture };

@@ -393,7 +393,7 @@ await test('an unpinned query is labelled with the archive it reads, not the dra
 
 await test('a wind gust is read at the surface, where HRRR and GFS file it', async () => {
   /* Extra Hard drafted GUST at "10 m above ground" for "highest wind gust in
-     Phoenix each monsoon season 2021-2023" (2026-11-24). Both archives index
+     Phoenix each monsoon season 2021-2023". Both archives index
      GUST only as "GUST:surface", so no message matched and the answer was
      "no message falls in the window 2021-07-01..2023-09-30". */
   const gustQ = 'highest wind gust over Iowa in June 2022';
@@ -441,7 +441,7 @@ await test('temperature means air temperature unless the question asks for the g
   /* The model drafted level "surface" for "average summer temperature in
      Phoenix": AORC has only 2 m air temperature, but HRRR's surface TMP is the
      ground's skin temperature, and the 2024 summer came back 311.2 K against
-     308.4 K at 2 m (2026-11-04). */
+     308.4 K at 2 m. */
   const air = await verify({ ...IOWA, level: 'surface' }, preParse(IOWA_Q), { question: IOWA_Q });
   assert(!air.errors, (air.errors || []).join('; '));
   assert(air.query.level === '2 m above ground', air.query.level);
@@ -627,7 +627,7 @@ await test('it reads the op from the right cadence word', async () => {
 });
 
 await test('the op beside the cadence word wins, the one after it first', async () => {
-  /* Planner benchmark C2, 2026-11-03: "average daily total precipitation"
+  /* Planner benchmark C2: "average daily total precipitation"
      read as a daily MEAN because "average" was checked before "total". The
      daily op is the word that modifies the day ("daily total", "daily
      minimum"); a word before it is the fallback ("maximum daily ..."). */
@@ -1020,7 +1020,7 @@ await test('an ordinary question carries nothing extra', async () => {
 });
 
 await test('a single wind component is refused for a wind-speed question', async () => {
-  /* Reported 2026-10-04: "the 96th percentile of wind speed over New Orleans
+  /* "the 96th percentile of wind speed over New Orleans
      from 2018 to 2022" planned to UGRD and said nothing. UGRD is signed --
      negative is westward -- so its p96 is not the p96 of its own magnitude,
      let alone the wind's. The verifier now rejects that substitution before
@@ -1118,7 +1118,7 @@ await test('a pinned source may compute the named measurement', async () => {
 
 console.log('\n[a year stage is a per-year breakdown]');
 
-/* Measured 2026-10-08: "How did the yearly mean temperature in Paris change from
+/* Measured: "How did the yearly mean temperature in Paris change from
    1990 to 2020?" -- the model writes year STAGES, which are not legal, both
    rounds. What was asked for is one value per year. */
 const YEARLY_Q = 'How did the yearly mean temperature in Paris change from 1990 to 2020?';
@@ -1166,7 +1166,7 @@ await test('a draft op other than trend is used when the stages name none usable
   const r = await verifyYearly([{ kind: 'group', by: 'year', op: 'trend' }], 'max');
   assert(!r.errors && r.query.reduce.op === 'max', `op ${r.query?.reduce?.op} ${r.errors}`);
 });
-/* The other draft the model writes for the same question, live 2026-10-08:
+/* The other draft the model writes for the same question:
    plain `trend`, no stages. The yearly cadence still breaks it into 31 windows,
    and each window collapsed to its own hours' slope -- a value per year that
    nobody asked for. */

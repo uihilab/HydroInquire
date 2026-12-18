@@ -124,7 +124,7 @@ await test('one NetCDF file covers a two-day window in discovery and cost', () =
 });
 await test('a one-day question on the first or last day of the file finds it', () => {
   /* Every other test asked about two days. A single day on the first day was
-     refused live (2026-12-11): coverage carried full timestamps, and
+     refused live: coverage carried full timestamps, and
      "2022-07-01" sorts before "2022-07-01T00:00:00Z". */
   for (const day of ['2022-07-01', '2022-07-02']) {
     const candidates = candidatesFor({ bbox: [-112.3, 33.3, -111.9, 33.9], variable: 'TMP',
@@ -321,7 +321,7 @@ await test('an undated GeoTIFF can be prepared without asking for dates', async 
   });
 });
 await test('an undated GeoTIFF over Phoenix averages only the cells inside the outline', async () => {
-  /* Live 2026-12-11 the GeoTIFF read averaged every pixel the box touched
+  /* The GeoTIFF read averaged every pixel the box touched
      (15) with centres placed across the requested box; the other formats keep
      the 6 whose centres are inside Phoenix's outline. */
   const tiff = await upload('tmp.tif', nc.conversation);

@@ -573,7 +573,7 @@ console.log('\n[the default]');
 await test('a chunked store threads without being asked to', async () => {
   /* The owner's call, against the measurements: threading a Zarr store is
      roughly free rather than fast (0.98x on a four-month AORC read, 0.85x on a
-     per-cell map, both measured 2026-09-15), and it is on anyway so that every
+     per-cell map, both measured), and it is on anyway so that every
      format decodes the same way. This pins the default so it cannot drift back
      to opt-in without someone deciding to. */
   assert(process.env.HYDROINQUIRE_THREAD_ZARR === undefined,

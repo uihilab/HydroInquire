@@ -98,7 +98,7 @@ await test('the probe writes nothing to the series store', async () => {
 });
 
 await test('a run reads the store the card priced, not the family default', async () => {
-  /* Reported 2026-10-04 as "run forever". The cost card priced the 0.70 degree
+  /* Seen as "run forever". The cost card priced the 0.70 degree
      rung at 1,462 chunks and 4 GB; the run then read 43,824 chunks of the
      HOURLY store -- 242 GB, about forty-five minutes -- because runWindow asks
      planSegments to rebuild the read from the FAMILY's own template rather

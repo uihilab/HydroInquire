@@ -170,7 +170,7 @@ for (const place of ['Alps', 'the Alps']) {
   });
 }
 
-/* Nominatim's own ordering for "London", 2026-11-08. The exact-name rule kept
+/* Nominatim's own ordering for "London". The exact-name rule kept
    only the third, so every "London" question read London, Ontario. */
 await test('London selects Greater London over London, Ontario', async () => {
   clearGeocodeCache();

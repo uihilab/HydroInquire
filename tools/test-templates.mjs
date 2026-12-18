@@ -1190,7 +1190,7 @@ await test('a candidate for a stored variable carries no components', () => {
 });
 
 await test('every read of a derived variable carries its components', () => {
-  /* The gap this closes, measured 2026-10-04: candidatesFor was taught about
+  /* The gap this closes, measured: candidatesFor was taught about
      derived variables and the three OTHER places that build a read were not --
      readSegment and the fallback scan in stitch.mjs, and readOne in
      crosscheck.mjs. A wind-speed question planned correctly as WIND then
@@ -1215,7 +1215,7 @@ await test('a rung swap keeps a derived variable derived', () => {
   /* The fifth place that builds a read, and the last one found. A rung swap
      builds a whole new query AND a new candidate for the coarser store, so it
      re-resolves the variable -- and resolving it with variableIn passed WIND
-     through unchanged. Reported 2026-10-04 with a screenshot:
+     through unchanged. Reported with a screenshot:
      `array "WIND" is not in this store`, naming the SIX-HOURLY ERA5 store,
      after the rung had been chosen on the card. */
   const q = { source: 'era5', variable: 'WIND',
@@ -1261,7 +1261,7 @@ await test('a rung refuses uncomputable measurements and keeps usable recipes', 
 });
 
 await test('resolving a derived variable to one array name is refused', () => {
-  /* The root cause of five separate bugs on 2026-10-04, closed at the source.
+  /* The root cause of five separate bugs, closed at the source.
      variableIn returned anything it did not recognise UNCHANGED, so every
      place that built a read and resolved the variable got `WIND` back as
      though it were an array name -- and the failure surfaced far away, as
@@ -1288,7 +1288,7 @@ await test('resolving a derived variable to one array name is refused', () => {
 });
 
 await test('a rung swap changes the store, not the name of the measurement', () => {
-  /* Reported 2026-10-04: a cost card that built fine and then refused to run
+  /* A cost card that built fine and then refused to run
      with "no archive here covers that question". The swap wrote the STORE's
      spelling onto the query -- `2m_temperature`, `10m_u_component_of_wind` --
      and every later step that resolves a family BY variable then matched
