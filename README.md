@@ -47,17 +47,20 @@ two options below.
 [Ollama](https://ollama.com) runs open models on your own computer. Nothing is
 sent to an AI company, and there is no cost per question.
 
-**Minimum requirements**
+**Minimum requirements to reproduce our results**
 
-| Setup | Fast model | Careful model | Memory (RAM) | Free disk |
-|---|---|---|---|---|
-| Smallest | `gemma4:e4b` | `llama3.1:8b` | 16 GB | 15 GB |
-| Recommended | `gemma4:e4b` | `qwen3.8:27b` | 32 GB | 30 GB |
+The results in `data-availability/` were produced with `gemma4:e4b` drafting
+the data request and `qwen3.8:27b` reviewing it. To reproduce them, use those
+two models through Ollama:
 
-A recent Mac with Apple silicon, or a PC with a graphics card, answers much
-faster than a computer without one. Expect a question to take one to several
-minutes on a laptop. If both models do not fit in memory at once, Ollama
-switches between them, which is slower but still works.
+| Fast model | Careful model | Memory | Free disk |
+|---|---|---|---|
+| `gemma4:e4b` | `qwen3.8:27b` | 32 GB of RAM on an Apple silicon Mac, or a graphics card with 24 GB | 30 GB |
+
+The 27B model is the one that needs the memory. Smaller models let
+HydroInquire run on a smaller computer, but we have not measured how well they
+answer, so their results may differ from ours. Times depend on the computer:
+expect one to several minutes per question.
 
 **Steps**
 
@@ -67,13 +70,13 @@ switches between them, which is slower but still works.
 
    ```bash
    ollama pull gemma4:e4b
-   ollama pull qwen3.8:27b     # or, on a 16 GB computer: ollama pull llama3.1:8b
+   ollama pull qwen3.8:27b
    ```
 
 3. In HydroInquire, open **Settings**, choose **Local LLM**, and enter:
    - Address: `http://localhost:11434/v1`
    - Fast model: `gemma4:e4b`
-   - Careful model: `qwen3.8:27b` (or `llama3.1:8b`)
+   - Careful model: `qwen3.8:27b`
 4. Click **Test connection**, then **Save**.
 
 If answers come back cut off or the review keeps failing, Ollama's default
@@ -92,20 +95,22 @@ Hugging Face:
 
 - Fast model: [google/gemma-4-E4B-it](https://huggingface.co/google/gemma-4-E4B-it)
 - Careful model: [Qwen/Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B)
-- Smaller careful model: [meta-llama/Llama-3.1-8B-Instruct](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct)
-  (Meta asks you to accept its licence on that page first)
 
 Ollama can pull a GGUF build straight from Hugging Face with
 `ollama pull hf.co/<user>/<repository>`; use the same name as the model name in
-Settings. [LM Studio](https://lmstudio.ai) also loads these files; its address
-is `http://localhost:1234/v1`. Any server that speaks the OpenAI chat format
-works the same way.
+Settings. A build other than Ollama's own `gemma4:e4b` and `qwen3.8:27b` may
+answer differently from our results.
+
+[LM Studio](https://lmstudio.ai) also loads these files; its address is
+`http://localhost:1234/v1`. Any server that speaks the OpenAI chat format works
+the same way.
 
 ### Option B: frontier models (OpenAI or Anthropic)
 
 You can use a hosted model instead of running one. This needs no powerful
 computer, and answers usually come back faster, but the provider charges you
-for each question and receives the text of your question.
+for each question and receives the text of your question. Our results were
+not produced with hosted models, so their answers may differ from ours.
 
 1. Create an API key with [OpenAI](https://platform.openai.com/api-keys) or
    [Anthropic](https://console.anthropic.com/settings/keys).
