@@ -9,7 +9,7 @@ Built at the HydroInformatics Lab, Tulane University.
 
 ---
 
-## Start here (no coding needed)
+## Setup for users
 
 These steps run HydroInquire on your own computer. You type a few commands
 into a terminal window; each one is given exactly.
