@@ -11,9 +11,13 @@ Built at the HydroInformatics Lab, Tulane University.
 
 ## Setup
 
+HydroInquire needs Node.js 22 or newer. The demo store the tests use is built
+with Python 3, numpy, pandas, xarray and zarr.
+
 ```bash
 git clone https://github.com/uihilab/HydroInquire
 cd HydroInquire && npm install
+python3 -m venv .venv && .venv/bin/pip install numpy pandas xarray zarr
 npm run data        # builds the small synthetic demo store the tests use (~3 s)
 npm run dev         # http://localhost:5178
 ```

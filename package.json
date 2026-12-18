@@ -1,6 +1,6 @@
 {
   "name": "hydroinquire",
-  "version": "0.0.1",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "description": "Ask a climate question in English; get a defensible number and the byte cost of getting it.",
