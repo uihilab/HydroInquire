@@ -9,7 +9,123 @@ Built at the HydroInformatics Lab, Tulane University.
 
 ---
 
-## Setup
+## Start here (no coding needed)
+
+These steps run HydroInquire on your own computer. You type a few commands
+into a terminal window; each one is given exactly.
+
+**1. Install Node.js.** Download the LTS version from
+[nodejs.org](https://nodejs.org) and install it (version 22 or newer).
+
+**2. Download HydroInquire.** On this GitHub page, switch the branch menu to
+`develop`, click the green **Code** button, then **Download ZIP**. Unzip it
+somewhere easy to find, such as your Desktop.
+
+**3. Open a terminal in that folder.**
+- macOS: open the **Terminal** app, type `cd ` (with a space), drag the
+  unzipped folder onto the window, and press Enter.
+- Windows: open the folder in File Explorer, click the address bar, type
+  `powershell`, and press Enter.
+
+**4. Install and start it.** Type these two commands, pressing Enter after each:
+
+```bash
+npm install
+npm run dev
+```
+
+Leave the window open while you use HydroInquire. Open
+<http://localhost:5178> in your web browser. To stop it, press Ctrl+C in the
+terminal window.
+
+**5. Choose an AI model.** HydroInquire needs a language model to turn your
+question into a data request. Open **Settings** on the page and pick one of the
+two options below.
+
+### Option A: free models on your own computer (Ollama)
+
+[Ollama](https://ollama.com) runs open models on your own computer. Nothing is
+sent to an AI company, and there is no cost per question.
+
+**Minimum requirements**
+
+| Setup | Fast model | Careful model | Memory (RAM) | Free disk |
+|---|---|---|---|---|
+| Smallest | `gemma4:e4b` | `llama3.1:8b` | 16 GB | 15 GB |
+| Recommended | `gemma4:e4b` | `qwen3.8:27b` | 32 GB | 30 GB |
+
+A recent Mac with Apple silicon, or a PC with a graphics card, answers much
+faster than a computer without one. Expect a question to take one to several
+minutes on a laptop. If both models do not fit in memory at once, Ollama
+switches between them, which is slower but still works.
+
+**Steps**
+
+1. Install Ollama from [ollama.com/download](https://ollama.com/download) and
+   open it.
+2. In a terminal, download the two models (this takes a while, once):
+
+   ```bash
+   ollama pull gemma4:e4b
+   ollama pull qwen3.8:27b     # or, on a 16 GB computer: ollama pull llama3.1:8b
+   ```
+
+3. In HydroInquire, open **Settings**, choose **Local LLM**, and enter:
+   - Address: `http://localhost:11434/v1`
+   - Fast model: `gemma4:e4b`
+   - Careful model: `qwen3.8:27b` (or `llama3.1:8b`)
+4. Click **Test connection**, then **Save**.
+
+If answers come back cut off or the review keeps failing, Ollama's default
+memory for a conversation may be too small. Quit Ollama and start it from a
+terminal with a larger one:
+
+```bash
+OLLAMA_CONTEXT_LENGTH=16384 ollama serve
+```
+
+On Windows PowerShell, run `$env:OLLAMA_CONTEXT_LENGTH=16384; ollama serve`
+instead.
+
+**Getting the model files yourself.** The models are open and published on
+Hugging Face:
+
+- Fast model: [google/gemma-4-E4B-it](https://huggingface.co/google/gemma-4-E4B-it)
+- Careful model: [Qwen/Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B)
+- Smaller careful model: [meta-llama/Llama-3.1-8B-Instruct](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct)
+  (Meta asks you to accept its licence on that page first)
+
+Ollama can pull a GGUF build straight from Hugging Face with
+`ollama pull hf.co/<user>/<repository>`; use the same name as the model name in
+Settings. [LM Studio](https://lmstudio.ai) also loads these files; its address
+is `http://localhost:1234/v1`. Any server that speaks the OpenAI chat format
+works the same way.
+
+### Option B: frontier models (OpenAI or Anthropic)
+
+You can use a hosted model instead of running one. This needs no powerful
+computer, and answers usually come back faster, but the provider charges you
+for each question and receives the text of your question.
+
+1. Create an API key with [OpenAI](https://platform.openai.com/api-keys) or
+   [Anthropic](https://console.anthropic.com/settings/keys).
+2. In **Settings**, choose **OpenAI** or **Anthropic** and paste the key.
+3. Enter two model names from the provider's list
+   ([OpenAI models](https://platform.openai.com/docs/models),
+   [Anthropic models](https://docs.anthropic.com/en/docs/about-claude/models)):
+   a smaller, cheaper one as the Fast model and a stronger one as the Careful
+   model. For Anthropic, for example: Fast `claude-haiku-5-5`, Careful
+   `claude-sonnet-5-5`.
+4. Click **Save**.
+
+The key stays in your browser. It is sent to HydroInquire only to pass on to the
+provider you chose, and it is never stored on the server. Other hosted services
+that offer an OpenAI-style address can be used through **Local LLM**: enter
+their address, your key, and their model names.
+
+---
+
+## Setup for developers
 
 HydroInquire needs Node.js 22 or newer. The demo store the tests use is built
 with Python 3, numpy, pandas, xarray and zarr.
@@ -45,11 +161,10 @@ writer's mistakes:
 
 ### Use your own model
 
-In **Settings**, choose Local LLM and enter its address and the two model names.
-For an OpenAI-style chat server such as Ollama, LM Studio, or vLLM, use an
-address like `http://localhost:11434/v1`. For a job service, use an address
-like `https://your-server/v1/jobs`. These are examples; enter an address the
-machine running HydroInquire can reach.
+Visitors choose a model in **Settings**: see
+[Start here](#start-here-no-coding-needed) for Ollama, other local servers and
+hosted providers. A job service is also accepted, at an address ending in
+`/jobs`, such as `https://your-server/v1/jobs`.
 
 To set a server default, create a private `.env` in the repo root using
 `.env.example` as a guide. Set `HYDROINQUIRE_INFER_URL` to the job service
@@ -58,9 +173,8 @@ its model names. The private file is ignored by Git. On a public server, set
 `HYDROINQUIRE_ALLOW_CUSTOM_LLM=0` to disable visitor-supplied addresses and
 use the server default.
 
-Users can pick other models in the page's **Settings**. A Copernicus CDS key
-entered there unlocks ERA5 point time series; it is sent per request and never
-stored on the server.
+A Copernicus CDS key entered in **Settings** unlocks ERA5 point time series; it
+is sent per request and never stored on the server.
 
 ---
 
