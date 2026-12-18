@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// tools/benchmark-models.mjs - manual, throwaway.
+// tools/benchmark-models.mjs - compare two models on one question, by hand.
 //
 // Runs the same question through the planner twice, once per model, both
 // tiers pinned to that one model so effort/FAST_MODEL/STRONG_MODEL never
@@ -10,11 +10,7 @@
 //   node tools/benchmark-models.mjs "wettest day in Florida since 2010"
 //   node tools/benchmark-models.mjs "..." qwen3.8:27b qwen3:8b
 //   node tools/benchmark-models.mjs "..." qwen3.8:27b qwen3:8b extra-hard
-//
-// effort matters here: 'normal' caps every call at 120s regardless of model,
-// 'extra-hard' raises that to 300s (lib/effort.mjs) -- a big model that is
-// still legitimately thinking past 120s needs the latter to get a real answer
-// instead of a timeout.
+
 
 import { plan } from '../lib/planner.mjs';
 

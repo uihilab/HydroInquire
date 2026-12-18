@@ -1215,7 +1215,7 @@ await test('a rung swap keeps a derived variable derived', () => {
   /* The fifth place that builds a read, and the last one found. A rung swap
      builds a whole new query AND a new candidate for the coarser store, so it
      re-resolves the variable -- and resolving it with variableIn passed WIND
-     through unchanged. Reported with a screenshot:
+     through unchanged. The run failed with
      `array "WIND" is not in this store`, naming the SIX-HOURLY ERA5 store,
      after the rung had been chosen on the card. */
   const q = { source: 'era5', variable: 'WIND',

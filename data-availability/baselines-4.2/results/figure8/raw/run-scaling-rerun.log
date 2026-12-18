@@ -1,4 +1,4 @@
-[01:29:11] RERUN (coordinator request): s-hrrr-1m kerchunk r1,r2 ; s-gfs-3m herbie r1. Cap 2 GB / 15 min unchanged (estimates 12.6 min / 9.0 min, from decisions.jsonl).
+[01:29:11] RERUN: s-hrrr-1m kerchunk r1,r2 ; s-gfs-3m herbie r1. Cap 2 GB / 15 min unchanged (estimates 12.6 min / 9.0 min, from decisions.jsonl).
 [01:29:11]   herbie_grib2      s-gfs-3m r1: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
 [01:33:45]     -> FAILED: check_grib(grib_url):
          ~~~~~~~~~~~~~~~~^^^^^^^^^^

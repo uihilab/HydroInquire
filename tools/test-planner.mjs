@@ -530,7 +530,7 @@ await test('picking two families leaves exactly those two', async () => {
 console.log('\n[the spatial op when stages carry the computation]');
 
 await test('a draft with stages and no op is accepted, not rejected', async () => {
-  /* Verbatim from qwen3.5:4b, job 9782c8e2: the stages were perfect and it set
+  /* A real draft from a small model: the stages were perfect and it set
      op:null, reasoning -- correctly -- that the stages already said what to
      compute. `op` was in the schema's required list, so the draft died on
      transport as "required and was missing" and the model looked broken while

@@ -997,8 +997,7 @@ await test('a second question cannot show the first one\'s measurement', async (
 });
 
 await test('the whole set gives a way BACK, not just forward', async () => {
-  /* "I can only able to change from 1st -> 2nd". The bar
-     rendered `deferred` -- the measurements this plan does NOT cover -- so on
+  /* The bar rendered `deferred` -- the measurements this plan does NOT cover -- so on
      the second measurement that list was empty and the bar disappeared. The
      set is fixed for the question; only which one you are looking at changes. */
   const set = [

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// tools/probe-sources.mjs - THROWAWAY. Which public Zarr stores can we actually use?
+// tools/probe-sources.mjs - which public Zarr stores can HydroInquire use?
 //
 // A store qualifies only if it opens, publishes consolidated metadata, carries a
 // [time, lat, lon] variable with units, and is chunked so a regional query is

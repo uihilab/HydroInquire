@@ -26,7 +26,7 @@ assert.equal((await draftSteps(stormQuestion, { inferImpl: async () => JSON.stri
   steps: stormSteps.map((step) => step.kind === 'event' ? { ...step, source: 'hrrr' } : step), choices: [] }) })).ok, false);
 /* "Thunderstorm" names no NOAA report type: the reports step keeps the
    measurement defaults (wind and rain), not Thunderstorm Wind alone, which
-   scored Phoenix 10 of 13 against the paper's 12. */
+   found 10 of Phoenix's 13 storm days instead of 12. */
 {
   const narrowed = stormSteps.map((step) => step.kind === 'reports' ? { ...step, types: ['Thunderstorm Wind'] } : step);
   const plain = await draftSteps(stormQuestion, { inferImpl: async () => JSON.stringify({ steps: narrowed, choices: [] }) });

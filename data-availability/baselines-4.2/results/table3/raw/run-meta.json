@@ -2,34 +2,7 @@
  "started": "2026-10-25T22:59:16.103267",
  "rounds": 3,
  "network": {
-  "hostname": "ryzen-desktop",
-  "os": "Windows-11-10.0.26200-SP0",
-  "nics_up": [
-   {
-    "name": "Ethernet",
-    "speed_mbps": 2500
-   },
-   {
-    "name": "adapter 2",
-    "speed_mbps": 2000
-   },
-   {
-    "name": "adapter 3",
-    "speed_mbps": 100
-   },
-   {
-    "name": "adapter 4",
-    "speed_mbps": 4294
-   },
-   {
-    "name": "adapter 5",
-    "speed_mbps": 0
-   }
-  ],
-  "wlan": [
-   "Name                   : Wi-Fi",
-   "State                  : disconnected"
-  ]
+  "os": "Windows-11-10.0.26200-SP0"
  },
  "tools_requested": [
   "hydroinquire",

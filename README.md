@@ -196,3 +196,11 @@ suit a laptop. The ones most often changed:
 - **The checking model is not an oracle.** It leans toward asking for maps.
   When the two models disagree, the page shows both readings and lets you
   choose.
+
+## Acknowledgements
+
+Developed by the Tulane University Hydroinformatics Lab (HILAB): https://hydroinformatics.tulane.edu
+
+## License
+
+MIT.

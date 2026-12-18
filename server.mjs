@@ -1367,7 +1367,7 @@ async function handleRequest(req, res) {
         discoverableFamilies: [MODIS_FAMILY_INFO],
         /* Archives read by steps rather than by the single-query planner.
            They are tiles like any other: picking one binds a step list's
-           first read to it (the person's rule). */
+           first read to it. */
         stepFamilies: [GHCN_INFO, CMIP6_INFO, HADCRUT5_INFO],
         families: SOURCE_FAMILIES.map((f) => ({
           id: f.id,

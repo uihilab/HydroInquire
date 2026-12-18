@@ -32,7 +32,7 @@ const { polygonMask, axisOrder } = await lib('reduce.mjs');
 const { rateFactor, rateTargetFor } = await lib('stitch.mjs');
 const { costFromIndex } = await lib('sources/grib2-index.mjs');
 const { selectCells } = await lib('sources/grid-select.mjs');
-const { decodeTime } = await import('sciwrid-toolkit');
+const { decodeTime } = await import('hydroslice');
 
 const RAW_DIR = process.env.BENCH_RAW_DIR ||
   path.resolve(HERE, '..', 'rerun', 'raw');
@@ -131,8 +131,8 @@ async function gribSelection(discovered, Q) {
   const end = m0.length === null ? '' : m0.offset + m0.length - 1;
   const res = await fetch(urls[0], { headers: { Range: `bytes=${m0.offset}-${end}` } });
   const bytes = new Uint8Array(await res.arrayBuffer());
-  const { SciWridToolkit } = await import('sciwrid-toolkit');
-  const tk = new SciWridToolkit();
+  const { HydroSlice } = await import('hydroslice');
+  const tk = new HydroSlice();
   await tk.read(bytes);
   const v = tk.vars[0];
   const a = typeof tk.extractNative === 'function' ? await tk.extractNative(v, 0) : await tk._extractArrays(v, 0);
