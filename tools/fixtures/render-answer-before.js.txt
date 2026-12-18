@@ -1,0 +1,194 @@
+// Frozen copies of renderAnswer and seriesChart as they were at 64f7162, before the
+// model could choose views. tools/test-card.mjs evaluates them inside the page's own
+// scope and compares their markup with the current renderer's, so "no views renders
+// as it always did" is checked against the old code, not against a memory of it.
+// Not part of the page; do not edit.
+function renderAnswerBefore(d, ranQuery) {
+  /* A comparison is a table until the chart lands. Deliberately not dressed
+     up as one number: two periods measured separately are two figures, and
+     the delta is only meaningful when both were actually read. */
+  if (d.series) {
+    const rows = d.series.map((w) => w.failed
+      ? `<tr><td>${esc(w.label)}</td><td colspan="3"><b>unavailable: ${esc(w.why)}</b></td></tr>`
+      : `<tr><td>${esc(w.label)}</td><td>${w.value == null ? '—' : w.value.toFixed(2)}</td>
+           <td>${fmtNum(w.cells)}</td><td>${esc(w.source ?? '—')}</td></tr>`).join('');
+    const read = d.series.filter((w) => !w.failed && w.value != null);
+    const delta = read.length === 2
+      ? `<div class="answer-big">${read[1].value - read[0].value >= 0 ? '+' : ''}${(read[1].value - read[0].value).toFixed(2)}
+           <span>${esc(d.units ?? '')}</span></div>
+         <p class="saving">${esc(read[1].label)} minus ${esc(read[0].label)}.</p>` : '';
+    const warn = d.sourceWarning ? notice('warn', 'Mixed archives', esc(d.sourceWarning)) : '';
+    /* Chart first, then the same numbers as a table -- the table is the
+       accessible view of the chart, not a duplicate to be trimmed. */
+    const chart = seriesChartBefore(d.series, d.units, d.zeroBaseline);
+    const save = chart
+      ? `<div class="figbar"><button type="button" class="ghost savepng"
+           data-fig="chart">Save PNG</button></div>` : '';
+    return `${delta}${chart}${save}
+      <table class="series"><thead><tr><th>Period</th>
+        <th>Value (${esc(d.units ?? '')})</th><th>Cells</th><th>Source</th></tr></thead>
+        <tbody>${rows}</tbody></table>${warn}${askBox(d.facts)}`;
+  }
+
+  const s = d.summary;
+  const single = d.values.length === 1;
+  const head = single
+    ? `<div class="answer-big">${s ? s.mean.toFixed(2) : 'no data'}
+         <span>${esc(d.units ?? '')}</span></div>`
+    : `<div class="grid-summary">
+         <div><div class="k">Lowest</div><div class="v">${s.min.toFixed(2)}</div></div>
+         <div><div class="k">Average</div><div class="v">${s.mean.toFixed(2)}</div></div>
+         <div><div class="k">Highest</div><div class="v">${s.max.toFixed(2)}</div></div>
+         <div><div class="k">Cells</div><div class="v">${fmtNum(s.count)}</div></div>
+       </div>
+       <p class="saving" style="margin-top:10px">${d.shape[0]} by ${d.shape[1]} grid,
+         in ${esc(d.units ?? '')}.</p>`;
+
+  const approx = d.exact ? '' : notice('warn', 'Approximate',
+    `Computed with a t-digest sketch because the exact method would exceed the memory budget. Reported as approximate rather than presented as exact.`);
+
+  /* The outline sits in its own SVG over the canvas rather than being drawn
+     into the pixel grid: the canvas is one pixel per native cell and gets
+     stretched by CSS, so a border drawn into it would be as coarse as the
+     data. Vector on top stays crisp at any width. */
+  const map = d.shape.length === 2
+    ? `<div class="mapwrap">
+         <canvas id="map" width="${d.shape[1]}" height="${d.shape[0]}"></canvas>
+         <svg id="mapline" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"></svg>
+       </div>
+       <div class="scale"><span id="lo"></span><div class="ramp"></div><span id="hi"></span></div>
+       <div class="maplegend">
+         <span id="nodata"></span>
+         <span class="mapctl">
+           <label class="smooth"><input type="checkbox" id="smoothToggle"> Smooth</label>
+           <button type="button" class="ghost savepng" data-fig="map">Save PNG</button>
+         </span>
+       </div>` : '';
+
+  /* What actually answered. Documentation the reader gets without opening a
+     file: which archives, over which windows, and whether anything checked it.
+     Deliberately not inside the <details> below -- a clamped window or a failed
+     segment changes what the number means. */
+  const segs = (d.segments ?? []).map((s) =>
+    `<li>${esc(s.title ?? s.family)} — ${esc(s.time.start)} to ${esc(s.time.end)}` +
+    (s.cells != null ? ` (${fmtNum(s.cells)} cells)` : '') +
+    (s.failed ? ` — <b>unavailable: ${esc(s.why)}</b>` : '') + '</li>').join('');
+  const gapItems = (d.gaps ?? []).map((g) =>
+    `<li>${esc(g.start)} to ${esc(g.end)} — no archive covers this</li>`).join('');
+  /* The model's own reading of why two archives disagreed -- judgement, not
+     arithmetic, and never invented: only shown when it actually answered.
+     Labelled as the model's reading, the way a model-supplied bbox is. */
+  const explanation = d.explanation?.available
+    ? `<p class="saving" style="margin-top:4px">Likely reason (${esc(d.explanation.model)}): ${esc(d.explanation.text)}</p>`
+    : '';
+  const cc = d.crosscheck
+    ? `<p class="cc cc-${esc(d.crosscheck.status)}">
+         <b>Cross-check: ${esc(d.crosscheck.status)}</b> — ${esc(d.crosscheck.why)}</p>${explanation}`
+    : '';
+  const segNotes = (d.notes ?? []).map((n) => `<p class="note">${esc(n)}</p>`).join('');
+  const rateNote = d.rateUnavailable ? `<p class="note">${esc(d.rateUnavailable)}</p>` : '';
+
+  const provenance = `<div class="provenance">
+    <p><b>Effort:</b> ${esc(d.effort ?? 'normal')}</p>
+    ${segs ? `<p><b>Read from:</b></p><ul>${segs}</ul>` : ''}
+    ${gapItems ? `<p><b>Not covered:</b></p><ul>${gapItems}</ul>` : ''}
+    ${rateNote}
+    ${cc}${segNotes}
+  </div>`;
+
+  const tradeNote = d.trade ? notice('warn', 'This is an approximation.',
+    `Read with ${esc(d.trade.label)}` + (d.trade.error
+      ? `, measured to vary between ${fmtNum(Math.round(d.trade.error.low))} and
+         ${fmtNum(Math.round(d.trade.error.high))} depending on which readings it landed on`
+      : ', and its error was not measured') + '.') : '';
+
+  return tradeNote + head + approx + renderFileGaps(d) + map + provenance + `
+    <details class="prov">
+      <summary>How this number was produced</summary>
+      <pre>${esc(JSON.stringify({
+        /* Whatever answered, not a catalog entry: there may not be one. The run
+           response carries the URL; the plan card carries its format and where
+           the area came from. */
+        source: d.source ?? current.source?.url ?? null,
+        format: current.source?.format ?? null,
+        areaFrom: current.bboxSource ?? null,
+        query: ranQuery,
+        chunksTouched: d.stats.chunksTouched,
+        requests: d.stats.requests,
+        bytesDecoded: d.stats.bytesDecoded,
+        bytesCompressed: d.stats.bytesCompressed,
+        bytesCompressedIsEstimate: d.stats.bytesCompressedIsEstimate,
+        valuesNeeded: d.stats.valuesNeeded,
+        valuesDecoded: d.stats.valuesDecoded,
+        readAmplification: Number(d.stats.readAmplification.toFixed(3)),
+        method: d.method,
+        exact: d.exact,
+      }, null, 2))}</pre>
+    </details>` + askBox(d.facts);
+}
+
+function seriesChartBefore(series, units, zeroBaseline) {
+  const read = series.filter((s) => !s.failed && s.value != null);
+  if (read.length === 0) return '';
+
+  const W = 640, H = 250, L = 62, R = 18, T = 26, B = 52;
+  /* The server decides this from the unit table's own classification. Absent
+     (an older response), position-only: a dot plot never misstates a
+     proportion, so it is the safe default. */
+  const bars = zeroBaseline === true;
+  const vals = read.map((s) => s.value);
+  const dataLo = Math.min(...vals), dataHi = Math.max(...vals);
+  /* Bars from a true zero; a dot plot padded around the data, because its
+     baseline carries no meaning and does not have to be shown. */
+  const lo = bars ? 0 : dataLo - (dataHi - dataLo || Math.abs(dataHi) * 0.02 || 1) * 0.6;
+  const hi = bars ? (dataHi * 1.08 || 1) : dataHi + (dataHi - dataLo || Math.abs(dataHi) * 0.02 || 1) * 0.6;
+  const y = (v) => T + (H - T - B) * (1 - (v - lo) / ((hi - lo) || 1));
+  const band = (W - L - R) / series.length;
+  const cx = (i) => L + band * (i + 0.5);
+  /* A 2px surface gap between neighbours is what keeps adjacent fills read as
+     separate marks rather than one block. */
+  const bw = Math.min(46, Math.max(6, band - 2 - band * 0.3));
+
+  const ticks = niceTicks(lo, hi).map((v) =>
+    `<line class="gl" x1="${L}" x2="${W - R}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}"/>
+     <text class="tl" x="${L - 8}" y="${(y(v) + 3.5).toFixed(1)}">${v}</text>`).join('');
+
+  /* Direct labels selectively. Two or three periods want every value on the
+     mark; twelve would be a wall of digits that goes unread, so past four only
+     the extremes are labelled and the axis, the tooltip and the table below
+     carry the rest -- no value is ever reachable only through hover. */
+  const labelAll = read.length <= 4;
+  const extremes = new Set([
+    series.indexOf(read.find((s) => s.value === dataLo)),
+    series.indexOf(read.find((s) => s.value === dataHi)),
+  ]);
+
+  const marks = series.map((s, i) => {
+    const label = `<text class="xl" x="${cx(i).toFixed(1)}" y="${H - B + 20}">${esc(s.label)}</text>`;
+    if (s.failed || s.value == null)
+      return `${label}<text class="nd" x="${cx(i).toFixed(1)}" y="${y(lo + (hi - lo) / 2).toFixed(1)}">no data</text>
+        <title>${esc(s.label)}: unavailable — ${esc(s.why ?? 'not read')}</title>`;
+    const tip = `<title>${esc(s.label)}  ${s.value.toFixed(2)} ${esc(units ?? '')}` +
+      `${s.source ? '  ·  ' + esc(s.source) : ''}${s.cells != null ? '  ·  ' + s.cells + ' cells' : ''}</title>`;
+    const vlab = labelAll || extremes.has(i)
+      ? `<text class="vl" x="${cx(i).toFixed(1)}" y="${(y(s.value) - 11).toFixed(1)}">${s.value.toFixed(2)}</text>`
+      : '';
+    if (bars)
+      return `<g class="mk">${tip}<rect class="bar" x="${(cx(i) - bw / 2).toFixed(1)}" y="${y(s.value).toFixed(1)}"
+        width="${bw.toFixed(1)}" height="${Math.max(0, H - B - y(s.value)).toFixed(1)}" rx="4"/>${vlab}${label}</g>`;
+    /* Dot plot: a faint stem locates the category without encoding length. */
+    return `<g class="mk">${tip}<line class="stem" x1="${cx(i).toFixed(1)}" x2="${cx(i).toFixed(1)}"
+      y1="${T}" y2="${H - B}"/><circle class="dot" cx="${cx(i).toFixed(1)}" cy="${y(s.value).toFixed(1)}" r="6"/>${vlab}${label}</g>`;
+  }).join('');
+
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img"
+      aria-label="${esc(units ?? '')} by period">
+    ${ticks}
+    <line class="ax" x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}"/>
+    ${marks}
+    <text class="ay" x="6" y="${T - 12}">${esc(units ?? '')}</text>
+  </svg>
+  <p class="saving">${bars ? 'Bars start at zero.' :
+      'Shown as a dot plot: zero is not a useful baseline for ' + esc(units ?? 'this unit') +
+      ', so bar length would misstate the difference.'}</p>`;
+}

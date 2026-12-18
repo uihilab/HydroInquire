@@ -1,0 +1,43 @@
+node_modules/
+npm-debug.log*
+.env
+
+# Generated datasets. tools/build_demo_store.py rebuilds gulf-precip in ~3s,
+# and it is 76 MB, which is past GitHub's 50 MB warning threshold. Committing
+# the generator instead of the artifact keeps the repo small and reproducible.
+data/*.zarr.zip
+data/*.zarr/
+
+# Throwaway probe output
+tools/oracle-out/
+*.log
+_*.json
+
+# OS noise
+.DS_Store
+Thumbs.db
+
+# Superpowers working documents (specs and plans) stay local
+docs/superpowers/
+
+# The kept daily series. Derived data, not a copy of any archive -- see the
+# note at the top of lib/series-store.mjs -- and cheap to rebuild, so it stays
+# out of the repo.
+cache/
+tools/.tmp-series/
+tools/.tmp-climate/
+
+# Python env for tools/build_demo_store.py, which regenerates the gitignored
+# demo store. Local to a machine, never committed.
+.venv/
+
+# Plan-execution scratch (ledger, briefs). Git-ignored by design.
+.superpowers/
+
+# A second clone of the toolkit lives here from an earlier setup. The one this
+# project actually uses is the hydroslice package (ex-SciWrid Toolkit), via
+# package.json. Ignored so `git add -A` cannot record it as a broken
+# gitlink, and so nobody edits the wrong copy.
+SciWrid-Toolkit/
+HydroSlice/
+

@@ -1,0 +1,45 @@
+// Frozen copy of the climatology card's markup as it was at 833bd99, before a
+// climatology could carry views. tools/test-card.mjs evaluates it inside the page's
+// own scope (so it shares esc, notice, askBox and annualCurve with the current code)
+// and compares it with climatologyBody(d) for a response that has no views.
+// Not part of the page; do not edit.
+function climatologyBodyBefore(d) {
+  const c = d.climatology;
+  const days = d.series.values.filter((v) => Number.isFinite(v)).length;
+  const thin = c ? c.counts.filter((n) => n < 5).length : 0;
+
+  /* A question either groups the days into a curve or reduces them over the
+     window. Showing neither used to be possible: a plain "mean daily
+     temperature over three years" read every day and rendered a card with the
+     day count and no number on it. */
+  const o = d.overall;
+  const answer = o
+    ? `<div class="answer-big">${o.value.toFixed(2)}
+         <span>${esc(d.units ?? '')}</span></div>
+       <p class="saving">The ${esc(d.query.reduce.op)}${d.query.reduce.q
+           ? ' ' + esc(String(d.query.reduce.q)) : ''} of the daily
+         ${esc(d.query.resample.op)}, over ${o.days.toLocaleString()} whole days.</p>`
+    : '';
+  /* Never a card that looks like it worked and says nothing. If there is no
+     curve and no number, the reduction did not happen and that is a fault to
+     report, not a blank space to leave. */
+  const nothing = !c && !o
+    ? notice('err', 'The days were read but not reduced.',
+      'This question resampled to days without asking for a curve or a window ' +
+      'reduction, so there is no answer to show. The days are kept, so asking ' +
+      'again costs nothing.')
+    : '';
+
+  return `
+    <p class="review-ok">${days.toLocaleString()} whole days read
+      ${d.fromCache ? '(already held &mdash; re-cutting cost nothing)' : ''}</p>
+    ${answer}${nothing}
+    ${c ? annualCurve(c, d.query, d.units) : ''}
+    ${thin ? notice('warn', `${thin} dates rest on fewer than five years.`,
+      'A percentile over three or four values is not a climatology. Widen the ' +
+      'window, or read those dates as raw days rather than as a threshold.') : ''}
+    <p class="saving">The daily series is kept, so a different threshold over the
+      same days costs nothing to ask.</p>
+    <p class="narration" id="sciNarration"></p>
+    ${askBox(d.facts)}`;
+}

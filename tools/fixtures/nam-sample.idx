@@ -1,0 +1,8 @@
+321:44942278:d=2024070112:TMP:2 m above ground:anl:
+322:45169118:d=2024070112:SPFH:2 m above ground:anl:
+323:45376491:d=2024070112:DPT:2 m above ground:anl:
+324:45600751:d=2024070112:RH:2 m above ground:anl:
+325.1:45803958:d=2024070112:UGRD:10 m above ground:anl:
+325.2:45803958:d=2024070112:VGRD:10 m above ground:anl:
+# 326 is synthetic: only its offset is needed to measure the shared message.
+326:46200000:d=2024070112:GUST:surface:anl:
