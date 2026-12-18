@@ -1,0 +1,583 @@
+{
+ "_note": "Figure 8: four archives x five windows, as fixed drafts in the same form as queries.json. Each archive keeps the place, variable and start date of its Table 3 query. 'hints' (1-week queries only) replaces what preParse returns: the question grammar has no day range, so the window is given in the structure preParse emits for a range (hints.window).",
+ "queries": [
+  {
+   "id": "s-aorc-1d",
+   "archive": "AORC (Zarr)",
+   "scaling": {
+    "archive_key": "aorc",
+    "window": "1d",
+    "days": 1,
+    "start": "2023-01-01",
+    "end": "2023-01-01",
+    "phase_b": null
+   },
+   "table3": "New Orleans, 1d",
+   "question": "Total rainfall in New Orleans on January 1, 2023",
+   "draft": {
+    "source": "aorc",
+    "variable": "APCP",
+    "level": "surface",
+    "region": "New Orleans",
+    "op": "sum",
+    "over": "whole-area"
+   },
+   "tools": [
+    "hydroinquire",
+    "xarray_zarr"
+   ]
+  },
+  {
+   "id": "s-aorc-1w",
+   "archive": "AORC (Zarr)",
+   "scaling": {
+    "archive_key": "aorc",
+    "window": "1w",
+    "days": 7,
+    "start": "2023-01-01",
+    "end": "2023-01-07",
+    "phase_b": null
+   },
+   "table3": "New Orleans, 1w",
+   "question": "Total rainfall in New Orleans in the first week of January 2023",
+   "draft": {
+    "source": "aorc",
+    "variable": "APCP",
+    "level": "surface",
+    "region": "New Orleans",
+    "op": "sum",
+    "over": "whole-area"
+   },
+   "tools": [
+    "hydroinquire",
+    "xarray_zarr"
+   ],
+   "hints": {
+    "window": {
+     "start": "2023-01-01",
+     "end": "2023-01-07"
+    },
+    "years": [
+     2023,
+     2023
+    ],
+    "months": null,
+    "day": null
+   }
+  },
+  {
+   "id": "s-aorc-1m",
+   "archive": "AORC (Zarr)",
+   "scaling": {
+    "archive_key": "aorc",
+    "window": "1m",
+    "days": 31,
+    "start": "2023-01-01",
+    "end": "2023-01-31",
+    "phase_b": "q1"
+   },
+   "table3": "New Orleans, 1m",
+   "question": "Total rainfall in New Orleans in January 2023",
+   "draft": {
+    "source": "aorc",
+    "variable": "APCP",
+    "level": "surface",
+    "region": "New Orleans",
+    "op": "sum",
+    "over": "whole-area"
+   },
+   "tools": [
+    "hydroinquire",
+    "xarray_zarr"
+   ]
+  },
+  {
+   "id": "s-aorc-3m",
+   "archive": "AORC (Zarr)",
+   "scaling": {
+    "archive_key": "aorc",
+    "window": "3m",
+    "days": 90,
+    "start": "2023-01-01",
+    "end": "2023-03-31",
+    "phase_b": null
+   },
+   "table3": "New Orleans, 3m",
+   "question": "Total rainfall in New Orleans from January 2023 to March 2023",
+   "draft": {
+    "source": "aorc",
+    "variable": "APCP",
+    "level": "surface",
+    "region": "New Orleans",
+    "op": "sum",
+    "over": "whole-area"
+   },
+   "tools": [
+    "hydroinquire",
+    "xarray_zarr"
+   ]
+  },
+  {
+   "id": "s-aorc-1y",
+   "archive": "AORC (Zarr)",
+   "scaling": {
+    "archive_key": "aorc",
+    "window": "1y",
+    "days": 365,
+    "start": "2023-01-01",
+    "end": "2023-12-31",
+    "phase_b": null
+   },
+   "table3": "New Orleans, 1y",
+   "question": "Total rainfall in New Orleans in 2023",
+   "draft": {
+    "source": "aorc",
+    "variable": "APCP",
+    "level": "surface",
+    "region": "New Orleans",
+    "op": "sum",
+    "over": "whole-area"
+   },
+   "tools": [
+    "hydroinquire",
+    "xarray_zarr"
+   ]
+  },
+  {
+   "id": "s-era5-1d",
+   "archive": "ERA5 (Zarr)",
+   "scaling": {
+    "archive_key": "era5",
+    "window": "1d",
+    "days": 1,
+    "start": "2023-07-01",
+    "end": "2023-07-01",
+    "phase_b": null
+   },
+   "table3": "Paris, 1d",
+   "question": "Maximum temperature in Paris on July 1, 2023",
+   "draft": {
+    "source": "era5",
+    "variable": "TMP",
+    "level": "2 m above ground",
+    "region": "Paris",
+    "op": "max",
+    "over": "whole-area"
+   },
+   "tools": [
+    "hydroinquire",
+    "xarray_zarr"
+   ]
+  },
+  {
+   "id": "s-era5-1w",
+   "archive": "ERA5 (Zarr)",
+   "scaling": {
+    "archive_key": "era5",
+    "window": "1w",
+    "days": 7,
+    "start": "2023-07-01",
+    "end": "2023-07-07",
+    "phase_b": null
+   },
+   "table3": "Paris, 1w",
+   "question": "Maximum temperature in Paris in the first week of July 2023",
+   "draft": {
+    "source": "era5",
+    "variable": "TMP",
+    "level": "2 m above ground",
+    "region": "Paris",
+    "op": "max",
+    "over": "whole-area"
+   },
+   "tools": [
+    "hydroinquire",
+    "xarray_zarr"
+   ],
+   "hints": {
+    "window": {
+     "start": "2023-07-01",
+     "end": "2023-07-07"
+    },
+    "years": [
+     2023,
+     2023
+    ],
+    "months": null,
+    "day": null
+   }
+  },
+  {
+   "id": "s-era5-1m",
+   "archive": "ERA5 (Zarr)",
+   "scaling": {
+    "archive_key": "era5",
+    "window": "1m",
+    "days": 31,
+    "start": "2023-07-01",
+    "end": "2023-07-31",
+    "phase_b": "q4"
+   },
+   "table3": "Paris, 1m",
+   "question": "Maximum temperature in Paris in July 2023",
+   "draft": {
+    "source": "era5",
+    "variable": "TMP",
+    "level": "2 m above ground",
+    "region": "Paris",
+    "op": "max",
+    "over": "whole-area"
+   },
+   "tools": [
+    "hydroinquire",
+    "xarray_zarr"
+   ]
+  },
+  {
+   "id": "s-era5-3m",
+   "archive": "ERA5 (Zarr)",
+   "scaling": {
+    "archive_key": "era5",
+    "window": "3m",
+    "days": 92,
+    "start": "2023-07-01",
+    "end": "2023-09-30",
+    "phase_b": null
+   },
+   "table3": "Paris, 3m",
+   "question": "Maximum temperature in Paris from July 2023 to September 2023",
+   "draft": {
+    "source": "era5",
+    "variable": "TMP",
+    "level": "2 m above ground",
+    "region": "Paris",
+    "op": "max",
+    "over": "whole-area"
+   },
+   "tools": [
+    "hydroinquire",
+    "xarray_zarr"
+   ]
+  },
+  {
+   "id": "s-era5-1y",
+   "archive": "ERA5 (Zarr)",
+   "scaling": {
+    "archive_key": "era5",
+    "window": "1y",
+    "days": 366,
+    "start": "2023-07-01",
+    "end": "2024-06-30",
+    "phase_b": null
+   },
+   "table3": "Paris, 1y",
+   "question": "Maximum temperature in Paris from July 2023 to June 2024",
+   "draft": {
+    "source": "era5",
+    "variable": "TMP",
+    "level": "2 m above ground",
+    "region": "Paris",
+    "op": "max",
+    "over": "whole-area"
+   },
+   "tools": [
+    "hydroinquire",
+    "xarray_zarr"
+   ]
+  },
+  {
+   "id": "s-gfs-1d",
+   "archive": "GFS (GRIB2)",
+   "scaling": {
+    "archive_key": "gfs",
+    "window": "1d",
+    "days": 1,
+    "start": "2024-01-01",
+    "end": "2024-01-01",
+    "phase_b": "q6"
+   },
+   "table3": "Nairobi, 1d",
+   "question": "Total rainfall in Nairobi on January 1, 2024",
+   "draft": {
+    "source": "gfs",
+    "variable": "APCP",
+    "level": "surface",
+    "region": "Nairobi",
+    "op": "sum",
+    "over": "whole-area"
+   },
+   "tools": [
+    "hydroinquire",
+    "herbie_grib2",
+    "kerchunk_virtual"
+   ]
+  },
+  {
+   "id": "s-gfs-1w",
+   "archive": "GFS (GRIB2)",
+   "scaling": {
+    "archive_key": "gfs",
+    "window": "1w",
+    "days": 7,
+    "start": "2024-01-01",
+    "end": "2024-01-07",
+    "phase_b": null
+   },
+   "table3": "Nairobi, 1w",
+   "question": "Total rainfall in Nairobi in the first week of January 2024",
+   "draft": {
+    "source": "gfs",
+    "variable": "APCP",
+    "level": "surface",
+    "region": "Nairobi",
+    "op": "sum",
+    "over": "whole-area"
+   },
+   "tools": [
+    "hydroinquire",
+    "herbie_grib2",
+    "kerchunk_virtual"
+   ],
+   "hints": {
+    "window": {
+     "start": "2024-01-01",
+     "end": "2024-01-07"
+    },
+    "years": [
+     2024,
+     2024
+    ],
+    "months": null,
+    "day": null
+   }
+  },
+  {
+   "id": "s-gfs-1m",
+   "archive": "GFS (GRIB2)",
+   "scaling": {
+    "archive_key": "gfs",
+    "window": "1m",
+    "days": 31,
+    "start": "2024-01-01",
+    "end": "2024-01-31",
+    "phase_b": null
+   },
+   "table3": "Nairobi, 1m",
+   "question": "Total rainfall in Nairobi in January 2024",
+   "draft": {
+    "source": "gfs",
+    "variable": "APCP",
+    "level": "surface",
+    "region": "Nairobi",
+    "op": "sum",
+    "over": "whole-area"
+   },
+   "tools": [
+    "hydroinquire",
+    "herbie_grib2",
+    "kerchunk_virtual"
+   ]
+  },
+  {
+   "id": "s-gfs-3m",
+   "archive": "GFS (GRIB2)",
+   "scaling": {
+    "archive_key": "gfs",
+    "window": "3m",
+    "days": 91,
+    "start": "2024-01-01",
+    "end": "2024-03-31",
+    "phase_b": null
+   },
+   "table3": "Nairobi, 3m",
+   "question": "Total rainfall in Nairobi from January 2024 to March 2024",
+   "draft": {
+    "source": "gfs",
+    "variable": "APCP",
+    "level": "surface",
+    "region": "Nairobi",
+    "op": "sum",
+    "over": "whole-area"
+   },
+   "tools": [
+    "hydroinquire",
+    "herbie_grib2",
+    "kerchunk_virtual"
+   ]
+  },
+  {
+   "id": "s-gfs-1y",
+   "archive": "GFS (GRIB2)",
+   "scaling": {
+    "archive_key": "gfs",
+    "window": "1y",
+    "days": 366,
+    "start": "2024-01-01",
+    "end": "2024-12-31",
+    "phase_b": null
+   },
+   "table3": "Nairobi, 1y",
+   "question": "Total rainfall in Nairobi in 2024",
+   "draft": {
+    "source": "gfs",
+    "variable": "APCP",
+    "level": "surface",
+    "region": "Nairobi",
+    "op": "sum",
+    "over": "whole-area"
+   },
+   "tools": [
+    "hydroinquire",
+    "herbie_grib2",
+    "kerchunk_virtual"
+   ]
+  },
+  {
+   "id": "s-hrrr-1d",
+   "archive": "HRRR (GRIB2)",
+   "scaling": {
+    "archive_key": "hrrr",
+    "window": "1d",
+    "days": 1,
+    "start": "2024-01-01",
+    "end": "2024-01-01",
+    "phase_b": "q5"
+   },
+   "table3": "Iowa, 1d",
+   "question": "Total rainfall in Iowa on January 1, 2024",
+   "draft": {
+    "source": "hrrr",
+    "variable": "APCP",
+    "level": "surface",
+    "region": "Iowa",
+    "op": "sum",
+    "over": "whole-area"
+   },
+   "tools": [
+    "hydroinquire",
+    "herbie_grib2",
+    "kerchunk_virtual"
+   ]
+  },
+  {
+   "id": "s-hrrr-1w",
+   "archive": "HRRR (GRIB2)",
+   "scaling": {
+    "archive_key": "hrrr",
+    "window": "1w",
+    "days": 7,
+    "start": "2024-01-01",
+    "end": "2024-01-07",
+    "phase_b": null
+   },
+   "table3": "Iowa, 1w",
+   "question": "Total rainfall in Iowa in the first week of January 2024",
+   "draft": {
+    "source": "hrrr",
+    "variable": "APCP",
+    "level": "surface",
+    "region": "Iowa",
+    "op": "sum",
+    "over": "whole-area"
+   },
+   "tools": [
+    "hydroinquire",
+    "herbie_grib2",
+    "kerchunk_virtual"
+   ],
+   "hints": {
+    "window": {
+     "start": "2024-01-01",
+     "end": "2024-01-07"
+    },
+    "years": [
+     2024,
+     2024
+    ],
+    "months": null,
+    "day": null
+   }
+  },
+  {
+   "id": "s-hrrr-1m",
+   "archive": "HRRR (GRIB2)",
+   "scaling": {
+    "archive_key": "hrrr",
+    "window": "1m",
+    "days": 31,
+    "start": "2024-01-01",
+    "end": "2024-01-31",
+    "phase_b": null
+   },
+   "table3": "Iowa, 1m",
+   "question": "Total rainfall in Iowa in January 2024",
+   "draft": {
+    "source": "hrrr",
+    "variable": "APCP",
+    "level": "surface",
+    "region": "Iowa",
+    "op": "sum",
+    "over": "whole-area"
+   },
+   "tools": [
+    "hydroinquire",
+    "herbie_grib2",
+    "kerchunk_virtual"
+   ]
+  },
+  {
+   "id": "s-hrrr-3m",
+   "archive": "HRRR (GRIB2)",
+   "scaling": {
+    "archive_key": "hrrr",
+    "window": "3m",
+    "days": 91,
+    "start": "2024-01-01",
+    "end": "2024-03-31",
+    "phase_b": null
+   },
+   "table3": "Iowa, 3m",
+   "question": "Total rainfall in Iowa from January 2024 to March 2024",
+   "draft": {
+    "source": "hrrr",
+    "variable": "APCP",
+    "level": "surface",
+    "region": "Iowa",
+    "op": "sum",
+    "over": "whole-area"
+   },
+   "tools": [
+    "hydroinquire",
+    "herbie_grib2",
+    "kerchunk_virtual"
+   ]
+  },
+  {
+   "id": "s-hrrr-1y",
+   "archive": "HRRR (GRIB2)",
+   "scaling": {
+    "archive_key": "hrrr",
+    "window": "1y",
+    "days": 366,
+    "start": "2024-01-01",
+    "end": "2024-12-31",
+    "phase_b": null
+   },
+   "table3": "Iowa, 1y",
+   "question": "Total rainfall in Iowa in 2024",
+   "draft": {
+    "source": "hrrr",
+    "variable": "APCP",
+    "level": "surface",
+    "region": "Iowa",
+    "op": "sum",
+    "over": "whole-area"
+   },
+   "tools": [
+    "hydroinquire",
+    "herbie_grib2",
+    "kerchunk_virtual"
+   ]
+  }
+ ]
+}

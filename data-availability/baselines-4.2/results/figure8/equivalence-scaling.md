@@ -1,0 +1,83 @@
+# Equivalence report (scaling)
+
+Reference: HydroInquire's answer. Tolerance: relative 1e-5.
+
+- s-aorc-1d hydroinquire r2 vs r1: OK 0.0 
+- s-aorc-1d hydroinquire r3 vs r1: OK 0.0 
+- s-aorc-1d xarray_zarr r1: OK  max rel err 3.1183609330627645e-08   (hydroinquire 0.007212317548692226 vs 0.007212317773598326 kg/m^2)
+- s-aorc-1d xarray_zarr r2: OK  max rel err 3.1183609330627645e-08   (hydroinquire 0.007212317548692226 vs 0.007212317773598326 kg/m^2)
+- s-aorc-1d xarray_zarr r3: OK  max rel err 3.1183609330627645e-08   (hydroinquire 0.007212317548692226 vs 0.007212317773598326 kg/m^2)
+- s-aorc-1w hydroinquire r2 vs r1: OK 0.0 
+- s-aorc-1w hydroinquire r3 vs r1: OK 0.0 
+- s-aorc-1w xarray_zarr r1: OK  max rel err 3.21887423084581e-08   (hydroinquire 21.529659271240234 vs 21.52965996425291 kg/m^2)
+- s-aorc-1w xarray_zarr r2: OK  max rel err 3.21887423084581e-08   (hydroinquire 21.529659271240234 vs 21.52965996425291 kg/m^2)
+- s-aorc-1w xarray_zarr r3: OK  max rel err 3.21887423084581e-08   (hydroinquire 21.529659271240234 vs 21.52965996425291 kg/m^2)
+- s-aorc-1m hydroinquire r2 vs r1: OK 0.0 
+- s-aorc-1m hydroinquire r3 vs r1: OK 0.0 
+- s-aorc-1m xarray_zarr r1: OK  max rel err 1.7900510381617283e-08   (hydroinquire 70.90980529785156 vs 70.90980656717329 kg/m^2)
+- s-aorc-1m xarray_zarr r2: OK  max rel err 1.7900510381617283e-08   (hydroinquire 70.90980529785156 vs 70.90980656717329 kg/m^2)
+- s-aorc-1m xarray_zarr r3: OK  max rel err 1.7900510381617283e-08   (hydroinquire 70.90980529785156 vs 70.90980656717329 kg/m^2)
+- s-aorc-3m xarray_zarr r1: OK  max rel err 1.0996943010933843e-08   (hydroinquire 190.41102600097656 vs 190.41102390703736 kg/m^2)
+- s-aorc-1y xarray_zarr r1: OK  max rel err 1.252202761343236e-09   (hydroinquire 1032.06103515625 vs 1032.0610364485997 kg/m^2)
+- s-era5-1d hydroinquire r2 vs r1: OK 0.0 
+- s-era5-1d hydroinquire r3 vs r1: OK 0.0 
+- s-era5-1d xarray_zarr r1: OK  max rel err 0.0   (hydroinquire 296.1488952636719 vs 296.1488952636719 K)
+- s-era5-1d xarray_zarr r2: OK  max rel err 0.0   (hydroinquire 296.1488952636719 vs 296.1488952636719 K)
+- s-era5-1d xarray_zarr r3: OK  max rel err 0.0   (hydroinquire 296.1488952636719 vs 296.1488952636719 K)
+- s-era5-1w hydroinquire r2 vs r1: OK 0.0 
+- s-era5-1w hydroinquire r3 vs r1: OK 0.0 
+- s-era5-1w xarray_zarr r1: OK  max rel err 0.0   (hydroinquire 303.3171081542969 vs 303.3171081542969 K)
+- s-era5-1w xarray_zarr r2: OK  max rel err 0.0   (hydroinquire 303.3171081542969 vs 303.3171081542969 K)
+- s-era5-1w xarray_zarr r3: OK  max rel err 0.0   (hydroinquire 303.3171081542969 vs 303.3171081542969 K)
+- s-era5-1m hydroinquire r2 vs r1: OK 0.0 
+- s-era5-1m hydroinquire r3 vs r1: OK 0.0 
+- s-era5-1m xarray_zarr r1: OK  max rel err 0.0   (hydroinquire 305.9218444824219 vs 305.9218444824219 K)
+- s-era5-1m xarray_zarr r2: OK  max rel err 0.0   (hydroinquire 305.9218444824219 vs 305.9218444824219 K)
+- s-era5-1m xarray_zarr r3: OK  max rel err 0.0   (hydroinquire 305.9218444824219 vs 305.9218444824219 K)
+- s-gfs-1d hydroinquire r2 vs r1: OK 0.0 
+- s-gfs-1d hydroinquire r3 vs r1: OK 0.0 
+- s-gfs-1d herbie_grib2 r1: OK  max rel err 0.0   (hydroinquire 6.40625 vs 6.40625 mm)
+- s-gfs-1d herbie_grib2 r2: OK  max rel err 0.0   (hydroinquire 6.40625 vs 6.40625 mm)
+- s-gfs-1d herbie_grib2 r3: OK  max rel err 0.0   (hydroinquire 6.40625 vs 6.40625 mm)
+- s-gfs-1d kerchunk_virtual r1: OK  max rel err 0.0   (hydroinquire 6.40625 vs 6.40625 mm)
+- s-gfs-1d kerchunk_virtual r2: OK  max rel err 0.0   (hydroinquire 6.40625 vs 6.40625 mm)
+- s-gfs-1d kerchunk_virtual r3: OK  max rel err 0.0   (hydroinquire 6.40625 vs 6.40625 mm)
+- s-gfs-1w hydroinquire r2 vs r1: OK 0.0 
+- s-gfs-1w hydroinquire r3 vs r1: OK 0.0 
+- s-gfs-1w herbie_grib2 r1: OK  max rel err 0.0   (hydroinquire 41.875 vs 41.875 mm)
+- s-gfs-1w herbie_grib2 r2: OK  max rel err 0.0   (hydroinquire 41.875 vs 41.875 mm)
+- s-gfs-1w herbie_grib2 r3: OK  max rel err 0.0   (hydroinquire 41.875 vs 41.875 mm)
+- s-gfs-1w kerchunk_virtual r1: OK  max rel err 0.0   (hydroinquire 41.875 vs 41.875 mm)
+- s-gfs-1w kerchunk_virtual r2: OK  max rel err 0.0   (hydroinquire 41.875 vs 41.875 mm)
+- s-gfs-1w kerchunk_virtual r3: OK  max rel err 0.0   (hydroinquire 41.875 vs 41.875 mm)
+- s-gfs-1m hydroinquire r2 vs r1: OK 0.0 
+- s-gfs-1m hydroinquire r3 vs r1: OK 0.0 
+- s-gfs-1m herbie_grib2 r1: OK  max rel err 0.0   (hydroinquire 152.84375 vs 152.84375 mm)
+- s-gfs-1m herbie_grib2 r2: OK  max rel err 0.0   (hydroinquire 152.84375 vs 152.84375 mm)
+- s-gfs-1m herbie_grib2 r3: OK  max rel err 0.0   (hydroinquire 152.84375 vs 152.84375 mm)
+- s-gfs-1m kerchunk_virtual r1: OK  max rel err 0.0   (hydroinquire 152.84375 vs 152.84375 mm)
+- s-gfs-1m kerchunk_virtual r2: OK  max rel err 0.0   (hydroinquire 152.84375 vs 152.84375 mm)
+- s-gfs-1m kerchunk_virtual r3: OK  max rel err 0.0   (hydroinquire 152.84375 vs 152.84375 mm)
+- s-gfs-3m herbie_grib2 r1: OK  max rel err 0.0   (hydroinquire 277.375 vs 277.375 mm)
+- s-gfs-3m kerchunk_virtual r1: OK  max rel err 0.0   (hydroinquire 277.375 vs 277.375 mm)
+- s-hrrr-1d hydroinquire r2 vs r1: OK 0.0 
+- s-hrrr-1d hydroinquire r3 vs r1: OK 0.0 
+- s-hrrr-1d herbie_grib2 r1: OK  max rel err 6.420126179900966e-08   (hydroinquire 0.07705584913492203 vs 0.07705584418783928 mm)
+- s-hrrr-1d herbie_grib2 r2: OK  max rel err 6.420126179900966e-08   (hydroinquire 0.07705584913492203 vs 0.07705584418783928 mm)
+- s-hrrr-1d herbie_grib2 r3: OK  max rel err 6.420126179900966e-08   (hydroinquire 0.07705584913492203 vs 0.07705584418783928 mm)
+- s-hrrr-1d kerchunk_virtual r1: OK  max rel err 5.3791029502144326e-08   (hydroinquire 0.07705584913492203 vs 0.07705584499000857 mm)
+- s-hrrr-1d kerchunk_virtual r2: OK  max rel err 5.3791029502144326e-08   (hydroinquire 0.07705584913492203 vs 0.07705584499000857 mm)
+- s-hrrr-1d kerchunk_virtual r3: OK  max rel err 5.3791029502144326e-08   (hydroinquire 0.07705584913492203 vs 0.07705584499000857 mm)
+- s-hrrr-1w hydroinquire r2 vs r1: OK 0.0 
+- s-hrrr-1w hydroinquire r3 vs r1: OK 0.0 
+- s-hrrr-1w herbie_grib2 r1: OK  max rel err 2.1921094569155525e-08   (hydroinquire 2.9483795166015625 vs 2.9483794519698563 mm)
+- s-hrrr-1w herbie_grib2 r2: OK  max rel err 2.1921094569155525e-08   (hydroinquire 2.9483795166015625 vs 2.9483794519698563 mm)
+- s-hrrr-1w herbie_grib2 r3: OK  max rel err 2.1921094569155525e-08   (hydroinquire 2.9483795166015625 vs 2.9483794519698563 mm)
+- s-hrrr-1w kerchunk_virtual r1: OK  max rel err 1.5409817977696714e-08   (hydroinquire 2.9483795166015625 vs 2.948379471167571 mm)
+- s-hrrr-1w kerchunk_virtual r2: OK  max rel err 1.5409817977696714e-08   (hydroinquire 2.9483795166015625 vs 2.948379471167571 mm)
+- s-hrrr-1w kerchunk_virtual r3: OK  max rel err 1.5409817977696714e-08   (hydroinquire 2.9483795166015625 vs 2.948379471167571 mm)
+- s-hrrr-1m hydroinquire r2 vs r1: OK 0.0 
+- s-hrrr-1m hydroinquire r3 vs r1: OK 0.0 
+- s-hrrr-1m kerchunk_virtual r1: OK  max rel err 9.971253950497465e-10   (hydroinquire 11.27810001373291 vs 11.27810002497859 mm)
+- s-hrrr-1m kerchunk_virtual r2: OK  max rel err 9.971253950497465e-10   (hydroinquire 11.27810001373291 vs 11.27810002497859 mm)
+- s-hrrr-1m kerchunk_virtual r3: OK  max rel err 9.971253950497465e-10   (hydroinquire 11.27810001373291 vs 11.27810002497859 mm)

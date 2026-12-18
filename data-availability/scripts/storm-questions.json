@@ -1,0 +1,10 @@
+{
+  "note": "q11: the storm study's Phoenix question, word for word. It names no dataset, so the Gemini-alone instruction does not name one either.",
+  "questions": [
+    {
+      "id": "q11",
+      "question": "How many thunderstorm days, with a wind gust of at least 15 m/s and at least 20 mm of rain on the same day, did Phoenix have within 25 km of its centre each May to September from 2015 to 2023, and did NOAA report them?",
+      "data": "with publicly available weather and climate data."
+    }
+  ]
+}

@@ -1,0 +1,295 @@
+{
+    "metadata": {
+        ".zattrs": {
+            "Conventions": "CF-1.7 CMIP-6.2",
+            "activity_id": "CMIP",
+            "branch_method": "standard",
+            "branch_time_in_child": 674885.0,
+            "branch_time_in_parent": 219000.0,
+            "case_id": "15",
+            "cesm_casename": "b.e21.BHIST.f09_g17.CMIP6-historical.001",
+            "contact": "cesm_cmip6@ucar.edu",
+            "coordinates": "lat_bnds time_bnds lon_bnds",
+            "creation_date": "2019-01-16T23:34:05Z",
+            "data_specs_version": "01.00.29",
+            "experiment": "all-forcing simulation of the recent past",
+            "experiment_id": "historical",
+            "external_variables": "areacella",
+            "forcing_index": 1,
+            "frequency": "mon",
+            "further_info_url": "https://furtherinfo.es-doc.org/CMIP6.NCAR.CESM2.historical.none.r1i1p1f1",
+            "grid": "native 0.9x1.25 finite volume grid (192x288 latxlon)",
+            "grid_label": "gn",
+            "initialization_index": 1,
+            "institution": "National Center for Atmospheric Research, Climate and Global Dynamics Laboratory, 1850 Table Mesa Drive, Boulder, CO 80305, USA",
+            "institution_id": "NCAR",
+            "license": "CMIP6 model data produced by <The National Center for Atmospheric Research> is licensed under a Creative Commons Attribution-[]ShareAlike 4.0 International License (https://creativecommons.org/licenses/). Consult https://pcmdi.llnl.gov/CMIP6/TermsOfUse for terms of use governing CMIP6 output, including citation requirements and proper acknowledgment. Further information about this data, including some limitations, can be found via the further_info_url (recorded as a global attribute in this file)[]. The data producers and data providers make no warranty, either express or implied, including, but not limited to, warranties of merchantability and fitness for a particular purpose. All liabilities arising from the supply of the information (including any liability arising in negligence) are excluded to the fullest extent permitted by law.",
+            "mip_era": "CMIP6",
+            "model_doi_url": "https://doi.org/10.5065/D67H1H0V",
+            "nominal_resolution": "100 km",
+            "parent_activity_id": "CMIP",
+            "parent_experiment_id": "piControl",
+            "parent_mip_era": "CMIP6",
+            "parent_source_id": "CESM2",
+            "parent_time_units": "days since 0001-01-01 00:00:00",
+            "parent_variant_label": "r1i1p1f1",
+            "physics_index": 1,
+            "product": "model-output",
+            "realization_index": 1,
+            "realm": "atmos",
+            "source": "CESM2 (2017): atmosphere: CAM6 (0.9x1.25 finite volume grid; 288 x 192 longitude/latitude; 32 levels; top level 2.25 mb); ocean: POP2 (320x384 longitude/latitude; 60 levels; top grid cell 0-10 m); sea_ice: CICE5.1 (same grid as ocean); land: CLM5 0.9x1.25 finite volume grid; 288 x 192 longitude/latitude; 32 levels; top level 2.25 mb); aerosol: MAM4 (0.9x1.25 finite volume grid; 288 x 192 longitude/latitude; 32 levels; top level 2.25 mb); atmoschem: MAM4 (0.9x1.25 finite volume grid; 288 x 192 longitude/latitude; 32 levels; top level 2.25 mb); landIce: CISM2.1; ocnBgchem: MARBL (320x384 longitude/latitude; 60 levels; top grid cell 0-10 m)",
+            "source_id": "CESM2",
+            "source_type": "AOGCM BGC",
+            "sub_experiment": "none",
+            "sub_experiment_id": "none",
+            "table_id": "Amon",
+            "tracking_id": "hdl:21.14100/d9a7225a-49c3-4470-b7ab-a8180926f839",
+            "variable_id": "tas",
+            "variant_info": "CMIP6 20th century experiments (1850-2014) with CAM6, interactive land (CLM5), coupled ocean (POP2) with biogeochemistry (MARBL), interactive sea ice (CICE5.1), and non-evolving land ice (CISM2.1)\r\n",
+            "variant_label": "r1i1p1f1",
+            "status": "2019-10-25;created;by nhn2@columbia.edu",
+            "netcdf_tracking_ids": "hdl:21.14100/d9a7225a-49c3-4470-b7ab-a8180926f839",
+            "version_id": "v20190308"
+        },
+        ".zgroup": {
+            "zarr_format": 2
+        },
+        "lat/.zarray": {
+            "chunks": [
+                192
+            ],
+            "compressor": {
+                "blocksize": 0,
+                "clevel": 5,
+                "cname": "lz4",
+                "id": "blosc",
+                "shuffle": 1
+            },
+            "dtype": "<f8",
+            "fill_value": "NaN",
+            "filters": null,
+            "order": "C",
+            "shape": [
+                192
+            ],
+            "zarr_format": 2
+        },
+        "lat/.zattrs": {
+            "_ARRAY_DIMENSIONS": [
+                "lat"
+            ],
+            "axis": "Y",
+            "bounds": "lat_bnds",
+            "standard_name": "latitude",
+            "title": "Latitude",
+            "type": "double",
+            "units": "degrees_north",
+            "valid_max": 90.0,
+            "valid_min": -90.0
+        },
+        "lat_bnds/.zarray": {
+            "chunks": [
+                192,
+                2
+            ],
+            "compressor": {
+                "blocksize": 0,
+                "clevel": 5,
+                "cname": "lz4",
+                "id": "blosc",
+                "shuffle": 1
+            },
+            "dtype": "<f4",
+            "fill_value": "NaN",
+            "filters": null,
+            "order": "C",
+            "shape": [
+                192,
+                2
+            ],
+            "zarr_format": 2
+        },
+        "lat_bnds/.zattrs": {
+            "_ARRAY_DIMENSIONS": [
+                "lat",
+                "nbnd"
+            ],
+            "units": "degrees_north"
+        },
+        "lon/.zarray": {
+            "chunks": [
+                288
+            ],
+            "compressor": {
+                "blocksize": 0,
+                "clevel": 5,
+                "cname": "lz4",
+                "id": "blosc",
+                "shuffle": 1
+            },
+            "dtype": "<f8",
+            "fill_value": "NaN",
+            "filters": null,
+            "order": "C",
+            "shape": [
+                288
+            ],
+            "zarr_format": 2
+        },
+        "lon/.zattrs": {
+            "_ARRAY_DIMENSIONS": [
+                "lon"
+            ],
+            "axis": "X",
+            "bounds": "lon_bnds",
+            "standard_name": "longitude",
+            "title": "Longitude",
+            "type": "double",
+            "units": "degrees_east",
+            "valid_max": 360.0,
+            "valid_min": 0.0
+        },
+        "lon_bnds/.zarray": {
+            "chunks": [
+                288,
+                2
+            ],
+            "compressor": {
+                "blocksize": 0,
+                "clevel": 5,
+                "cname": "lz4",
+                "id": "blosc",
+                "shuffle": 1
+            },
+            "dtype": "<f4",
+            "fill_value": "NaN",
+            "filters": null,
+            "order": "C",
+            "shape": [
+                288,
+                2
+            ],
+            "zarr_format": 2
+        },
+        "lon_bnds/.zattrs": {
+            "_ARRAY_DIMENSIONS": [
+                "lon",
+                "nbnd"
+            ],
+            "units": "degrees_east"
+        },
+        "tas/.zarray": {
+            "chunks": [
+                600,
+                192,
+                288
+            ],
+            "compressor": {
+                "blocksize": 0,
+                "clevel": 5,
+                "cname": "lz4",
+                "id": "blosc",
+                "shuffle": 1
+            },
+            "dtype": "<f4",
+            "fill_value": 1.0000000200408773e+20,
+            "filters": null,
+            "order": "C",
+            "shape": [
+                1980,
+                192,
+                288
+            ],
+            "zarr_format": 2
+        },
+        "tas/.zattrs": {
+            "_ARRAY_DIMENSIONS": [
+                "time",
+                "lat",
+                "lon"
+            ],
+            "cell_measures": "area: areacella",
+            "cell_methods": "area: time: mean",
+            "comment": "near-surface (usually, 2 meter) air temperature",
+            "description": "near-surface (usually, 2 meter) air temperature",
+            "frequency": "mon",
+            "id": "tas",
+            "long_name": "Near-Surface Air Temperature",
+            "mipTable": "Amon",
+            "out_name": "tas",
+            "prov": "Amon ((isd.003))",
+            "realm": "atmos",
+            "standard_name": "air_temperature",
+            "time": "time",
+            "time_label": "time-mean",
+            "time_title": "Temporal mean",
+            "title": "Near-Surface Air Temperature",
+            "type": "real",
+            "units": "K",
+            "variable_id": "tas"
+        },
+        "time/.zarray": {
+            "chunks": [
+                1980
+            ],
+            "compressor": {
+                "blocksize": 0,
+                "clevel": 5,
+                "cname": "lz4",
+                "id": "blosc",
+                "shuffle": 1
+            },
+            "dtype": "<f8",
+            "fill_value": "NaN",
+            "filters": null,
+            "order": "C",
+            "shape": [
+                1980
+            ],
+            "zarr_format": 2
+        },
+        "time/.zattrs": {
+            "_ARRAY_DIMENSIONS": [
+                "time"
+            ],
+            "axis": "T",
+            "bounds": "time_bnds",
+            "calendar": "noleap",
+            "standard_name": "time",
+            "title": "time",
+            "type": "double",
+            "units": "days since 0001-01-01"
+        },
+        "time_bnds/.zarray": {
+            "chunks": [
+                1980,
+                2
+            ],
+            "compressor": {
+                "blocksize": 0,
+                "clevel": 5,
+                "cname": "lz4",
+                "id": "blosc",
+                "shuffle": 1
+            },
+            "dtype": "<f8",
+            "fill_value": "NaN",
+            "filters": null,
+            "order": "C",
+            "shape": [
+                1980,
+                2
+            ],
+            "zarr_format": 2
+        },
+        "time_bnds/.zattrs": {
+            "_ARRAY_DIMENSIONS": [
+                "time",
+                "nbnd"
+            ],
+            "calendar": "noleap",
+            "units": "days since 0001-01-01"
+        }
+    },
+    "zarr_consolidated_format": 1
+}

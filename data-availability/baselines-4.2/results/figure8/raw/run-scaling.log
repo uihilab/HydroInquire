@@ -1,0 +1,366 @@
+[23:54:21] run_scaling 20261025T235421: cap 2.0 GB / 15.0 min, rounds 3, tools ['hydroinquire', 'xarray_zarr', 'herbie_grib2', 'kerchunk_virtual']
+[23:54:21] idle NIC sample for 60 s (no other job from this harness is running)
+[23:55:21] idle traffic: 1272.4 kB in 60 s (21.15 kB/s); per NIC {'adapter 2': 13549, 'adapter 3': 0, 'adapter 4': 0, 'Ethernet': 1258843, 'Wi-Fi': 0, 'Local Area Connection* 9': 0, 'Local Area Connection* 10': 0, 'adapter 5': 0}
+[23:55:21] === s-aorc-1d: Total rainfall in New Orleans on January 1, 2023 (1 d, 3 run(s) per tool) ===
+[23:55:25]   plan-only s-aorc-1d: {"chunks": 1, "requests": 1, "bytes_compressed": 6291456, "bytes_whole_chunks": 6291456, "bytes_decoded": 9437184, "seconds": 0.16442207999999997, "gate": {"verdict": "ok", "reason": null, "seconds": 0.16442207999999997, "memory_bytes": null}}
+[23:55:25] DECISION s-aorc-1d hydroinquire: RUN  units=1  expected bytes=6.3 MB  expected time=n/a  cap 2.0 GB / 15.0 min gate=ok card_seconds=0.16442207999999997  | within the cap (1-day cell: the first window, no shorter window to extrapolate from)
+[23:55:25] DECISION s-aorc-1d xarray_zarr: RUN  units=1  expected bytes=n/a  expected time=n/a  cap 2.0 GB / 15.0 min  | within the cap (1-day cell: the first window, no shorter window to extrapolate from)
+[23:55:25]   hydroinquire            s-aorc-1d r1: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[23:55:32]     -> ok  process wall 7.1s  nic 0.8 MB
+[23:55:32]   xarray_zarr       s-aorc-1d r1: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[23:55:35]     -> ok  process wall 3.4s  nic 0.6 MB
+[23:55:35]   xarray_zarr       s-aorc-1d r2: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[23:55:39]     -> ok  process wall 3.4s  nic 0.6 MB
+[23:55:39]   hydroinquire            s-aorc-1d r2: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[23:55:46]     -> ok  process wall 7.0s  nic 1.5 MB
+[23:55:46]   hydroinquire            s-aorc-1d r3: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[23:55:53]     -> ok  process wall 7.3s  nic 0.7 MB
+[23:55:53]   xarray_zarr       s-aorc-1d r3: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[23:55:57]     -> ok  process wall 3.5s  nic 0.6 MB
+[23:55:57]   MEASURED s-aorc-1d hydroinquire: n=3 time=7.0 s client bytes=0.2 MB wire=0.7 MB
+[23:55:57]   MEASURED s-aorc-1d xarray_zarr: n=3 time=3.1 s client bytes=0.3 MB wire=0.6 MB
+[23:55:57] === s-aorc-1w: Total rainfall in New Orleans in the first week of January 2023 (7 d, 3 run(s) per tool) ===
+[23:56:01]   plan-only s-aorc-1w: {"chunks": 2, "requests": 2, "bytes_compressed": 12582912, "bytes_whole_chunks": 12582912, "bytes_decoded": 18874368, "seconds": 0.32884415999999994, "gate": {"verdict": "ok", "reason": null, "seconds": 0.32884415999999994, "memory_bytes": null}}
+[23:56:01] DECISION s-aorc-1w hydroinquire: RUN  units=2  expected bytes=12.6 MB  expected time=49.1 s (0.8 min)  cap 2.0 GB / 15.0 min gate=ok card_seconds=0.32884415999999994  | within the cap
+[23:56:01] DECISION s-aorc-1w xarray_zarr: RUN  units=2  expected bytes=0.7 MB  expected time=21.6 s (0.4 min)  cap 2.0 GB / 15.0 min  | within the cap
+[23:56:01]   hydroinquire            s-aorc-1w r1: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[23:56:08]     -> ok  process wall 7.2s  nic 0.9 MB
+[23:56:08]   xarray_zarr       s-aorc-1w r1: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[23:56:11]     -> ok  process wall 3.5s  nic 0.7 MB
+[23:56:11]   xarray_zarr       s-aorc-1w r2: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[23:56:15]     -> ok  process wall 3.5s  nic 0.7 MB
+[23:56:15]   hydroinquire            s-aorc-1w r2: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[23:56:22]     -> ok  process wall 7.3s  nic 0.8 MB
+[23:56:22]   hydroinquire            s-aorc-1w r3: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[23:56:29]     -> ok  process wall 7.1s  nic 0.8 MB
+[23:56:29]   xarray_zarr       s-aorc-1w r3: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[23:56:33]     -> ok  process wall 3.5s  nic 0.7 MB
+[23:56:33]   MEASURED s-aorc-1w hydroinquire: n=3 time=7.1 s client bytes=0.3 MB wire=0.8 MB
+[23:56:33]   MEASURED s-aorc-1w xarray_zarr: n=3 time=3.1 s client bytes=0.4 MB wire=0.7 MB
+[23:56:33] === s-aorc-1m: Total rainfall in New Orleans in January 2023 (31 d, 3 run(s) per tool) ===
+[23:56:36]   plan-only s-aorc-1m: {"chunks": 6, "requests": 6, "bytes_compressed": 37748736, "bytes_whole_chunks": 37748736, "bytes_decoded": 56623104, "seconds": 0.9865324799999999, "gate": {"verdict": "ok", "reason": null, "seconds": 0.9865324799999999, "memory_bytes": null}}
+[23:56:36] DECISION s-aorc-1m hydroinquire: RUN  units=6  expected bytes=37.7 MB  expected time=7.7 s (0.1 min)  cap 2.0 GB / 15.0 min gate=ok card_seconds=0.9865324799999999  | within the cap
+[23:56:36] DECISION s-aorc-1m xarray_zarr: RUN  units=6  expected bytes=1.3 MB  expected time=3.3 s (0.1 min)  cap 2.0 GB / 15.0 min  | within the cap
+[23:56:36]   hydroinquire            s-aorc-1m r1: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[23:56:44]     -> ok  process wall 7.3s  nic 1.6 MB
+[23:56:44]   xarray_zarr       s-aorc-1m r1: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[23:56:47]     -> ok  process wall 3.5s  nic 1.4 MB
+[23:56:47]   xarray_zarr       s-aorc-1m r2: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[23:56:51]     -> ok  process wall 3.4s  nic 1.4 MB
+[23:56:51]   hydroinquire            s-aorc-1m r2: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[23:56:58]     -> ok  process wall 7.2s  nic 1.5 MB
+[23:56:58]   hydroinquire            s-aorc-1m r3: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[23:57:05]     -> ok  process wall 7.0s  nic 1.5 MB
+[23:57:05]   xarray_zarr       s-aorc-1m r3: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[23:57:09]     -> ok  process wall 3.5s  nic 1.4 MB
+[23:57:09]   MEASURED s-aorc-1m hydroinquire: n=3 time=7.2 s client bytes=1.0 MB wire=1.5 MB
+[23:57:09]   MEASURED s-aorc-1m xarray_zarr: n=3 time=3.1 s client bytes=1.1 MB wire=1.4 MB
+[23:57:09] === s-aorc-3m: Total rainfall in New Orleans from January 2023 to March 2023 (90 d, 1 run(s) per tool) ===
+[23:57:12]   plan-only s-aorc-3m: {"chunks": 15, "requests": 15, "bytes_compressed": 94371840, "bytes_whole_chunks": 94371840, "bytes_decoded": 141557760, "seconds": 2.4663312, "gate": {"verdict": "ok", "reason": null, "seconds": 2.4663312, "memory_bytes": null}}
+[23:57:12] DECISION s-aorc-3m hydroinquire: RUN  units=15  expected bytes=94.4 MB  expected time=7.4 s (0.1 min)  cap 2.0 GB / 15.0 min gate=ok card_seconds=2.4663312  | within the cap
+[23:57:12] DECISION s-aorc-3m xarray_zarr: RUN  units=15  expected bytes=2.8 MB  expected time=3.1 s (0.1 min)  cap 2.0 GB / 15.0 min  | within the cap
+[23:57:12]   hydroinquire            s-aorc-3m r1: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[23:57:20]     -> ok  process wall 7.4s  nic 2.6 MB
+[23:57:20]   xarray_zarr       s-aorc-3m r1: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[23:57:23]     -> ok  process wall 3.6s  nic 2.9 MB
+[23:57:23]   MEASURED s-aorc-3m hydroinquire: n=1 time=7.4 s client bytes=2.0 MB wire=2.6 MB
+[23:57:23]   MEASURED s-aorc-3m xarray_zarr: n=1 time=3.2 s client bytes=2.2 MB wire=2.8 MB
+[23:57:23] === s-aorc-1y: Total rainfall in New Orleans in 2023 (365 d, 1 run(s) per tool) ===
+[23:57:27]   plan-only s-aorc-1y: {"chunks": 61, "requests": 61, "bytes_compressed": 383778816, "bytes_whole_chunks": 383778816, "bytes_decoded": 575668224, "seconds": 10.029746880000001, "gate": {"verdict": "ok", "reason": null, "seconds": 10.029746880000001, "memory_bytes": null}}
+[23:57:27] DECISION s-aorc-1y hydroinquire: RUN  units=61  expected bytes=383.8 MB  expected time=8.2 s (0.1 min)  cap 2.0 GB / 15.0 min gate=ok card_seconds=10.029746880000001  | within the cap
+[23:57:27] DECISION s-aorc-1y xarray_zarr: RUN  units=61  expected bytes=8.8 MB  expected time=3.4 s (0.1 min)  cap 2.0 GB / 15.0 min  | within the cap
+[23:57:27]   hydroinquire            s-aorc-1y r1: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[23:57:35]     -> ok  process wall 7.8s  nic 10.1 MB
+[23:57:35]   xarray_zarr       s-aorc-1y r1: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[23:57:39]     -> ok  process wall 4.0s  nic 9.9 MB
+[23:57:39]   MEASURED s-aorc-1y hydroinquire: n=1 time=7.7 s client bytes=9.1 MB wire=10.1 MB
+[23:57:39]   MEASURED s-aorc-1y xarray_zarr: n=1 time=3.7 s client bytes=9.2 MB wire=9.9 MB
+[23:57:39] === s-era5-1d: Maximum temperature in Paris on July 1, 2023 (1 d, 3 run(s) per tool) ===
+[23:57:40]   plan-only s-era5-1d: {"chunks": 24, "requests": 24, "bytes_compressed": 8305920, "bytes_whole_chunks": 66447360, "bytes_decoded": 99671040, "seconds": 1.9381247999999998, "gate": {"verdict": "ok", "reason": null, "seconds": 1.9381247999999998, "memory_bytes": null}}
+[23:57:40] DECISION s-era5-1d hydroinquire: RUN  units=24  expected bytes=8.3 MB  expected time=n/a  cap 2.0 GB / 15.0 min gate=ok card_seconds=1.9381247999999998  | within the cap (1-day cell: the first window, no shorter window to extrapolate from)
+[23:57:40] DECISION s-era5-1d xarray_zarr: RUN  units=24  expected bytes=n/a  expected time=n/a  cap 2.0 GB / 15.0 min  | within the cap (1-day cell: the first window, no shorter window to extrapolate from)
+[23:57:40]   hydroinquire            s-era5-1d r1: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[23:57:43]     -> ok  process wall 2.7s  nic 8.5 MB
+[23:57:43]   xarray_zarr       s-era5-1d r1: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[23:57:47]     -> ok  process wall 3.5s  nic 58.7 MB
+[23:57:47]   xarray_zarr       s-era5-1d r2: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[23:57:50]     -> ok  process wall 3.3s  nic 58.7 MB
+[23:57:50]   hydroinquire            s-era5-1d r2: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[23:57:53]     -> ok  process wall 2.9s  nic 8.4 MB
+[23:57:53]   hydroinquire            s-era5-1d r3: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[23:57:56]     -> ok  process wall 2.5s  nic 9.1 MB
+[23:57:56]   xarray_zarr       s-era5-1d r3: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[23:57:59]     -> ok  process wall 3.3s  nic 58.7 MB
+[23:57:59]   MEASURED s-era5-1d hydroinquire: n=3 time=2.7 s client bytes=7.4 MB wire=8.4 MB
+[23:57:59]   MEASURED s-era5-1d xarray_zarr: n=3 time=3.0 s client bytes=56.2 MB wire=58.7 MB
+[23:57:59] === s-era5-1w: Maximum temperature in Paris in the first week of July 2023 (7 d, 3 run(s) per tool) ===
+[23:58:01]   plan-only s-era5-1w: {"chunks": 168, "requests": 168, "bytes_compressed": 58141440, "bytes_whole_chunks": 465131520, "bytes_decoded": 697697280, "seconds": 13.5668736, "gate": {"verdict": "ok", "reason": null, "seconds": 13.5668736, "memory_bytes": null}}
+[23:58:01] DECISION s-era5-1w hydroinquire: RUN  units=168  expected bytes=58.1 MB  expected time=18.7 s (0.3 min)  cap 2.0 GB / 15.0 min gate=ok card_seconds=13.5668736  | within the cap
+[23:58:01] DECISION s-era5-1w xarray_zarr: RUN  units=168  expected bytes=393.3 MB  expected time=20.9 s (0.3 min)  cap 2.0 GB / 15.0 min  | within the cap
+[23:58:01]   hydroinquire            s-era5-1w r1: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[23:58:05]     -> ok  process wall 4.3s  nic 54.9 MB
+[23:58:05]   xarray_zarr       s-era5-1w r1: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[23:58:13]     -> ok  process wall 7.8s  nic 407.0 MB
+[23:58:13]   xarray_zarr       s-era5-1w r2: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[23:58:21]     -> ok  process wall 7.8s  nic 407.3 MB
+[23:58:21]   hydroinquire            s-era5-1w r2: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[23:58:25]     -> ok  process wall 4.3s  nic 55.6 MB
+[23:58:25]   hydroinquire            s-era5-1w r3: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[23:58:30]     -> ok  process wall 4.8s  nic 55.0 MB
+[23:58:30]   xarray_zarr       s-era5-1w r3: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[23:58:37]     -> ok  process wall 7.7s  nic 407.0 MB
+[23:58:37]   MEASURED s-era5-1w hydroinquire: n=3 time=4.2 s client bytes=51.7 MB wire=54.9 MB
+[23:58:37]   MEASURED s-era5-1w xarray_zarr: n=3 time=7.5 s client bytes=391.0 MB wire=407.0 MB
+[23:58:37] === s-era5-1m: Maximum temperature in Paris in July 2023 (31 d, 3 run(s) per tool) ===
+[23:58:39]   plan-only s-era5-1m: {"chunks": 744, "requests": 744, "bytes_compressed": 257483520, "bytes_whole_chunks": 2059868160, "bytes_decoded": 3089802240, "seconds": 60.081868799999995, "gate": {"verdict": "offer", "reason": "This reads 744 chunks and decodes 3.1 GB. Expect 60 seconds.", "seconds": 60.081868799999995, "memory_bytes": null}}
+[23:58:39] DECISION s-era5-1m hydroinquire: RUN  units=744  expected bytes=257.5 MB  expected time=10.4 s (0.2 min)  cap 2.0 GB / 15.0 min gate=offer card_seconds=60.081868799999995  | within the cap; the gate only OFFERED it (This reads 744 chunks and decodes 3.1 GB. Expect 60 seconds.) - run because the cap allows it
+[23:58:39] DECISION s-era5-1m xarray_zarr: RUN  units=744  expected bytes=1731.6 MB  expected time=25.3 s (0.4 min)  cap 2.0 GB / 15.0 min  | within the cap
+[23:58:39]   hydroinquire            s-era5-1m r1: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[23:58:53]     -> ok  process wall 14.5s  nic 240.9 MB
+[23:58:53]   xarray_zarr       s-era5-1m r1: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[23:59:19]     -> ok  process wall 25.9s  nic 1799.4 MB
+[23:59:19]   xarray_zarr       s-era5-1m r2: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[23:59:46]     -> ok  process wall 26.7s  nic 1799.6 MB
+[23:59:46]   hydroinquire            s-era5-1m r2: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[23:59:59]     -> ok  process wall 13.0s  nic 240.3 MB
+[23:59:59]   hydroinquire            s-era5-1m r3: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[00:00:13]     -> ok  process wall 14.0s  nic 241.0 MB
+[00:00:13]   xarray_zarr       s-era5-1m r3: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[00:00:39]     -> ok  process wall 25.8s  nic 1799.4 MB
+[00:00:39]   MEASURED s-era5-1m hydroinquire: n=3 time=13.9 s client bytes=228.7 MB wire=240.3 MB
+[00:00:39]   MEASURED s-era5-1m xarray_zarr: n=3 time=25.5 s client bytes=1729.3 MB wire=1799.4 MB
+[00:00:39] === s-era5-3m: Maximum temperature in Paris from July 2023 to September 2023 (92 d, 1 run(s) per tool) ===
+[00:00:40]   plan-only s-era5-3m: {"chunks": 2208, "requests": 2208, "bytes_compressed": 764144640, "bytes_whole_chunks": 6113157120, "bytes_decoded": 9169735680, "seconds": 178.3074816, "gate": {"verdict": "offer", "reason": "This reads 2,208 chunks and decodes 9.2 GB. Expect about 3 minutes.", "seconds": 178.3074816, "memory_bytes": null}}
+[00:00:40] DECISION s-era5-3m hydroinquire: RUN  units=2208  expected bytes=764.1 MB  expected time=37.2 s (0.6 min)  cap 2.0 GB / 15.0 min gate=offer card_seconds=178.3074816  | within the cap; the gate only OFFERED it (This reads 2,208 chunks and decodes 9.2 GB. Expect about 3 minutes.) - run because the cap allows it
+[00:00:40] DECISION s-era5-3m xarray_zarr: EXTRAPOLATE  units=2208  expected bytes=5132.1 MB  expected time=71.4 s (1.2 min)  cap 2.0 GB / 15.0 min  | bytes 5.13 GB > 2.0 GB
+[00:00:40]   hydroinquire            s-era5-3m r1: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[00:01:17]     -> ok  process wall 37.8s  nic 709.3 MB
+[00:01:17]   MEASURED s-era5-3m hydroinquire: n=1 time=37.7 s client bytes=676.4 MB wire=709.3 MB
+[00:01:17] === s-era5-1y: Maximum temperature in Paris from July 2023 to June 2024 (366 d, 1 run(s) per tool) ===
+[00:01:19]   plan-only s-era5-1y: {"chunks": 8784, "requests": 8784, "bytes_compressed": 3039966720, "bytes_whole_chunks": 24319733760, "bytes_decoded": 36479600640, "seconds": 709.3536767999999, "gate": {"verdict": "offer", "reason": "This reads 8,784 chunks and decodes 36.5 GB. Expect about 12 minutes.", "seconds": 709.3536767999999, "memory_bytes": null}}
+[00:01:19] DECISION s-era5-1y hydroinquire: EXTRAPOLATE  units=8784  expected bytes=3040.0 MB  expected time=144.1 s (2.4 min)  cap 2.0 GB / 15.0 min gate=offer card_seconds=709.3536767999999  | bytes 3.04 GB > 2.0 GB
+[00:01:19] DECISION s-era5-1y xarray_zarr: EXTRAPOLATE  units=8784  expected bytes=20416.9 MB  expected time=277.5 s (4.6 min)  cap 2.0 GB / 15.0 min  | bytes 20.42 GB > 2.0 GB
+[00:01:19] === s-gfs-1d: Total rainfall in Nairobi on January 1, 2024 (1 d, 3 run(s) per tool) ===
+[00:01:19]   plan-only s-gfs-1d: {"chunks": 4, "requests": 8, "bytes_compressed": 1391888, "bytes_whole_chunks": 1391888, "bytes_decoded": 16611840, "seconds": 0.2557068509090909, "gate": {"verdict": "ok", "reason": null, "seconds": 0.2557068509090909, "memory_bytes": null}}
+[00:01:19] DECISION s-gfs-1d hydroinquire: RUN  units=4  expected bytes=1.4 MB  expected time=n/a  cap 2.0 GB / 15.0 min gate=ok card_seconds=0.2557068509090909  | within the cap (1-day cell: the first window, no shorter window to extrapolate from)
+[00:01:19] DECISION s-gfs-1d herbie_grib2: RUN  units=4  expected bytes=n/a  expected time=n/a  cap 2.0 GB / 15.0 min  | within the cap (1-day cell: the first window, no shorter window to extrapolate from)
+[00:01:19] DECISION s-gfs-1d kerchunk_virtual: RUN  units=4  expected bytes=n/a  expected time=n/a  cap 2.0 GB / 15.0 min  | within the cap (1-day cell: the first window, no shorter window to extrapolate from)
+[00:01:19]   hydroinquire            s-gfs-1d r1: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[00:01:20]     -> ok  process wall 0.9s  nic 1.7 MB
+[00:01:20]   herbie_grib2      s-gfs-1d r1: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[00:01:28]     -> ok  process wall 7.4s  nic 3.5 MB
+[00:01:28]   kerchunk_virtual  s-gfs-1d r1 [build]: caches had {'fsspec': 0, 'herbie': 10} -> now {'fsspec': 0, 'herbie': 0}
+[00:01:32]     -> ok  process wall 4.8s  nic 1.7 MB
+[00:01:32]   kerchunk_virtual  s-gfs-1d r1 [query]: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[00:01:34]     -> ok  process wall 1.6s  nic 1.5 MB
+[00:01:34]   herbie_grib2      s-gfs-1d r2: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[00:01:42]     -> ok  process wall 7.7s  nic 3.7 MB
+[00:01:42]   kerchunk_virtual  s-gfs-1d r2 [build]: caches had {'fsspec': 0, 'herbie': 10} -> now {'fsspec': 0, 'herbie': 0}
+[00:01:47]     -> ok  process wall 4.9s  nic 1.7 MB
+[00:01:47]   kerchunk_virtual  s-gfs-1d r2 [query]: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[00:01:48]     -> ok  process wall 1.6s  nic 1.5 MB
+[00:01:48]   hydroinquire            s-gfs-1d r2: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[00:01:49]     -> ok  process wall 0.8s  nic 1.8 MB
+[00:01:49]   kerchunk_virtual  s-gfs-1d r3 [build]: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[00:01:54]     -> ok  process wall 4.6s  nic 1.7 MB
+[00:01:54]   kerchunk_virtual  s-gfs-1d r3 [query]: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[00:01:55]     -> ok  process wall 1.5s  nic 1.5 MB
+[00:01:55]   hydroinquire            s-gfs-1d r3: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[00:01:56]     -> ok  process wall 0.8s  nic 1.8 MB
+[00:01:56]   herbie_grib2      s-gfs-1d r3: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[00:02:04]     -> ok  process wall 7.5s  nic 3.2 MB
+[00:02:04]   MEASURED s-gfs-1d hydroinquire: n=3 time=0.7 s client bytes=1.4 MB wire=1.7 MB
+[00:02:04]   MEASURED s-gfs-1d herbie_grib2: n=3 time=7.0 s client bytes=3.0 MB wire=3.2 MB
+[00:02:04]   MEASURED s-gfs-1d kerchunk_virtual: n=3 time=5.4 s client bytes=3.0 MB wire=3.2 MB
+[00:02:04] === s-gfs-1w: Total rainfall in Nairobi in the first week of January 2024 (7 d, 3 run(s) per tool) ===
+[00:02:04]   plan-only s-gfs-1w: {"chunks": 28, "requests": 56, "bytes_compressed": 9743216, "bytes_whole_chunks": 9743216, "bytes_decoded": 116282880, "seconds": 1.7899479563636365, "gate": {"verdict": "ok", "reason": null, "seconds": 1.7899479563636365, "memory_bytes": null}}
+[00:02:04] DECISION s-gfs-1w hydroinquire: RUN  units=28  expected bytes=9.7 MB  expected time=5.1 s (0.1 min)  cap 2.0 GB / 15.0 min gate=ok card_seconds=1.7899479563636365  | within the cap
+[00:02:04] DECISION s-gfs-1w herbie_grib2: RUN  units=28  expected bytes=20.7 MB  expected time=49.2 s (0.8 min)  cap 2.0 GB / 15.0 min  | within the cap
+[00:02:04] DECISION s-gfs-1w kerchunk_virtual: RUN  units=28  expected bytes=20.7 MB  expected time=38.0 s (0.6 min)  cap 2.0 GB / 15.0 min  | within the cap
+[00:02:04]   hydroinquire            s-gfs-1w r1: caches had {'fsspec': 0, 'herbie': 10} -> now {'fsspec': 0, 'herbie': 0}
+[00:02:05]     -> ok  process wall 1.4s  nic 11.8 MB
+[00:02:05]   herbie_grib2      s-gfs-1w r1: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[00:02:48]     -> ok  process wall 42.3s  nic 23.2 MB
+[00:02:48]   kerchunk_virtual  s-gfs-1w r1 [build]: caches had {'fsspec': 0, 'herbie': 64} -> now {'fsspec': 0, 'herbie': 0}
+[00:03:13]     -> ok  process wall 25.7s  nic 12.6 MB
+[00:03:13]   kerchunk_virtual  s-gfs-1w r1 [query]: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[00:03:15]     -> ok  process wall 1.8s  nic 11.0 MB
+[00:03:15]   herbie_grib2      s-gfs-1w r2: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[00:03:58]     -> ok  process wall 42.6s  nic 22.8 MB
+[00:03:58]   kerchunk_virtual  s-gfs-1w r2 [build]: caches had {'fsspec': 0, 'herbie': 64} -> now {'fsspec': 0, 'herbie': 0}
+[00:04:23]     -> ok  process wall 25.0s  nic 12.3 MB
+[00:04:23]   kerchunk_virtual  s-gfs-1w r2 [query]: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[00:04:25]     -> ok  process wall 1.8s  nic 10.5 MB
+[00:04:25]   hydroinquire            s-gfs-1w r2: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[00:04:26]     -> ok  process wall 1.2s  nic 11.8 MB
+[00:04:26]   kerchunk_virtual  s-gfs-1w r3 [build]: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[00:04:51]     -> ok  process wall 25.1s  nic 12.7 MB
+[00:04:51]   kerchunk_virtual  s-gfs-1w r3 [query]: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[00:04:53]     -> ok  process wall 1.8s  nic 10.4 MB
+[00:04:53]   hydroinquire            s-gfs-1w r3: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[00:04:54]     -> ok  process wall 1.2s  nic 11.8 MB
+[00:04:54]   herbie_grib2      s-gfs-1w r3: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[00:05:36]     -> ok  process wall 41.7s  nic 22.6 MB
+[00:05:36]   MEASURED s-gfs-1w hydroinquire: n=3 time=1.2 s client bytes=9.9 MB wire=11.8 MB
+[00:05:36]   MEASURED s-gfs-1w herbie_grib2: n=3 time=41.9 s client bytes=20.9 MB wire=22.6 MB
+[00:05:36]   MEASURED s-gfs-1w kerchunk_virtual: n=3 time=26.0 s client bytes=20.9 MB wire=22.8 MB
+[00:05:36] === s-gfs-1m: Total rainfall in Nairobi in January 2024 (31 d, 3 run(s) per tool) ===
+[00:05:36]   plan-only s-gfs-1m: {"chunks": 124, "requests": 248, "bytes_compressed": 43148528, "bytes_whole_chunks": 43148528, "bytes_decoded": 514967040, "seconds": 7.926912378181818, "gate": {"verdict": "ok", "reason": null, "seconds": 7.926912378181818, "memory_bytes": null}}
+[00:05:36] DECISION s-gfs-1m hydroinquire: RUN  units=124  expected bytes=43.1 MB  expected time=3.0 s (0.0 min)  cap 2.0 GB / 15.0 min gate=ok card_seconds=7.926912378181818  | within the cap
+[00:05:36] DECISION s-gfs-1m herbie_grib2: RUN  units=124  expected bytes=92.6 MB  expected time=181.2 s (3.0 min)  cap 2.0 GB / 15.0 min  | within the cap
+[00:05:36] DECISION s-gfs-1m kerchunk_virtual: RUN  units=124  expected bytes=92.6 MB  expected time=108.4 s (1.8 min)  cap 2.0 GB / 15.0 min  | within the cap
+[00:05:36]   hydroinquire            s-gfs-1m r1: caches had {'fsspec': 0, 'herbie': 64} -> now {'fsspec': 0, 'herbie': 0}
+[00:05:39]     -> ok  process wall 2.9s  nic 51.4 MB
+[00:05:39]   herbie_grib2      s-gfs-1m r1: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[00:09:05]     -> ok  process wall 205.6s  nic 102.9 MB
+[00:09:05]   kerchunk_virtual  s-gfs-1m r1 [build]: caches had {'fsspec': 0, 'herbie': 280} -> now {'fsspec': 0, 'herbie': 0}
+[00:10:56]     -> ok  process wall 111.5s  nic 54.3 MB
+[00:10:56]   kerchunk_virtual  s-gfs-1m r1 [query]: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[00:10:59]     -> ok  process wall 2.9s  nic 45.9 MB
+[00:10:59]   herbie_grib2      s-gfs-1m r2: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[00:14:04]     -> ok  process wall 184.4s  nic 103.5 MB
+[00:14:04]   kerchunk_virtual  s-gfs-1m r2 [build]: caches had {'fsspec': 0, 'herbie': 280} -> now {'fsspec': 0, 'herbie': 0}
+[00:15:55]     -> ok  process wall 111.6s  nic 52.9 MB
+[00:15:55]   kerchunk_virtual  s-gfs-1m r2 [query]: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[00:15:58]     -> ok  process wall 2.7s  nic 46.5 MB
+[00:15:58]   hydroinquire            s-gfs-1m r2: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[00:16:01]     -> ok  process wall 2.7s  nic 51.4 MB
+[00:16:01]   kerchunk_virtual  s-gfs-1m r3 [build]: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[00:17:49]     -> ok  process wall 108.8s  nic 56.6 MB
+[00:17:49]   kerchunk_virtual  s-gfs-1m r3 [query]: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[00:17:52]     -> ok  process wall 2.8s  nic 45.9 MB
+[00:17:52]   hydroinquire            s-gfs-1m r3: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[00:17:55]     -> ok  process wall 2.6s  nic 51.4 MB
+[00:17:55]   herbie_grib2      s-gfs-1m r3: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[00:20:56]     -> ok  process wall 180.8s  nic 102.6 MB
+[00:20:56]   MEASURED s-gfs-1m hydroinquire: n=3 time=2.7 s client bytes=43.9 MB wire=51.4 MB
+[00:20:56]   MEASURED s-gfs-1m herbie_grib2: n=3 time=184.0 s client bytes=92.8 MB wire=102.6 MB
+[00:20:56]   MEASURED s-gfs-1m kerchunk_virtual: n=3 time=113.4 s client bytes=92.8 MB wire=98.8 MB
+[00:20:56] === s-gfs-3m: Total rainfall in Nairobi from January 2024 to March 2024 (91 d, 1 run(s) per tool) ===
+[00:20:56]   plan-only s-gfs-3m: {"chunks": 364, "requests": 728, "bytes_compressed": 126661808, "bytes_whole_chunks": 126661808, "bytes_decoded": 1511677440, "seconds": 23.269323432727273, "gate": {"verdict": "ok", "reason": null, "seconds": 23.269323432727273, "memory_bytes": null}}
+[00:20:56] DECISION s-gfs-3m hydroinquire: RUN  units=364  expected bytes=126.7 MB  expected time=6.5 s (0.1 min)  cap 2.0 GB / 15.0 min gate=ok card_seconds=23.269323432727273  | within the cap
+[00:20:56] DECISION s-gfs-3m herbie_grib2: RUN  units=364  expected bytes=272.4 MB  expected time=538.2 s (9.0 min)  cap 2.0 GB / 15.0 min  | within the cap
+[00:20:56] DECISION s-gfs-3m kerchunk_virtual: RUN  units=364  expected bytes=272.4 MB  expected time=329.9 s (5.5 min)  cap 2.0 GB / 15.0 min  | within the cap
+[00:20:56]   hydroinquire            s-gfs-3m r1: caches had {'fsspec': 0, 'herbie': 280} -> now {'fsspec': 0, 'herbie': 0}
+[00:21:03]     -> ok  process wall 6.7s  nic 151.4 MB
+[00:21:03]   herbie_grib2      s-gfs-3m r1: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[00:29:28]     -> FAILED: are\baselines\herbie_grib2.py", line 64, in query_q5
+    return helper_query(r)
+  File "<hydroinquire>\tools\bench-compare\baselines\herbie_grib2.py", line 55, in helper  process wall 505.5s  nic 348.9 MB
+[00:29:28]   kerchunk_virtual  s-gfs-3m r1 [build]: caches had {'fsspec': 0, 'herbie': 737} -> now {'fsspec': 0, 'herbie': 0}
+[00:34:55]     -> ok  process wall 327.0s  nic 161.3 MB
+[00:34:55]   kerchunk_virtual  s-gfs-3m r1 [query]: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[00:35:01]     -> ok  process wall 5.2s  nic 135.6 MB
+[00:35:01]   MEASURED s-gfs-3m hydroinquire: n=1 time=6.6 s client bytes=129.8 MB wire=151.4 MB
+[00:35:01]   MEASURED s-gfs-3m herbie_grib2: no ok run
+[00:35:01]   MEASURED s-gfs-3m kerchunk_virtual: n=1 time=331.3 s client bytes=274.3 MB wire=296.9 MB
+[00:35:01] === s-gfs-1y: Total rainfall in Nairobi in 2024 (366 d, 1 run(s) per tool) ===
+[00:35:01]   plan-only s-gfs-1y: {"chunks": 1464, "requests": 2928, "bytes_compressed": 509431008, "bytes_whole_chunks": 509431008, "bytes_decoded": 6079933440, "seconds": 93.58870743272728, "gate": {"verdict": "offer", "reason": "This reads 1,464 chunks and decodes 6.1 GB. Expect about 2 minutes.", "seconds": 93.58870743272728, "memory_bytes": null}}
+[00:35:01] DECISION s-gfs-1y hydroinquire: RUN  units=1464  expected bytes=509.4 MB  expected time=24.5 s (0.4 min)  cap 2.0 GB / 15.0 min gate=offer card_seconds=93.58870743272728  | within the cap; the gate only OFFERED it (This reads 1,464 chunks and decodes 6.1 GB. Expect about 2 minutes.) - run because the cap allows it
+[00:35:01] DECISION s-gfs-1y herbie_grib2: EXTRAPOLATE  units=1464  expected bytes=1095.5 MB  expected time=2162.0 s (36.0 min)  cap 2.0 GB / 15.0 min  | time 36.0 min > 15.0 min
+[00:35:01] DECISION s-gfs-1y kerchunk_virtual: EXTRAPOLATE  units=1464  expected bytes=1103.4 MB  expected time=1328.4 s (22.1 min)  cap 2.0 GB / 15.0 min  | time 22.1 min > 15.0 min
+[00:35:01]   hydroinquire            s-gfs-1y r1: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[00:35:25]     -> ok  process wall 23.8s  nic 618.7 MB
+[00:35:25]   MEASURED s-gfs-1y hydroinquire: n=1 time=23.7 s client bytes=532.5 MB wire=618.7 MB
+[00:35:25] === s-hrrr-1d: Total rainfall in Iowa on January 1, 2024 (1 d, 3 run(s) per tool) ===
+[00:35:25]   plan-only s-hrrr-1d: {"chunks": 24, "requests": 48, "bytes_compressed": 5207088, "bytes_whole_chunks": 5207088, "bytes_decoded": 182893536, "seconds": 2.0117621236363634, "gate": {"verdict": "ok", "reason": null, "seconds": 2.0117621236363634, "memory_bytes": null}}
+[00:35:25] DECISION s-hrrr-1d hydroinquire: RUN  units=24  expected bytes=5.2 MB  expected time=n/a  cap 2.0 GB / 15.0 min gate=ok card_seconds=2.0117621236363634  | within the cap (1-day cell: the first window, no shorter window to extrapolate from)
+[00:35:25] DECISION s-hrrr-1d herbie_grib2: RUN  units=24  expected bytes=n/a  expected time=n/a  cap 2.0 GB / 15.0 min  | within the cap (1-day cell: the first window, no shorter window to extrapolate from)
+[00:35:25] DECISION s-hrrr-1d kerchunk_virtual: RUN  units=24  expected bytes=n/a  expected time=n/a  cap 2.0 GB / 15.0 min  | within the cap (1-day cell: the first window, no shorter window to extrapolate from)
+[00:35:25]   hydroinquire            s-hrrr-1d r1: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[00:35:27]     -> ok  process wall 1.6s  nic 5.2 MB
+[00:35:27]   herbie_grib2      s-hrrr-1d r1: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[00:36:01]     -> ok  process wall 34.3s  nic 5.7 MB
+[00:36:01]   kerchunk_virtual  s-hrrr-1d r1 [build]: caches had {'fsspec': 0, 'herbie': 50} -> now {'fsspec': 0, 'herbie': 0}
+[00:36:26]     -> ok  process wall 24.8s  nic 5.9 MB
+[00:36:26]   kerchunk_virtual  s-hrrr-1d r1 [query]: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[00:36:28]     -> ok  process wall 1.9s  nic 4.8 MB
+[00:36:28]   herbie_grib2      s-hrrr-1d r2: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[00:37:01]     -> ok  process wall 33.2s  nic 5.8 MB
+[00:37:01]   kerchunk_virtual  s-hrrr-1d r2 [build]: caches had {'fsspec': 0, 'herbie': 50} -> now {'fsspec': 0, 'herbie': 0}
+[00:37:26]     -> ok  process wall 24.8s  nic 5.6 MB
+[00:37:26]   kerchunk_virtual  s-hrrr-1d r2 [query]: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[00:37:28]     -> ok  process wall 1.8s  nic 4.8 MB
+[00:37:28]   hydroinquire            s-hrrr-1d r2: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[00:37:29]     -> ok  process wall 1.5s  nic 5.2 MB
+[00:37:29]   kerchunk_virtual  s-hrrr-1d r3 [build]: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[00:37:54]     -> ok  process wall 24.4s  nic 5.6 MB
+[00:37:54]   kerchunk_virtual  s-hrrr-1d r3 [query]: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[00:37:56]     -> ok  process wall 1.8s  nic 4.8 MB
+[00:37:56]   hydroinquire            s-hrrr-1d r3: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[00:37:57]     -> ok  process wall 1.4s  nic 5.2 MB
+[00:37:57]   herbie_grib2      s-hrrr-1d r3: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[00:38:31]     -> ok  process wall 33.5s  nic 6.3 MB
+[00:38:31]   MEASURED s-hrrr-1d hydroinquire: n=3 time=1.4 s client bytes=4.5 MB wire=5.2 MB
+[00:38:31]   MEASURED s-hrrr-1d herbie_grib2: n=3 time=33.1 s client bytes=4.7 MB wire=5.7 MB
+[00:38:31]   MEASURED s-hrrr-1d kerchunk_virtual: n=3 time=25.7 s client bytes=9.2 MB wire=10.3 MB
+[00:38:31] === s-hrrr-1w: Total rainfall in Iowa in the first week of January 2024 (7 d, 3 run(s) per tool) ===
+[00:38:31]   plan-only s-hrrr-1w: {"chunks": 168, "requests": 336, "bytes_compressed": 36449616, "bytes_whole_chunks": 36449616, "bytes_decoded": 1280254752, "seconds": 14.082334865454545, "gate": {"verdict": "ok", "reason": null, "seconds": 14.082334865454545, "memory_bytes": null}}
+[00:38:31] DECISION s-hrrr-1w hydroinquire: RUN  units=168  expected bytes=36.4 MB  expected time=9.9 s (0.2 min)  cap 2.0 GB / 15.0 min gate=ok card_seconds=14.082334865454545  | within the cap
+[00:38:31] DECISION s-hrrr-1w herbie_grib2: RUN  units=168  expected bytes=32.9 MB  expected time=231.4 s (3.9 min)  cap 2.0 GB / 15.0 min  | within the cap
+[00:38:31] DECISION s-hrrr-1w kerchunk_virtual: RUN  units=168  expected bytes=64.2 MB  expected time=180.2 s (3.0 min)  cap 2.0 GB / 15.0 min  | within the cap
+[00:38:31]   hydroinquire            s-hrrr-1w r1: caches had {'fsspec': 0, 'herbie': 50} -> now {'fsspec': 0, 'herbie': 0}
+[00:38:37]     -> ok  process wall 5.7s  nic 64.3 MB
+[00:38:37]   herbie_grib2      s-hrrr-1w r1: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[00:42:29]     -> ok  process wall 231.8s  nic 71.3 MB
+[00:42:29]   kerchunk_virtual  s-hrrr-1w r1 [build]: caches had {'fsspec': 0, 'herbie': 344} -> now {'fsspec': 0, 'herbie': 0}
+[00:45:19]     -> ok  process wall 170.7s  nic 69.2 MB
+[00:45:19]   kerchunk_virtual  s-hrrr-1w r1 [query]: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[00:45:23]     -> ok  process wall 3.5s  nic 62.3 MB
+[00:45:23]   herbie_grib2      s-hrrr-1w r2: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[00:49:11]     -> ok  process wall 228.4s  nic 71.2 MB
+[00:49:11]   kerchunk_virtual  s-hrrr-1w r2 [build]: caches had {'fsspec': 0, 'herbie': 344} -> now {'fsspec': 0, 'herbie': 0}
+[00:52:01]     -> ok  process wall 169.4s  nic 69.2 MB
+[00:52:01]   kerchunk_virtual  s-hrrr-1w r2 [query]: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[00:52:04]     -> ok  process wall 3.5s  nic 62.2 MB
+[00:52:04]   hydroinquire            s-hrrr-1w r2: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[00:52:10]     -> ok  process wall 5.5s  nic 64.2 MB
+[00:52:10]   kerchunk_virtual  s-hrrr-1w r3 [build]: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[00:54:58]     -> ok  process wall 168.1s  nic 68.9 MB
+[00:54:58]   kerchunk_virtual  s-hrrr-1w r3 [query]: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[00:55:02]     -> ok  process wall 3.5s  nic 62.3 MB
+[00:55:02]   hydroinquire            s-hrrr-1w r3: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[00:55:07]     -> ok  process wall 5.0s  nic 64.3 MB
+[00:55:07]   herbie_grib2      s-hrrr-1w r3: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[00:58:53]     -> ok  process wall 226.1s  nic 72.0 MB
+[00:58:53]   MEASURED s-hrrr-1w hydroinquire: n=3 time=5.4 s client bytes=59.5 MB wire=64.2 MB
+[00:58:53]   MEASURED s-hrrr-1w herbie_grib2: n=3 time=228.0 s client bytes=61.2 MB wire=71.2 MB
+[00:58:53]   MEASURED s-hrrr-1w kerchunk_virtual: n=3 time=172.0 s client bytes=120.8 MB wire=131.1 MB
+[00:58:53] === s-hrrr-1m: Total rainfall in Iowa in January 2024 (31 d, 3 run(s) per tool) ===
+[00:58:53]   plan-only s-hrrr-1m: {"chunks": 744, "requests": 1488, "bytes_compressed": 161419728, "bytes_whole_chunks": 161419728, "bytes_decoded": 5669699616, "seconds": 62.36462583272727, "gate": {"verdict": "offer", "reason": "This reads 744 chunks and decodes 5.7 GB. Expect 62 seconds.", "seconds": 62.36462583272727, "memory_bytes": null}}
+[00:58:53] DECISION s-hrrr-1m hydroinquire: RUN  units=744  expected bytes=161.4 MB  expected time=21.4 s (0.4 min)  cap 2.0 GB / 15.0 min gate=offer card_seconds=62.36462583272727  | within the cap; the gate only OFFERED it (This reads 744 chunks and decodes 5.7 GB. Expect 62 seconds.) - run because the cap allows it
+[00:58:53] DECISION s-hrrr-1m herbie_grib2: EXTRAPOLATE  units=744  expected bytes=271.2 MB  expected time=1007.7 s (16.8 min)  cap 2.0 GB / 15.0 min  | time 16.8 min > 15.0 min
+[00:58:53] DECISION s-hrrr-1m kerchunk_virtual: RUN  units=744  expected bytes=534.9 MB  expected time=757.1 s (12.6 min)  cap 2.0 GB / 15.0 min  | within the cap
+[00:58:53]   hydroinquire            s-hrrr-1m r1: caches had {'fsspec': 0, 'herbie': 344} -> now {'fsspec': 0, 'herbie': 0}
+[00:59:14]     -> ok  process wall 20.3s  nic 335.3 MB
+[00:59:14]   kerchunk_virtual  s-hrrr-1m r1 [build]: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[01:03:18]     -> FAILED: <hydroinquire>\tools\bench-compare\baselines\kerchunk_virtual.py", line 23, in helper_idx_message
+    response = requests.get(url + ".idx", timeout=120)
+  File "<home>   process wall 244.3s  nic 101.2 MB
+[01:03:18]   kerchunk_virtual  s-hrrr-1m r2 [build]: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[01:11:31]     -> FAILED: QSci\tools\bench-compare\baselines\kerchunk_virtual.py", line 51, in helper_scan_message
+    response = requests.get(url, headers={"Range": f"bytes={start}-{end}"}, timeout=180)
+  File "<home>   process wall 493.3s  nic 218.8 MB
+[01:11:31]   hydroinquire            s-hrrr-1m r2: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[01:11:53]     -> ok  process wall 21.3s  nic 335.7 MB
+[01:11:53]   hydroinquire            s-hrrr-1m r3: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[01:12:13]     -> ok  process wall 20.6s  nic 335.8 MB
+[01:12:13]   kerchunk_virtual  s-hrrr-1m r3 [build]: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[01:25:00]     -> ok  process wall 766.8s  nic 355.8 MB
+[01:25:00]   kerchunk_virtual  s-hrrr-1m r3 [query]: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[01:25:10]     -> ok  process wall 10.4s  nic 327.2 MB
+[01:25:10]   MEASURED s-hrrr-1m hydroinquire: n=3 time=20.5 s client bytes=313.4 MB wire=335.3 MB
+[01:25:11]   MEASURED s-hrrr-1m kerchunk_virtual: n=1 time=776.3 s client bytes=634.4 MB wire=682.9 MB
+[01:25:11] === s-hrrr-3m: Total rainfall in Iowa from January 2024 to March 2024 (91 d, 1 run(s) per tool) ===
+[01:25:11]   plan-only s-hrrr-3m: {"chunks": 2184, "requests": 4368, "bytes_compressed": 473845008, "bytes_whole_chunks": 473845008, "bytes_decoded": 16643311776, "seconds": 183.07035325090908, "gate": {"verdict": "offer", "reason": "This reads 2,184 chunks and decodes 16.6 GB. Expect about 3 minutes.", "seconds": 183.07035325090908, "memory_bytes": null}}
+[01:25:11] DECISION s-hrrr-3m hydroinquire: RUN  units=2184  expected bytes=473.8 MB  expected time=58.5 s (1.0 min)  cap 2.0 GB / 15.0 min gate=offer card_seconds=183.07035325090908  | within the cap; the gate only OFFERED it (This reads 2,184 chunks and decodes 16.6 GB. Expect about 3 minutes.) - run because the cap allows it
+[01:25:11] DECISION s-hrrr-3m herbie_grib2: EXTRAPOLATE  units=2184  expected bytes=796.1 MB  expected time=2957.1 s (49.3 min)  cap 2.0 GB / 15.0 min  | time 49.3 min > 15.0 min
+[01:25:11] DECISION s-hrrr-3m kerchunk_virtual: EXTRAPOLATE  units=2184  expected bytes=1862.4 MB  expected time=2279.6 s (38.0 min)  cap 2.0 GB / 15.0 min  | time 38.0 min > 15.0 min
+[01:25:11]   hydroinquire            s-hrrr-3m r1: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[01:26:10]     -> ok  process wall 59.2s  nic 864.9 MB
+[01:26:10]   MEASURED s-hrrr-3m hydroinquire: n=1 time=59.1 s client bytes=804.1 MB wire=864.9 MB
+[01:26:10] === s-hrrr-1y: Total rainfall in Iowa in 2024 (366 d, 1 run(s) per tool) ===
+[01:26:10] DECISION s-hrrr-1y hydroinquire: REFUSED  units=8784  expected bytes=3233.9 MB  expected time=235.0 s (3.9 min)  cap 2.0 GB / 15.0 min gate=None card_seconds=None  | planner refused the window before any estimate: that window needs 8,784 files from NOAA HRRR and I will not read more than 4,000 at once. About 166 days fits. Ask about a shorter window.
+[01:26:10] DECISION s-hrrr-1y herbie_grib2: EXTRAPOLATE  units=8784  expected bytes=3202.0 MB  expected time=11891.7 s (198.2 min)  cap 2.0 GB / 15.0 min  | bytes 3.20 GB > 2.0 GB; time 198.2 min > 15.0 min
+[01:26:10] DECISION s-hrrr-1y kerchunk_virtual: EXTRAPOLATE  units=8784  expected bytes=7490.5 MB  expected time=9172.1 s (152.9 min)  cap 2.0 GB / 15.0 min  | bytes 7.49 GB > 2.0 GB; time 152.9 min > 15.0 min
+[01:26:10] done; total wall 91.8 min

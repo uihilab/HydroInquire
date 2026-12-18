@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use HydroInquire or its paper data, please cite it as below."
+title: "HydroInquire: Answering Natural-Language Weather and Climate Questions with Selective Reads across Heterogeneous Archives"
+type: software
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/uihilab/HydroInquire"
+authors:
+  - family-names: Le
+    given-names: Khoa Dang
+    affiliation: "Department of Computer Science, Tulane University"
+  - family-names: Erazo Ramirez
+    given-names: Carlos
+    affiliation: "River-Coastal Science and Engineering, Tulane University; ByWater Institute, Tulane University"
+  - family-names: Demir
+    given-names: Ibrahim
+    affiliation: "Department of Computer Science, Tulane University; River-Coastal Science and Engineering, Tulane University; ByWater Institute, Tulane University"
+keywords:
+  - weather
+  - climate
+  - natural language
+  - cloud-native data
+  - GRIB2
+  - Zarr

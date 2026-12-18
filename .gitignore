@@ -1,0 +1,46 @@
+node_modules/
+npm-debug.log*
+.env
+
+# Generated datasets. tools/build_demo_store.py rebuilds gulf-precip in ~3s,
+# and it is 76 MB, which is past GitHub's 50 MB warning threshold. Committing
+# the generator instead of the artifact keeps the repo small and reproducible.
+data/*.zarr.zip
+data/*.zarr/
+
+# Throwaway probe output
+tools/oracle-out/
+*.log
+_*.json
+
+# OS noise
+.DS_Store
+Thumbs.db
+
+
+
+# The kept daily series. Derived data, not a copy of any archive -- see the
+# note at the top of lib/series-store.mjs -- and cheap to rebuild, so it stays
+# out of the repo.
+cache/
+tools/.tmp-series/
+tools/.tmp-climate/
+
+# Python env for tools/build_demo_store.py, which regenerates the gitignored
+# demo store. Local to a machine, never committed.
+.venv/
+
+
+
+# A local checkout of the HydroSlice toolkit, if one sits here. The app uses
+# the hydroslice package from package.json.
+HydroSlice/
+
+
+
+# Data availability: keep the Section 4.2 run logs; reruns write to rerun/.
+!data-availability/**/*.log
+data-availability/baselines-4.2/rerun/
+
+# Python bytecode from running the data-availability scripts.
+__pycache__/

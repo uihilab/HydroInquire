@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+"""Standalone CDS and xarray baseline for London q9."""
+import argparse
+import json
+from pathlib import Path
+import tempfile
+
+import cdsapi
+import numpy as np
+import xarray as xr
+
+WEST, SOUTH, EAST, NORTH = -0.76, 51.212, 0.814, 51.812
+
+
+def select_london(data):
+    if "valid_time" in data.dims and "time" not in data.dims:
+        data = data.rename({"valid_time": "time"})
+    lon = (data.longitude + 180) % 360 - 180
+    data = data.sel(latitude=data.latitude[(data.latitude >= SOUTH) & (data.latitude <= NORTH)],
+                    longitude=data.longitude[(lon >= WEST) & (lon <= EAST)])
+    cells = data.sizes["latitude"] * data.sizes["longitude"]
+    if cells != 21:
+        raise ValueError(f"expected 21 London cells, got {cells}")
+    return data
+
+
+def download(client, variable, short_name, first_year, last_year, first_month, last_month, data_dir, files):
+    frames = []
+    for year in range(first_year, last_year + 1):
+        months = range(first_month if year == first_year else 1,
+                       (last_month if year == last_year else 12) + 1)
+        target = data_dir / f"{short_name}-{year}.nc"
+        if target.exists():
+            raise FileExistsError(f"cold download target already exists: {target}")
+        request = {
+            "product_type": ["reanalysis"], "variable": [variable],
+            "year": [str(year)], "month": [f"{month:02d}" for month in months],
+            "day": [f"{day:02d}" for day in range(1, 32)],
+            "time": [f"{hour:02d}:00" for hour in range(24)],
+            "area": [NORTH, WEST, SOUTH, EAST],
+            "data_format": "netcdf", "download_format": "unarchived",
+        }
+        client.retrieve("reanalysis-era5-single-levels", request, str(target))
+        files.append(str(target))
+        with xr.open_dataset(target) as dataset:
+            frames.append(select_london(dataset[short_name]).load())
+    return xr.concat(frames, dim="time").sortby("time")
+
+
+
+
+def answer(temperature):
+    daily = temperature.resample(time="1D").map(lambda day: day.mean(skipna=True))
+    months = daily.time.dt.month.values
+    values = np.asarray(daily.values, dtype=float)
+    result = {}
+    for month in range(1, 13):
+        group = values[months == month]
+        group = group[np.isfinite(group)]
+        if not group.size: raise ValueError(f"no readings for month {month}")
+        result[month] = float(np.std(group, ddof=0))
+    return result
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--data-dir", type=Path)
+    args = parser.parse_args()
+    data_dir = args.data_dir or Path(tempfile.mkdtemp(prefix="london-q9-"))
+    data_dir.mkdir(parents=True, exist_ok=True)
+    if any(data_dir.iterdir()):
+        raise ValueError(f"data directory must be empty: {data_dir}")
+    files = []
+    client = cdsapi.Client()
+    temperature = download(client, "2m_temperature", "t2m", 1991, 2020, 1, 12, data_dir, files)
+    result = {"id":"q9", "series":answer(temperature), "units":"K", "files":files}
+    print(json.dumps(result))
+
+
+if __name__ == "__main__":
+    main()

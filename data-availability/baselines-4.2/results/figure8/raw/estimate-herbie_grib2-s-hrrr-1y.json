@@ -1,0 +1,76 @@
+{
+ "schema": "bench-compare/estimate/1",
+ "tool": "herbie_grib2",
+ "id": "s-hrrr-1y",
+ "archive": "hrrr",
+ "window": "1y",
+ "days": 366,
+ "status": "extrapolated",
+ "reason": "bytes 3.20 GB > 2.0 GB; time 198.2 min > 15.0 min",
+ "method": {
+  "bytes": "units (8784) x mean client bytes per unit measured in the 1w window (364531 B/unit)",
+  "time": "least-squares line through 1d (33.1 s), 1w (228.0 s)"
+ },
+ "inputs": {
+  "units": 8784,
+  "units_how": "GRIB messages = 366 days x 24 cycles per day (no resolved selection: HydroInquire's planner refused the window)",
+  "basis": [
+   {
+    "window": "1d",
+    "days": 1,
+    "units": 24,
+    "n": 3,
+    "time_s": 33.060197300001164,
+    "build_time_s": 0.0,
+    "client_bytes": 4705996,
+    "wire_bytes": 5700412
+   },
+   {
+    "window": "1w",
+    "days": 7,
+    "units": 168,
+    "n": 3,
+    "time_s": 227.99664029999985,
+    "build_time_s": 0.0,
+    "client_bytes": 61241246,
+    "wire_bytes": 71208442
+   }
+  ],
+  "rate_basis_window": "1w",
+  "rate_client_bytes_per_unit": 364531.2261904762,
+  "wire_over_client": 1.162752991668393,
+  "time_points": [
+   [
+    1,
+    33.060197300001164
+   ],
+   [
+    7,
+    227.99664029999985
+   ]
+  ],
+  "time_fit": {
+   "a_s": 0.5707901333347252,
+   "b_s_per_day": 32.489407166666446,
+   "n_points": 2
+  },
+  "card": null,
+  "gate": null,
+  "arithmetic_client_bytes": 3202042290.857143
+ },
+ "expected": {
+  "exp_client_bytes": 3202042290.857143,
+  "exp_wire_bytes": 3723184253.1428576,
+  "exp_seconds": 11891.693813133255,
+  "exp_build_seconds": null,
+  "exp_query_seconds": null
+ },
+ "cap": {
+  "max_gb": 2.0,
+  "max_min": 15.0
+ },
+ "cap_exceeded": [
+  "bytes 3.20 GB > 2.0 GB",
+  "time 198.2 min > 15.0 min"
+ ]
+}

@@ -1,0 +1,25 @@
+{
+  "note": "Multi-part questions for the step drafter (2026-11-03). `kinds` is the exact expected step-kind sequence; `rule` grades a question with more than one right shape.",
+  "questions": [
+    {
+      "id": "ST1",
+      "question": "Find all weather stations within 100 km of the Alps, calculate their 1991–2020 temperature climatology, and determine how the climatological temperature changes with elevation.",
+      "kinds": ["place", "points", "station-fetch", "elevation", "relate"]
+    },
+    {
+      "id": "ST2",
+      "question": "Using ERA5 grid cells within 100 km of the Alps, calculate the 1991–2020 mean 2 m temperature and determine how it changes with elevation.",
+      "kinds": ["place", "fetch", "elevation", "relate"]
+    },
+    {
+      "id": "ST3",
+      "question": "Using CMIP6 historical simulations, calculate the ensemble mean global mean surface temperature anomaly from 1850–2014. Compare it with observations and reproduce the historical warming pattern reported by IPCC AR6.",
+      "kinds": ["model-runs", "anomaly", "ensemble", "observations", "anomaly", "compare"]
+    },
+    {
+      "id": "ST4",
+      "question": "Compare HRRR with ERA5 rainfall over Iowa in 2020",
+      "rule": "two-reads-compare"
+    }
+  ]
+}

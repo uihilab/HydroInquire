@@ -1,0 +1,20 @@
+{
+ "started": "2026-10-25T23:54:21.361272",
+ "args": {
+  "out_dir": "<results>\\figure8",
+  "max_gb": 2.0,
+  "max_min": 15.0,
+  "cells": "",
+  "archives": "",
+  "tools": "",
+  "rounds": 3,
+  "idle_sample": 60,
+  "resolved_from": "",
+  "dry_run": false
+ },
+ "network": {
+  "os": "Windows-11-10.0.26200-SP0"
+ },
+ "cpu_count": 16,
+ "python": "3.14.3"
+}

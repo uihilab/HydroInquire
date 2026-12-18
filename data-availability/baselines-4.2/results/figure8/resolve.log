@@ -1,0 +1,32 @@
+s-aorc-1d  New Orleans, 1d ... zarr-v2, 1234 cells, 24 steps/messages
+s-aorc-1w  New Orleans, 1w ... zarr-v2, 1234 cells, 168 steps/messages
+s-aorc-1m  New Orleans, 1m ... zarr-v2, 1234 cells, 744 steps/messages
+s-aorc-3m  New Orleans, 3m ... zarr-v2, 1234 cells, 2160 steps/messages
+s-aorc-1y  New Orleans, 1y ... zarr-v2, 1234 cells, 8760 steps/messages
+s-era5-1d  Paris, 1d ... zarr-v2, 1 cells, 24 steps/messages
+s-era5-1w  Paris, 1w ... zarr-v2, 1 cells, 168 steps/messages
+s-era5-1m  Paris, 1m ... zarr-v2, 1 cells, 744 steps/messages
+s-era5-3m  Paris, 3m ... zarr-v2, 1 cells, 2208 steps/messages
+s-era5-1y  Paris, 1y ... zarr-v2, 1 cells, 8784 steps/messages
+s-gfs-1d  Nairobi, 1d ... grib2, 2 cells, 4 steps/messages
+s-gfs-1w  Nairobi, 1w ... grib2, 2 cells, 28 steps/messages
+s-gfs-1m  Nairobi, 1m ... grib2, 2 cells, 124 steps/messages
+s-gfs-3m  Nairobi, 3m ... grib2, 2 cells, 364 steps/messages
+s-gfs-1y  Nairobi, 1y ... grib2, 2 cells, 1464 steps/messages
+s-hrrr-1d  Iowa, 1d ... grib2, 28024 cells, 24 steps/messages
+s-hrrr-1w  Iowa, 1w ... grib2, 28024 cells, 168 steps/messages
+s-hrrr-1m  Iowa, 1m ... grib2, 28024 cells, 744 steps/messages
+s-hrrr-3m  Iowa, 3m ... grib2, 28024 cells, 2184 steps/messages
+s-hrrr-1y  Iowa, 1y ... file:///<hydroinquire>/tools/bench-compare/resolve.mjs:182
+  if (r.errors) throw new Error(`${q.id}: verify refused: ${r.errors.join('; ')}`);
+                      ^
+
+Error: s-hrrr-1y: verify refused: that window needs 8,784 files from NOAA HRRR and I will not read more than 4,000 at once. About 166 days fits. Ask about a shorter window.
+    at file:///<hydroinquire>/tools/bench-compare/resolve.mjs:182:23
+
+Node.js v24.14.1
+
+real	0m47.200s
+user	0m0.015s
+sys	0m0.000s
+s-hrrr-1y  Iowa, 1y ... REFUSED by the planner: that window needs 8,784 files from NOAA HRRR and I will not read more than 4,000 at once. About 166 days fits. Ask about a shorter window.

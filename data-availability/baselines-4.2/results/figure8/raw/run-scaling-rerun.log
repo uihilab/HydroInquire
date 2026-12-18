@@ -1,0 +1,36 @@
+[01:29:11] RERUN: s-hrrr-1m kerchunk r1,r2 ; s-gfs-3m herbie r1. Cap 2 GB / 15 min unchanged (estimates 12.6 min / 9.0 min, from decisions.jsonl).
+[01:29:11]   herbie_grib2      s-gfs-3m r1: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[01:33:45]     -> FAILED: check_grib(grib_url):
+         ~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "<hydroinquire>\tools\bench-compare\.venv\Lib\site-packages\herbie\core.py", line 438, in _check_grib
+    process wall 273.9s  nic 140.5 MB
+[01:33:45] RERUN FAILED herbie_grib2 s-gfs-3m r1: arness\measure.py", line 172, in _send
+    return orig_send(self_, *a, **kw)
+  File "<hydroinquire>\tools\bench-compare\.venv\Lib\site-packages\requests\adapters.py", line 742, in send
+    raise ReadTimeout(e, request=request)
+requests.exceptions.ReadTimeout: HTTPSConnectionPool(host='noaa-gfs-bdp-pds.s3.amazonaws.com', port=443): Read timed out. (read timeout=None)
+ -> retrying once
+[01:33:45]   herbie_grib2      s-gfs-3m r1: caches had {'fsspec': 0, 'herbie': 382} -> now {'fsspec': 0, 'herbie': 0}
+[01:43:06]     -> ok  process wall 561.1s  nic 306.9 MB
+[01:43:06] RERUN OK herbie_grib2 s-gfs-3m r1
+[01:43:07]   kerchunk_virtual  s-hrrr-1m r1 [build]: caches had {'fsspec': 0, 'herbie': 820} -> now {'fsspec': 0, 'herbie': 0}
+[01:47:23]     -> FAILED: <hydroinquire>\tools\bench-compare\baselines\kerchunk_virtual.py", line 23, in helper_idx_message
+    response = requests.get(url + ".idx", timeout=120)
+  File "<home>   process wall 256.6s  nic 105.7 MB
+[01:47:23] RERUN FAILED kerchunk_virtual s-hrrr-1m r1: 
+    return orig_send(self_, *a, **kw)
+  File "<hydroinquire>\tools\bench-compare\.venv\Lib\site-packages\requests\adapters.py", line 711, in send
+    raise ConnectionError(err, request=request)
+requests.exceptions.ConnectionError: ('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None))
+ -> retrying once
+[01:47:23]   kerchunk_virtual  s-hrrr-1m r1 [build]: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[02:00:12]     -> ok  process wall 768.4s  nic 362.7 MB
+[02:00:12]   kerchunk_virtual  s-hrrr-1m r1 [query]: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[02:00:22]     -> ok  process wall 10.0s  nic 327.2 MB
+[02:00:22] RERUN OK kerchunk_virtual s-hrrr-1m r1
+[02:00:22]   kerchunk_virtual  s-hrrr-1m r2 [build]: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[02:13:21]     -> ok  process wall 779.3s  nic 356.0 MB
+[02:13:21]   kerchunk_virtual  s-hrrr-1m r2 [query]: caches had {'fsspec': 0, 'herbie': 0} -> now {'fsspec': 0, 'herbie': 0}
+[02:13:31]     -> ok  process wall 10.3s  nic 327.3 MB
+[02:13:31] RERUN OK kerchunk_virtual s-hrrr-1m r2
+[02:13:31] RERUN done

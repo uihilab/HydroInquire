@@ -1,0 +1,27 @@
+{
+ "processID": "reanalysis-era5-single-levels-timeseries",
+ "type": "process",
+ "jobID": "c818a39f-9527-435e-8279-f60448f4421f",
+ "status": "successful",
+ "created": "2026-10-19T15:46:44.798475",
+ "started": "2026-10-19T15:49:02.393651",
+ "finished": "2026-10-19T15:49:11.683536",
+ "updated": "2026-10-19T15:49:11.683536",
+ "links": [
+  {
+   "href": "https://cds.climate.copernicus.eu/api/retrieve/v1/jobs/c818a39f-9527-435e-8279-f60448f4421f",
+   "rel": "self",
+   "type": "application/json"
+  },
+  {
+   "href": "https://cds.climate.copernicus.eu/api/retrieve/v1/jobs/c818a39f-9527-435e-8279-f60448f4421f/results",
+   "rel": "results"
+  }
+ ],
+ "metadata": {
+  "datasetMetadata": {
+   "catalogue": "c3s"
+  },
+  "origin": "api"
+ }
+}

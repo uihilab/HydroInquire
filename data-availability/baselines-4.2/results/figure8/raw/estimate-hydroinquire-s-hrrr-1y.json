@@ -1,0 +1,101 @@
+{
+ "schema": "bench-compare/estimate/1",
+ "tool": "hydroinquire",
+ "id": "s-hrrr-1y",
+ "archive": "hrrr",
+ "window": "1y",
+ "days": 366,
+ "status": "refused",
+ "reason": "planner refused the window before any estimate: that window needs 8,784 files from NOAA HRRR and I will not read more than 4,000 at once. About 166 days fits. Ask about a shorter window.",
+ "method": {
+  "bytes": "no cost card; units (8784) x mean client bytes per unit measured in the 3m window (368155 B/unit)",
+  "time": "least-squares line through 1d (1.4 s), 1w (5.4 s), 1m (20.5 s), 3m (59.1 s)"
+ },
+ "inputs": {
+  "units": 8784,
+  "units_how": "GRIB messages = days x cycles per day (planner refused: no cost card)",
+  "basis": [
+   {
+    "window": "1d",
+    "days": 1,
+    "units": 24,
+    "n": 3,
+    "time_s": 1.4148109,
+    "build_time_s": 0.0,
+    "client_bytes": 4461878,
+    "wire_bytes": 5168596
+   },
+   {
+    "window": "1w",
+    "days": 7,
+    "units": 168,
+    "n": 3,
+    "time_s": 5.4116851,
+    "build_time_s": 0.0,
+    "client_bytes": 59531346,
+    "wire_bytes": 64234097
+   },
+   {
+    "window": "1m",
+    "days": 31,
+    "units": 744,
+    "n": 3,
+    "time_s": 20.4765997,
+    "build_time_s": 0.0,
+    "client_bytes": 313434963,
+    "wire_bytes": 335292590
+   },
+   {
+    "window": "3m",
+    "days": 91,
+    "units": 2184,
+    "n": 1,
+    "time_s": 59.0678222,
+    "build_time_s": 0.0,
+    "client_bytes": 804051251,
+    "wire_bytes": 864892865
+   }
+  ],
+  "rate_basis_window": "3m",
+  "rate_client_bytes_per_unit": 368155.3347069597,
+  "wire_over_client": 1.0756688257425522,
+  "time_points": [
+   [
+    1,
+    1.4148109
+   ],
+   [
+    7,
+    5.4116851
+   ],
+   [
+    31,
+    20.4765997
+   ],
+   [
+    91,
+    59.0678222
+   ]
+  ],
+  "time_fit": {
+   "a_s": 0.7971668073712266,
+   "b_s_per_day": 0.63986346669627,
+   "n_points": 4
+  },
+  "card": null,
+  "gate": null,
+  "arithmetic_client_bytes": 3233876460.065934
+ },
+ "expected": {
+  "exp_client_bytes": 3233876460.065934,
+  "exp_wire_bytes": 3478580094.395605,
+  "exp_seconds": 234.98719561820604,
+  "exp_build_seconds": null,
+  "exp_query_seconds": null
+ },
+ "cap": {
+  "max_gb": 2.0,
+  "max_min": 15.0
+ },
+ "cap_exceeded": null
+}

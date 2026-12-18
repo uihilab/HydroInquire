@@ -1,0 +1,201 @@
+{
+  "note": "One config = effort + drafter (model, strongModel) + reviewer (criticModel). Order is run order; the most informative configs come first.",
+  "configs": [
+    {
+      "exp": "E1",
+      "id": "E1-llama3.1-8b",
+      "effort": "normal",
+      "model": "llama3.1:8b",
+      "strongModel": "qwen3.6:27b",
+      "criticModel": "qwen3.6:27b"
+    },
+    {
+      "exp": "E2",
+      "id": "E2-qwen3.6-27b",
+      "effort": "extra-hard",
+      "model": "qwen3.6:27b",
+      "strongModel": "qwen3.6:27b",
+      "criticModel": "gemma4:31b"
+    },
+    {
+      "exp": "E2",
+      "id": "E2-gemma4-31b",
+      "effort": "extra-hard",
+      "model": "gemma4:31b",
+      "strongModel": "gemma4:31b",
+      "criticModel": "qwen3.6:27b"
+    },
+    {
+      "exp": "E2",
+      "id": "E2-gpt-oss-120b",
+      "effort": "extra-hard",
+      "model": "gpt-oss:120b",
+      "strongModel": "gpt-oss:120b",
+      "criticModel": "qwen3.6:27b"
+    },
+    {
+      "exp": "E1",
+      "id": "E1-qwen3.5-4b",
+      "effort": "normal",
+      "model": "qwen3.5:4b",
+      "strongModel": "qwen3.6:27b",
+      "criticModel": "qwen3.6:27b"
+    },
+    {
+      "exp": "E1",
+      "id": "E1-gemma4-e4b",
+      "effort": "normal",
+      "model": "gemma4:e4b",
+      "strongModel": "qwen3.6:27b",
+      "criticModel": "qwen3.6:27b"
+    },
+    {
+      "exp": "E1",
+      "id": "E1-gemma4-12b",
+      "effort": "normal",
+      "model": "gemma4:12b",
+      "strongModel": "qwen3.6:27b",
+      "criticModel": "qwen3.6:27b"
+    },
+    {
+      "exp": "E1",
+      "id": "E1-gpt-oss-20b",
+      "effort": "normal",
+      "model": "gpt-oss:20b",
+      "strongModel": "qwen3.6:27b",
+      "criticModel": "qwen3.6:27b"
+    },
+    {
+      "exp": "E1",
+      "id": "E1-mistral-24b",
+      "effort": "normal",
+      "model": "mistral-small3.2:24b",
+      "strongModel": "qwen3.6:27b",
+      "criticModel": "qwen3.6:27b"
+    },
+    {
+      "exp": "E2",
+      "id": "E2-mistral-24b",
+      "effort": "extra-hard",
+      "model": "mistral-small3.2:24b",
+      "strongModel": "mistral-small3.2:24b",
+      "criticModel": "qwen3.6:27b"
+    },
+    {
+      "exp": "E2",
+      "id": "E2-gpt-oss-20b",
+      "effort": "extra-hard",
+      "model": "gpt-oss:20b",
+      "strongModel": "gpt-oss:20b",
+      "criticModel": "qwen3.6:27b"
+    },
+    {
+      "exp": "E3",
+      "id": "E3-rev-gemma4-31b",
+      "effort": "normal",
+      "model": "llama3.1:8b",
+      "strongModel": "qwen3.6:27b",
+      "criticModel": "gemma4:31b"
+    },
+    {
+      "exp": "E3",
+      "id": "E3-rev-gpt-oss-120b",
+      "effort": "normal",
+      "model": "llama3.1:8b",
+      "strongModel": "qwen3.6:27b",
+      "criticModel": "gpt-oss:120b"
+    },
+    {
+      "exp": "E3",
+      "id": "E3-rev-gpt-oss-20b",
+      "effort": "normal",
+      "model": "llama3.1:8b",
+      "strongModel": "qwen3.6:27b",
+      "criticModel": "gpt-oss:20b"
+    },
+    {
+      "exp": "E3",
+      "id": "E3-rev-mistral-24b",
+      "effort": "normal",
+      "model": "llama3.1:8b",
+      "strongModel": "qwen3.6:27b",
+      "criticModel": "mistral-small3.2:24b"
+    },
+    {
+      "exp": "E4",
+      "id": "E1-llama3.1-8b",
+      "effort": "normal",
+      "model": "llama3.1:8b",
+      "strongModel": "qwen3.6:27b",
+      "criticModel": "qwen3.6:27b",
+      "reps": [
+        2,
+        3
+      ]
+    },
+    {
+      "exp": "E5",
+      "id": "E5-guided-llama3.1-8b",
+      "effort": "scientist-guided",
+      "model": "llama3.1:8b",
+      "strongModel": "qwen3.6:27b",
+      "criticModel": "qwen3.6:27b",
+      "families": "label",
+      "reps": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "exp": "E5",
+      "id": "E5-guided-gemma4-e4b",
+      "effort": "scientist-guided",
+      "model": "gemma4:e4b",
+      "strongModel": "qwen3.6:27b",
+      "criticModel": "qwen3.6:27b",
+      "families": "label"
+    },
+    {
+      "exp": "D11",
+      "id": "D11-normal-e4b-qwen3.8",
+      "effort": "normal",
+      "model": "gemma4:e4b",
+      "strongModel": "qwen3.8:27b",
+      "criticModel": "qwen3.8:27b",
+      "reps": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "exp": "D11",
+      "id": "D11-guided-e4b-qwen3.8",
+      "effort": "scientist-guided",
+      "model": "gemma4:e4b",
+      "strongModel": "qwen3.8:27b",
+      "criticModel": "qwen3.8:27b",
+      "families": "label",
+      "reps": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "exp": "D11",
+      "id": "D11-extra-hard-qwen3.8",
+      "effort": "extra-hard",
+      "model": "qwen3.8:27b",
+      "strongModel": "qwen3.8:27b",
+      "criticModel": "qwen3.8:27b",
+      "reps": [
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "note_D11": "D11 = the shipped defaults as of 2026-11-03 (gemma4:e4b drafts Normal and guided; qwen3.8:27b reviews and drafts Extra hard), rerun after steps moved into the planner."
+}

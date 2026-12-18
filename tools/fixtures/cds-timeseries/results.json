@@ -1,0 +1,11 @@
+{
+ "asset": {
+  "value": {
+   "type": "application/zip",
+   "href": "https://object-store.os-api.cci2.ecmwf.int:443/cci2-prod-cache-3/2026-10-19/fa921360bd5a02122adc3621edfd5926.zip",
+   "file:checksum": "14ec0274c1f6597d34e71fb003f829a9",
+   "file:size": 1171,
+   "file:local_path": "s3://cci2-prod-cache-3/2026-10-19/fa921360bd5a02122adc3621edfd5926.zip"
+  }
+ }
+}
