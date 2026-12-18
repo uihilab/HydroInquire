@@ -21,9 +21,6 @@ npm run data        # builds the small synthetic demo store the tests use (~3 s)
 npm run dev         # http://localhost:5178
 ```
 
-The app was called HydroChat, then IRQSci. Settings, environment variables and
-request headers saved under those names still work (see Configuration).
-
 ### HydroSlice
 
 All decoding (GRIB2, Zarr, NetCDF, GeoTIFF) comes from
@@ -175,9 +172,6 @@ suit a laptop. The ones most often changed:
 | `HYDROINQUIRE_MEMORY_CAP_BYTES` | most memory a read may hold |
 | `HYDROINQUIRE_MAX_SERIES` | most files one read may open |
 | `HYDROINQUIRE_DECODE_THREADS` | decoder worker threads |
-
-Old `IRQSCI_*` and `HYDROCHAT_*` names still work when the new one is unset
-(`lib/env.mjs`), and the server still accepts the old `x-irqsci-*` headers.
 
 ---
 
