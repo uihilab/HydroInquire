@@ -105,12 +105,16 @@ answer differently from our results.
 `http://localhost:1234/v1`. Any server that speaks the OpenAI chat format works
 the same way.
 
-### Option B: frontier models (OpenAI or Anthropic)
+### Option B: frontier models (OpenAI, Anthropic or Google Gemini)
 
 You can use a hosted model instead of running one. This needs no powerful
 computer, and answers usually come back faster, but the provider charges you
-for each question and receives the text of your question. Our results were
-not produced with hosted models, so their answers may differ from ours.
+for each question and receives the text of your question. Our results used the
+local models above; the London questions were also run with Gemini Flash
+(`gemini-flash-latest` as both models, in `data-availability/results/`). Other
+hosted models may answer differently.
+
+**OpenAI or Anthropic**
 
 1. Create an API key with [OpenAI](https://platform.openai.com/api-keys) or
    [Anthropic](https://console.anthropic.com/settings/keys).
@@ -123,10 +127,19 @@ not produced with hosted models, so their answers may differ from ours.
    `claude-sonnet-5-5`.
 4. Click **Save**.
 
-The key stays in your browser. It is sent to HydroInquire only to pass on to the
-provider you chose, and it is never stored on the server. Other hosted services
-that offer an OpenAI-style address can be used through **Local LLM**: enter
-their address, your key, and their model names.
+**Google Gemini**
+
+1. Create an API key at [Google AI Studio](https://aistudio.google.com/apikey).
+2. In **Settings**, choose **Local LLM** and enter:
+   - Address: `https://generativelanguage.googleapis.com/v1beta/openai`
+   - Fast model and Careful model: `gemini-flash-latest`, as in our runs, or
+     other names from the [Gemini models](https://ai.google.dev/gemini-api/docs/models) list
+   - Key: your Gemini key
+3. Click **Test connection**, then **Save**.
+
+Your key stays in your browser. It is sent to HydroInquire only to pass on to
+the provider you chose, and it is never stored on the server. Any other hosted
+service with an OpenAI-style address works through **Local LLM** the same way.
 
 ---
 
