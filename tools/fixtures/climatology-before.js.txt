@@ -1,5 +1,4 @@
-// Frozen copy of the climatology card's markup as it was at 833bd99, before a
-// climatology could carry views. tools/test-card.mjs evaluates it inside the page's
+// tools/test-card.mjs evaluates it inside the page's
 // own scope (so it shares esc, notice, askBox and annualCurve with the current code)
 // and compares it with climatologyBody(d) for a response that has no views.
 // Not part of the page; do not edit.
