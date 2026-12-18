@@ -62,7 +62,7 @@ HydroInquire run on a smaller computer, but we have not measured how well they
 answer, so their results may differ from ours. Times depend on the computer:
 expect one to several minutes per question.
 
-**Steps**
+**Set up**
 
 1. Install Ollama from [ollama.com/download](https://ollama.com/download) and
    open it.
@@ -127,8 +127,8 @@ hosted models may answer differently.
    `claude-sonnet-5-5`.
 4. Click **Save**.
 
-**Google Gemini**
-
+**Different Provider*
+For example: Gemini
 1. Create an API key at [Google AI Studio](https://aistudio.google.com/apikey).
 2. In **Settings**, choose **Local LLM** and enter:
    - Address: `https://generativelanguage.googleapis.com/v1beta/openai`
