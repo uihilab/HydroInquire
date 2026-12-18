@@ -1,8 +1,3 @@
-# How "read every Nth hour" is decided
-
-Written 2026-09-30, against `feat/enhance-reading`. Every figure below was run,
-not remembered.
-
 ## The short answer
 
 **Nothing computes it.** There is no optimiser choosing 6. The cadences are
