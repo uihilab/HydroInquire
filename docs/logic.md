@@ -98,7 +98,7 @@ the person's call; the code only decides whether it would be honest.
 
 ## What is not logic here
 
-Three gaps, all real, all found by running the code on 2026-09-30.
+Three gaps, all real, all found by running the code.
 
 **A cadence nobody offers is read and then silently dropped.**
 
@@ -140,7 +140,7 @@ Adaptive sampling (`lib/pilot.mjs`, `lib/sampleable.mjs`) and fidelity trades
 | who proposes | nobody; it is declared | nobody; it is arithmetic | the model, and it is checked |
 
 On AORC, one chunk holds 144 consecutive hours. Reading every 6th hour still
-fetches the same 768 MB as reading every hour, measured on 2026-10-03 over
+fetches the same 768 MB as reading every hour, measured over
 Miami-Dade. A ladder of declared cadences cannot know that about a store it
 does not describe; the geometry check does.
 

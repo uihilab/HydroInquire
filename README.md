@@ -132,6 +132,8 @@ coverage, is in `lib/source-templates.mjs` and on the page under
 **Available archives**. `gulf-precip` is a synthetic demo store for the tests,
 not an observational record.
 
+To add an archive, see `docs/adding-a-source.md`.
+
 ---
 
 ## Tests

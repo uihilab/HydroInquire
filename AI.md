@@ -77,7 +77,7 @@ declaration. That distinction is not pedantry — see the ERA5 note.
 | `era5` | 0.25°, hourly | 1940-01-01 – now | Global. Reanalysis. |
 
 The ERA5 six-hourly rung stores have shorter **probed** coverage than their
-`1959-2022` filenames suggest (checked 2026-10-17). The 0.25° and 0.70°
+`1959-2022` filenames suggest. The 0.25° and 0.70°
 stores hold 1959-01-01 through 2021-12-31; the 1.50° store holds
 1959-01-02 through 2021-12-31. The 12-hour and 24-hour rungs read the same
 0.25° six-hourly store and inherit its coverage. A declared range is not a
@@ -102,7 +102,7 @@ question therefore decodes the entire planet at every timestep, and the
 amplification is a function of how small your region is rather than a property
 of the dataset.
 
-Measured on 2026-09-08: **one day over Hanoi, three grid cells, read 99.7 MB
+Measured: **one day over Hanoi, three grid cells, read 99.7 MB
 across 24 chunks — 346,080× more values than the answer needed.** A
 CONUS-sized box is nearer 2,776×.
 
@@ -131,8 +131,8 @@ fit one. Iowa from 1990 to 2025 is the case: AORC stops in 2023, HRRR starts in
 2014, GFS in 2021, and none of them holds the whole thing.
 
 ```
-normal      aorc  1990-01-01 .. 2023-12-31   (clamped, and says so)
-extra-hard  aorc  1990-01-01 .. 2023-12-31
+Quick       aorc  1990-01-01 .. 2023-12-31   (shortened, and says so)
+Thorough    aorc  1990-01-01 .. 2023-12-31
             hrrr  2024-01-01 .. 2025-12-31
 ```
 
@@ -166,34 +166,33 @@ reported so a reader can judge them.
 
 ---
 
-## Effort
+## How to answer
 
-Chosen before the question and held for the session, because it changes what
-the answer means and not just how long it takes.
+The page asks how to answer before the question and keeps the choice for the
+session, because it changes what the answer means, not only how long it takes.
+In code these are the effort modes in `lib/effort.mjs`.
 
-| | `normal` | `extra-hard` |
+| On the page | In code | What happens |
 | --- | --- | --- |
-| first draft model | `gemma4:e4b` | `qwen3.8:27b` |
-| may the 27B draft? | no | yes |
-| rounds | 3 | 5 |
-| per-call deadline | 120 s | 180 s |
-| reviewer still objecting | answers, flags `disputed` | refuses |
-| window | one archive, clamped | tiled across archives |
-| the number | unvalidated | checked against another archive |
+| Quick | `normal` | The Fast model drafts the query, up to three tries. One archive answers; a window it cannot cover is shortened to what it holds. |
+| Thorough | `extra-hard` | The Careful model drafts from the first try, up to five tries. Archives can be joined to cover the whole window, and the number is checked against a second archive. |
+| Build it yourself | `scientist`, `scientist-guided` | The person fills in the form, and no model drafts. If they type a question and choose the archives, the Fast model drafts for those archives only, up to two tries. |
 
-The distinction that matters: **normal effort validates the translation** from
-question to query, via the critic model. **Extra hard validates the translation
+A reviewer then reads the draft back and says whether it answers the question.
+**Get answer** asks the Careful model to review (a few minutes); **Quick check**
+asks a lighter reviewer (about a minute). Thorough always uses the Careful
+model, so the page hides Quick check there. If the reviewer still objects
+after the last try, Quick and Build it yourself answer and mark the plan as
+disputed; Thorough refuses.
+
+The Fast model and the Careful model are the two set in Settings, or the
+server's own models when it has them. A model call has no fixed time limit:
+the server waits for the job to finish.
+
+The distinction that matters: **Quick validates the translation** from
+question to query, through the reviewer. **Thorough validates the translation
 and the number.** Those are different guarantees, and conflating them is how a
 confident wrong answer ships.
-
-Extra hard's 180 s per-call deadline is a deliberate trade, not a measured
-safe margin: `qwen3.6:27b` has been observed answering real questions in
-99-180 s, so a genuine answer near the top of that range can still time out.
-The alternative -- keeping the old 300 s deadline -- meant five rounds could
-take 25 minutes in the worst case (a broken date-coverage check once made
-every round fail identically; see below). 180 s caps that worst case at 15
-minutes instead, at the cost of occasionally cutting off a real answer that
-was merely slow.
 
 ---
 
@@ -326,7 +325,7 @@ is acceptable as a guard because the asymmetry is safe, in that it can only ever
 cause a refusal and never a fabrication.
 
 **The sentence is built, not generated, and that took two wrong answers to
-see.** llama3.1:8b invented the date above. Escalating to `qwen3.6:27b` stopped
+see.** A small model invented the date above. Escalating to a larger model stopped
 the fabrication and doubled a question's wall clock — and then two independent
 runs produced the same sentence byte for byte: *"The steepest positive change …
 occurs on 29 April. The slope of this change is 0.75 K per day. This result is
@@ -361,9 +360,9 @@ make the tool's limits into their problem.
 
 **The cap rations language, not analysis.** When the five are gone the same typed
 intents remain available from a menu, which costs no model call. That is also
-the degrade path when the lab service is queueing, following the rule
+the degrade path when the model service is queueing, following the rule
 `lib/regions.mjs` already sets: degrade to "pick it yourself", never to a
-spinner. Measured on the live service, one question is 40–90 seconds.
+spinner. On a live model service, one question takes 40–90 seconds.
 
 ---
 
@@ -396,50 +395,3 @@ These are enforced by code today, not aspirations.
    are counted by the same rules and are honestly comparable.
 
 ---
-
-## Adding a source
-
-1. Add a family to `SOURCE_FAMILIES` in `lib/source-templates.mjs`. A path with
-   no `{YYYY}` or `{HH}` placeholders is treated as a single store, which is
-   how ERA5 works — no change to the template machinery is needed.
-2. **Probe the live store for its real coverage.** Do not copy a declared time
-   axis. Check that a chunk just before your intended start reads back as fill
-   and one just after has data.
-3. Declare `chunking` honestly. `tiled: false` is what makes the budget gate
-   warn about global-field amplification.
-4. Give it a `variableMap` if it does not use GRIB short names.
-5. Set `rank` only if it ties another family on resolution.
-6. Run `node tools/test-templates.mjs`, and the live tier with
-   `HYDROINQUIRE_LIVE=1 node tools/test-effort.mjs`.
-
-### Keyed sources
-
-The browser keeps a user's data key in `localStorage` and sends it on API
-requests as `x-hydroinquire-data-keys` (URL-encoded JSON). The server parses it in
-`lib/data-keys.mjs` and makes it available only to the current request through
-`AsyncLocalStorage`. Never log the header, key, provider response body, or an
-error that might quote the key. Do not put the key in a query, series cache,
-or response.
-
-To add another keyed source, add its field to the data-key parser and settings
-panel, validate it through a status-only check endpoint, then add a keyed
-variant and adapter. Price the service's actual request path, and keep its
-source URL in the series key so it cannot share cached values with another
-archive.
-
-## Running the tests
-
-```
-npm test                              # offline; the whole chain
-npm run test:effort                   # effort modes, stitching, cross-check
-HYDROINQUIRE_LIVE=1 npm run test:effort  # plus real archives
-```
-
-`tools/test-budget.mjs` currently reports `0 passed, 0 failed`: its 31
-assertions are parked behind the hardcoded catalog, which was disabled so
-discovery could be tested honestly. `tools/test-infer.mjs` has two checks that
-call the lab inference service and fail with `HTTP 403` from outside the lab.
-Neither is a regression, and neither is fixed by pretending otherwise.
-
----
-
