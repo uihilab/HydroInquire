@@ -7,9 +7,6 @@ untouched. You see that cost before anything is downloaded.
 
 Built at the HydroInformatics Lab, Tulane University.
 
-**Status: working prototype.** It answers real questions against real cloud
-archives. Read [Known limits](#known-limits) before trusting a number.
-
 ---
 
 ## Setup
@@ -25,23 +22,11 @@ npm run dev         # http://localhost:5178
 
 All decoding (GRIB2, Zarr, NetCDF, GeoTIFF) comes from
 [HydroSlice](https://github.com/uihilab/HydroSlice), installed by `npm install`
-from `github:uihilab/HydroSlice#main`. That branch ships a built `dist/`, so
-there is nothing to build. `package-lock.json` pins the exact commit; to pick up
-newer HydroSlice commits run `npm update hydroslice`.
+from `github:uihilab/HydroSlice#main`. To pick up newer HydroSlice commits run `npm update hydroslice`.
 
 HydroInquire decides what to read, prices it and folds the values; HydroSlice
-turns bytes into values. `lib/` holds no decoder of its own, so without
-HydroSlice nothing reads. `tools/test-hydroslice-link.mjs` runs first in
+turns bytes into values. `tools/test-hydroslice-link.mjs` runs first in
 `npm test` and fails by name if the install is missing or stale.
-
-To work against a local HydroSlice checkout:
-
-```bash
-npm install --no-save file:../HydroSlice   # use the local copy
-npm install                                # back to the pinned commit
-```
-
-Edits to HydroSlice's `lib/` need `npm run build` there before they show up here.
 
 ### Language models
 
